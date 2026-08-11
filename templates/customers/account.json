@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "profile": {
+      "type": "profile",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "profile"
+  ]
+}

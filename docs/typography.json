@@ -1,0 +1,55 @@
+{
+  "description": "Typography system, exact values. Declared in source/colors_and_type.css (imported first by source/index.html) and consumed through CSS custom properties across source/kit.css.",
+  "families": {
+    "--font-display": "'Poppins', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif",
+    "--font-sans": "'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif",
+    "--font-arabic": "'Tajawal', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif",
+    "--font-mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+  },
+  "usage": {
+    "display": "--font-display for the logo lockup and large headings",
+    "body": "--font-sans for Latin body text",
+    "arabic": "--font-arabic whenever lang=ar / dir=rtl — Tajawal is the primary Arabic face",
+    "mono": "--font-mono for redeem codes and order codes"
+  },
+  "loading": {
+    "webfonts": {
+      "method": "@import in source/colors_and_type.css",
+      "url": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    },
+    "selfHosted": {
+      "family": "Tajawal",
+      "directory": "source/fonts/",
+      "format": "truetype",
+      "fontDisplay": "swap",
+      "faces": [
+        { "weight": 200, "file": "source/fonts/Tajawal-ExtraLight.ttf" },
+        { "weight": 300, "file": "source/fonts/Tajawal-Light.ttf" },
+        { "weight": 400, "file": "source/fonts/Tajawal-Regular.ttf" },
+        { "weight": 500, "file": "source/fonts/Tajawal-Medium.ttf" },
+        { "weight": 700, "file": "source/fonts/Tajawal-Bold.ttf" },
+        { "weight": 800, "file": "source/fonts/Tajawal-ExtraBold.ttf" },
+        { "weight": 900, "file": "source/fonts/Tajawal-Black.ttf" }
+      ],
+      "note": "Tajawal-ExtraLight.ttf and Tajawal-Light.ttf are declared by @font-face but were not present in the exported font folder of the original project; weights 400-900 are included byte-for-byte. IBM Plex Sans Arabic is listed as a fallback family in the stacks and is not self-hosted by the storefront page."
+    }
+  },
+  "scale": {
+    "note": "Fluid sizes use clamp(min, preferred, max) — the responsive type scaling is entirely in these tokens, so no per-breakpoint font-size rules are needed for headings.",
+    "--text-display": "clamp(40px, 6vw, 64px)",
+    "--text-h1": "clamp(32px, 4.5vw, 46px)",
+    "--text-h2": "clamp(26px, 3.4vw, 34px)",
+    "--text-h3": "22px",
+    "--text-h4": "18px",
+    "--text-lg": "17px",
+    "--text-base": "15px",
+    "--text-sm": "13px",
+    "--text-xs": "11.5px"
+  },
+  "lineHeights": "--lh-tight: 1.08 and the sibling --lh-* tokens; see docs/design-tokens.json group 'typography' for the complete list with exact values",
+  "bidi": {
+    "arabicNumerals": "Numbers are rendered with window.pcN() so digits stay Western Arabic (0-9) in both languages",
+    "forcedLTR": "Prices, order codes and redeem codes are wrapped with dir=\"ltr\" even inside RTL layouts",
+    "auto": "Product titles that may be either language use dir=\"auto\""
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "reports": {
+      "type": "reports",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "reports"
+  ]
+}

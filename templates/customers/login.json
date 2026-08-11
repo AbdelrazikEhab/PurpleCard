@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "login": {
+      "type": "login",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "login"
+  ]
+}

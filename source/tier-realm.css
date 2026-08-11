@@ -1,0 +1,201 @@
+/* ============================================================
+   TIER REALM — image-backed loyalty world map
+   Five floating-island dwellings (Bronze→VIP) with tier nodes
+   overlaid on a lavender-realm illustration. Progress trail,
+   pulsing "you are here" locator, tap-a-node detail sheet.
+   Third+ option — replaces nothing.
+   ============================================================ */
+
+.tr-scroll { border-radius: var(--r-2xl); overflow: hidden; }
+
+.tr-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;              /* landscape by default */
+  border-radius: var(--r-2xl);
+  overflow: hidden;
+  isolation: isolate;
+  background: #2A2140 center/cover no-repeat;
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.tr-scene::after {   /* gentle vignette so nodes + labels read on any part of the art */
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% 40%, transparent 55%, rgba(20,12,38,.28)),
+    linear-gradient(180deg, rgba(20,12,38,.14), transparent 24%);
+}
+
+/* floating sparkle motes drifting over the whole scene */
+.tr-motes, .tr-motes::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-repeat: repeat;
+}
+.tr-motes {
+  background-image:
+    radial-gradient(2px 2px at 12% 30%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1.6px 1.6px at 68% 18%, rgba(233,204,255,.9), transparent 60%),
+    radial-gradient(2px 2px at 84% 62%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 40% 72%, rgba(214,178,255,.9), transparent 60%),
+    radial-gradient(1.6px 1.6px at 26% 54%, rgba(255,255,255,.7), transparent 60%);
+  animation: trFloatUp 9s linear infinite;
+}
+.tr-motes::after {
+  background-image:
+    radial-gradient(1.6px 1.6px at 55% 40%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(2px 2px at 30% 20%, rgba(233,204,255,.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 76% 34%, rgba(255,255,255,.7), transparent 60%);
+  animation: trFloatUp 13s linear 3s infinite;
+}
+@keyframes trFloatUp { from { transform: translateY(6px); opacity: 0; } 10%,80% { opacity: 1; } to { transform: translateY(-10px); opacity: 0; } }
+
+/* ---- progress trail through the islands ---- */
+.tr-trail { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.tr-trail .tr-trail-done {
+  stroke-dasharray: 3 9; stroke-linecap: round;
+  animation: trFlow 1.3s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(189,102,255,.8));
+}
+@keyframes trFlow { to { stroke-dashoffset: -12; } }
+
+/* ============================================================
+   NODES
+   ============================================================ */
+.tr-node {
+  position: absolute; z-index: 5;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit;
+}
+.tr-node:focus-visible { outline: none; }
+.tr-node:focus-visible .tr-badge { outline: 2px solid #fff; outline-offset: 4px; }
+
+.tr-badge {
+  position: relative;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  border: 2.5px solid rgba(255,255,255,.9);
+  box-shadow: 0 6px 18px rgba(20,10,40,.5), inset 0 1px 3px rgba(255,255,255,.4);
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+.tr-node:hover .tr-badge { transform: scale(1.1) translateY(-2px); }
+.tr-badge svg.tr-badge-star { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.tr-badge .tr-badge-num { font-family: var(--font-display); font-weight: 800; font-size: 16px; }
+
+/* state chip (check / lock) tucked on the badge */
+.tr-badge-chip {
+  position: absolute; bottom: -3px; inset-inline-end: -3px;
+  width: 19px; height: 19px; border-radius: 50%;
+  display: grid; place-items: center; border: 2px solid #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.4);
+}
+.tr-badge-chip svg { width: 10px; height: 10px; color: #fff; }
+.tr-badge-chip.done { background: var(--accent-mint); }
+.tr-badge-chip.lock { background: rgba(40,30,60,.92); }
+
+/* label plate under the badge */
+.tr-plate {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 5px 11px;
+  background: rgba(24,14,44,.72);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  white-space: nowrap;
+}
+.tr-plate b { font-family: var(--font-display); font-weight: 800; font-size: 12.5px; color: #fff; letter-spacing: -.01em; }
+.tr-plate .tr-pts { font-size: 9.5px; font-weight: 700; color: rgba(233,214,255,.82); letter-spacing: .02em; }
+
+/* per-state treatment */
+.tr-node.future .tr-badge { filter: saturate(.5) brightness(.72); border-color: rgba(255,255,255,.5); }
+.tr-node.future .tr-plate { opacity: .78; }
+.tr-node.future:hover .tr-badge { filter: saturate(.85) brightness(.92); }
+
+.tr-node.current { z-index: 7; }
+.tr-node.current .tr-badge { width: 54px; height: 54px; }
+.tr-node.current .tr-badge .tr-badge-num { font-size: 19px; }
+.tr-ring {
+  position: absolute; top: 27px; left: 50%; transform: translate(-50%,-50%);
+  width: 54px; height: 54px; border-radius: 50%;
+  border: 2.5px solid rgba(233,204,255,.9);
+  animation: trRing 2s cubic-bezier(.22,1,.36,1) infinite; pointer-events: none;
+}
+.tr-node.current .tr-badge { animation: trBob 3.4s ease-in-out infinite; }
+@keyframes trBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes trRing { 0% { width: 54px; height: 54px; opacity: .9; } 100% { width: 104px; height: 104px; opacity: 0; } }
+
+/* "you are here" flag above the current island */
+.tr-you {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  z-index: 8; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 800; font-size: 10.5px; color: #fff;
+  padding: 5px 11px; border-radius: var(--r-pill);
+  background: var(--grad-brand);
+  box-shadow: 0 8px 20px rgba(138,47,232,.6);
+  animation: trFlag 2.6s ease-in-out infinite;
+}
+.tr-you::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: var(--brand-deep); }
+@keyframes trFlag { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-4px); } }
+
+/* ============================================================
+   DETAIL SHEET
+   ============================================================ */
+.tr-sheet-back {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10,6,22,.6);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 20px;
+  animation: trFade .22s ease;
+}
+@keyframes trFade { from { opacity: 0; } to { opacity: 1; } }
+.tr-sheet {
+  position: relative; width: min(360px, 94%);
+  border-radius: var(--r-xl); overflow: hidden;
+  background: linear-gradient(168deg, rgba(46,32,72,.97), rgba(24,15,42,.98));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 70px rgba(0,0,0,.6);
+  animation: trPop .3s cubic-bezier(.22,1.4,.4,1);
+}
+@keyframes trPop { from { transform: translateY(14px) scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
+.tr-sheet-hero { position: relative; height: 140px; overflow: hidden; }
+.tr-sheet-hero img { position: absolute; width: 320%; height: 320%; object-fit: none; }
+.tr-sheet-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(24,15,42,.98)); }
+.tr-sheet-lvl {
+  position: absolute; top: 12px; inset-inline-start: 14px; z-index: 2;
+  font-family: var(--font-display); font-weight: 800; font-size: 10px; color: #fff; letter-spacing: .06em;
+  padding: 4px 10px; border-radius: var(--r-pill); box-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+.tr-sheet-close {
+  position: absolute; top: 10px; inset-inline-end: 10px; z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(20,12,36,.6); border: 1px solid rgba(255,255,255,.2); color: #fff;
+  backdrop-filter: blur(4px);
+}
+.tr-sheet-close:hover { background: rgba(20,12,36,.85); }
+.tr-sheet-close svg { width: 15px; height: 15px; }
+.tr-sheet-body { padding: 4px 20px 20px; position: relative; z-index: 2; margin-top: -30px; }
+.tr-sheet-body h3 { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: #fff; margin: 0; }
+.tr-sheet-dwell { font-size: 12px; color: rgba(233,214,255,.72); margin: 2px 0 0; }
+.tr-sheet-state {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-size: 11.5px; font-weight: 700; padding: 6px 13px; border-radius: var(--r-pill);
+}
+.tr-sheet-state svg { width: 13px; height: 13px; }
+.tr-sheet-state.owned { color: var(--accent-mint); background: rgba(21,184,134,.16); border: 1px solid rgba(21,184,134,.34); }
+.tr-sheet-state.current { color: #E9CCFF; background: rgba(167,102,246,.2); border: 1px solid rgba(167,102,246,.44); }
+.tr-sheet-state.locked { color: rgba(233,214,255,.85); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.tr-sheet-perks { list-style: none; margin: 16px 0 0; padding: 15px 0 0; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 9px; }
+.tr-sheet-perks li { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.42; color: rgba(255,255,255,.86); }
+.tr-sheet-perks li svg { width: 14px; height: 14px; color: var(--accent-mint); flex-shrink: 0; margin-top: 1.5px; }
+
+/* ---- hint under the scene ---- */
+.tr-hint { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--fg-3); }
+.tr-hint svg { width: 14px; height: 14px; color: var(--brand-glow); }
+
+/* ---- responsive: portrait art + coordinates on narrow screens ---- */
+.tr-scene.portrait { aspect-ratio: 941 / 1672; max-width: 460px; margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-motes, .tr-motes::after, .tr-trail-done, .tr-ring, .tr-node.current .tr-badge, .tr-you { animation: none !important; }
+}

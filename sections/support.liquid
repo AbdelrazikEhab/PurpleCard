@@ -1,0 +1,14 @@
+﻿<section class="koun-section koun-section--support" data-koun-section="support">
+  <header class="koun-section__head koun-reveal"><div><span class="koun-section__eyebrow">{% if isRTL %}نحن معك{% else %}We are here{% endif %}</span><h1 class="koun-section__title" dir="auto">{% if isRTL %}الدعم{% else %}Support{% endif %}</h1></div></header>
+  <div class="koun-two-col koun-reveal">
+    <form class="koun-form koun-form--wide" data-koun-action="support-ticket">
+      <div class="koun-field"><label for="sp-subject">{% if isRTL %}الموضوع{% else %}Subject{% endif %}</label><input id="sp-subject" name="subject" required></div>
+      <div class="koun-field"><label for="sp-body">{% if isRTL %}الرسالة{% else %}Message{% endif %}</label><textarea id="sp-body" name="message" rows="5" required></textarea></div>
+      <button type="submit" class="koun-btn koun-btn--primary">{% if isRTL %}إرسال{% else %}Send{% endif %}</button>
+    </form>
+    <aside class="koun-summary"><img src="{{ 'pc-coiny-support.png' | asset_url }}" alt="" width="120" height="120"><h2>{% if isRTL %}دعم سريع للبطاقات{% else %}Fast card support{% endif %}</h2><p>{% if isRTL %}أرسل تفاصيل طلبك وسنساعدك في التفعيل أو الاسترداد.{% else %}Send your order details and we will help with activation or redemption.{% endif %}</p></aside>
+  </div>
+</section>
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "merchant-dashboard": {
+      "type": "merchant-dashboard",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "merchant-dashboard"
+  ]
+}

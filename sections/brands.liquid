@@ -1,0 +1,46 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--brands" data-koun-section="brands">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}العلامات التجارية{% else %}Brands{% endif %}</h1>
+    </header>
+  {% if brands.size > 0 %}
+    <div class="koun-grid">
+      {% for brand in brands %}
+        <a class="koun-card koun-card--plain" href="/products?brandId={{ brand.id }}" dir="auto">
+          {% if brand.logo %}<img class="koun-card__media" src="{{ brand.logo }}" alt="{{ brand.name | escape }}" loading="lazy" width="320" height="320">{% endif %}
+          <span class="koun-card__body">{% if isRTL and brand.nameAr %}{{ brand.nameAr }}{% else %}{{ brand.name }}{% endif %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}لا توجد علامات تجارية بعد{% else %}No brands yet{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

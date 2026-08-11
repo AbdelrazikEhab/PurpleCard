@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "balance-operations": {
+      "type": "balance-operations",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "balance-operations"
+  ]
+}

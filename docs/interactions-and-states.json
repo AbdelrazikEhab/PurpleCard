@@ -1,0 +1,78 @@
+{
+  "description": "Behavioural contract of the storefront: state owned by the App root, every handler it passes down, persisted values, and the interactive states components implement. All of it is implemented verbatim in source/ — this file is the index, not a replacement.",
+  "appState": [
+    { "name": "lang", "initial": "'ar'", "effect": "sets document.documentElement.dir ('rtl' | 'ltr') and lang; also applied to the .pc-app wrapper" },
+    { "name": "currency", "initial": "localStorage 'pc-currency' || 'sar'", "values": ["sar", "usd"], "persisted": "localStorage key pc-currency", "conversion": "PC_RATE in source/currency.js; USD base × 3.75 for SAR display" },
+    { "name": "dark", "initial": "localStorage 'pc-dark' === '1'", "effect": "data-theme=\"dark\" on <html> and .pc-app; body background #1E1735", "persisted": "localStorage key pc-dark" },
+    { "name": "screen", "initial": "'home'", "effect": "screen router + window.scrollTo(0,0)" },
+    { "name": "detailProd", "initial": "null", "purpose": "product rendered by ProductDetailScreen" },
+    { "name": "browseCat", "initial": "'all'", "purpose": "initial category of CategoriesPage" },
+    { "name": "checkoutItems", "initial": "[]", "purpose": "items handed to CheckoutScreen (buy-now = single item, cart checkout = whole cart)" },
+    { "name": "navIdx", "initial": "0", "purpose": "active NavBar index (0 home, 1 browse, 2 loyalty)" },
+    { "name": "filterCat", "initial": "'all'", "purpose": "home ProductGrid filter chip" },
+    { "name": "active", "initial": "null", "purpose": "product shown in the quick-buy ProductModal" },
+    { "name": "cart", "initial": "[]", "itemShape": "{ ...product, amt, cur, qty }", "derived": "cartCount = sum of qty" },
+    { "name": "cartOpen", "initial": "false" },
+    { "name": "success", "initial": "false", "purpose": "SuccessModal visibility" },
+    { "name": "signin", "initial": "false", "purpose": "SignInModal visibility" },
+    { "name": "isSignedIn", "initial": "false", "purpose": "gates notifications, account tab, points earning copy" },
+    { "name": "profileTab", "initial": "'orders'", "values": ["orders", "settings"] },
+    { "name": "profileFocus", "initial": "null", "shape": "{ id, n }", "purpose": "focus a specific settings field after navigation" },
+    { "name": "searchOpen", "initial": "false" },
+    { "name": "drawerOpen", "initial": "false", "purpose": "mobile drawer" },
+    { "name": "toast", "initial": "''", "autoDismissMs": 2200 },
+    { "name": "redeemedHistory", "initial": "[...window.PC_REDEEMED_HISTORY]", "mutator": "addRedeemedReward(reward, code) prepends { id: 'RWD-'+Date.now(), icon, isNew:true, grad, name, name_ar, cost, date, code, status:'delivered' }" }
+  ],
+  "handlers": {
+    "goHome": "setScreen('home')",
+    "openBrowse(cat='all')": "setBrowseCat(cat); setScreen('browse')",
+    "openProduct(p)": "setDetailProd(p); setScreen('product')",
+    "addToCart(item)": "append to cart, close quick-buy modal, show toast",
+    "addToCartFromDetail(item)": "append to cart, show toast, return home",
+    "buyNow(item)": "setCheckoutItems([item]); setScreen('checkout')",
+    "changeQty(idx, d)": "increments/decrements qty, never below 1",
+    "removeItem(idx)": "removes the cart line",
+    "reorder(item)": "re-adds a past order line, opens the cart drawer, toasts",
+    "cartCheckout()": "moves cart into checkoutItems, closes the drawer, empties the cart, routes to checkout",
+    "toggleDark()": "flips dark and writes localStorage pc-dark",
+    "setCurrency(c)": "writes localStorage pc-currency and updates state",
+    "addToast(item)": "signed in -> 'added to cart'; signed out -> 'added to cart · sign in to earn +N pts', where N = round(pcToUSD(item.amt, item.cur) * qty * PC_EARN_RATE) — the guest first-purchase nudge"
+  },
+  "interactiveStates": {
+    "hover": "Product and category cards lift (translateY) with an increased shadow; the exact values depend on the Card Surface tweak — the Elevated variant applies transform: translateY(-8px) scale(1.005) with box-shadow 0 32px 72px rgba(92,18,172,.24), 0 8px 20px rgba(27,26,34,.09) on .pc-pcard, and translateY(-7px) with 0 28px 60px rgba(92,18,172,.22) on .cb-card. Base hover rules live in source/kit.css.",
+    "active": "NavBar/MobileTabBar items carry an active class driven by navIdx / screen; loyalty tabs mark the current tab.",
+    "selected": "Denomination chips, region picker entries, coin presets and filter chips carry a selected/on class (see .pc-settings-segbtn.on and the chip rules in source/kit.css).",
+    "focus": "A visible focus ring is defined by the --ring token (color-mix based); .pc-skiplink is a keyboard-only skip link that becomes visible on focus.",
+    "disabled": "Out-of-stock products render StockTag and disable the buy affordance; quantity decrement is blocked at 1.",
+    "loading": "CheckoutScreen renders ProcessingStep stages while an order is being placed.",
+    "empty": "FavouritesPage empty state, ProfEmptyState (orders / rewards tabs), SearchSheet 'No matches found' state.",
+    "error": "Form rows in Profile settings validate inline (phone / email / DOB rows).",
+    "success": "OrderSuccessScreen and SuccessModal; reward redemption fires confetti from source/confetti.js."
+  },
+  "animations": {
+    "carousel": "HeroCarousel auto-advances and supports swipe/drag; slide transitions are CSS transforms (source/kit.css, .pc-hero* rules).",
+    "drawers": "CartDrawer, MobileDrawer and SearchSheet translate in from the inline edge with an overlay scrim; RTL flips the direction.",
+    "confetti": "source/confetti.js — canvas burst on reward redemption and level-up.",
+    "iconStamping": "window.lucide.createIcons() is re-run in a useLayoutEffect on every render so freshly mounted icon placeholders paint before the browser draws."
+  },
+  "tweaks": {
+    "purpose": "Design-time variants exposed through the Tweaks panel; they inject a <style id=\"pc-tweaks-style\"> block. Defaults: vibe Purple, surface Clean, density Airy, completion Hybrid.",
+    "vibe": {
+      "options": ["Purple", "Rose", "Ocean", "Midnight"],
+      "effect": "Overrides the --violet-*, --brand-*, --grad-*, --shadow-brand and --ring tokens. The exact override strings are in source/index.html and reproduced in docs/design-tokens.json context."
+    },
+    "surface": {
+      "options": ["Clean", "Frosted", "Elevated"],
+      "Frosted": "background rgba(255,255,255,.58) + backdrop-filter blur(20px) saturate(1.8) + 1px solid rgba(255,255,255,.72) on .pc-pcard,.cb-card,.loy-earn,.loy-tier,.loy-ach,.loy-reward,.loy-vip,.loy-streak; dark equivalents use rgba(26,18,48,.45) and rgba(255,255,255,.09)",
+      "Elevated": "see interactiveStates.hover"
+    },
+    "density": {
+      "options": ["Airy", "Compact"],
+      "Compact": ".pc-grid grid-template-columns repeat(5,1fr); gap 14px; .pc-sec margin-top 36px; .pc-pcard .art height 144px; .pc-pcard .pbody padding 10px 16px 22px"
+    },
+    "completion": { "options": ["Hybrid", "Card"], "effect": "ProfileScreen profile-completion presentation" }
+  },
+  "globalEvents": [
+    { "event": "pc:open-chat", "dispatchedBy": "MobileDrawer help entry", "listenedBy": "ChatWidget" }
+  ]
+}

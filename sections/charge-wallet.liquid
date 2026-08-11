@@ -1,0 +1,50 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--charge-wallet" data-koun-section="charge-wallet">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}شحن المحفظة{% else %}Top up wallet{% endif %}</h1>
+    </header>
+  {% if user %}
+    <div class="koun-row koun-row--total">
+      <span>{% if isRTL %}الرصيد الحالي{% else %}Current balance{% endif %}</span>
+      <strong dir="ltr">{{ balance | money }}</strong>
+    </div>
+    <form class="koun-form" data-koun-action="wallet-topup">
+      <div class="koun-field">
+        <label for="tw-amount">{% if isRTL %}المبلغ{% else %}Amount{% endif %}</label>
+        <input id="tw-amount" name="amount" type="number" min="1" step="0.01" required dir="ltr">
+      </div>
+      <button type="submit" class="koun-btn koun-btn--primary">{% if isRTL %}طلب الشحن{% else %}Request top up{% endif %}</button>
+    </form>
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}سجّل الدخول لعرض هذه الصفحة.{% else %}Sign in to view this page.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

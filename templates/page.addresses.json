@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "addresses": {
+      "type": "addresses",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "addresses"
+  ]
+}

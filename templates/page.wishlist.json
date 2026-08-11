@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "wishlist": {
+      "type": "wishlist",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "wishlist"
+  ]
+}

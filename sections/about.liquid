@@ -1,0 +1,39 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--about" data-koun-section="about">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}من نحن{% else %}About us{% endif %}</h1>
+    </header>
+  {% if settings.storeContentPages.about %}
+    <div class="koun-prose" dir="auto">{{ settings.storeContentPages.about | newline_to_br }}</div>
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}لا يوجد محتوى لهذه الصفحة بعد.{% else %}This page has no content yet.{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

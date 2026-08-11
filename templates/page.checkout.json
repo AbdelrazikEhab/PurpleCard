@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "checkout": {
+      "type": "checkout",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "checkout"
+  ]
+}

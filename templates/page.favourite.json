@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "favourite": {
+      "type": "favourite",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "favourite"
+  ]
+}

@@ -1,0 +1,337 @@
+/* ============================================================
+   TIER VILLAGE — premium mobile-game "world map" for loyalty
+   Each tier is a stylized geometric dwelling that upgrades:
+   tent → cabin → villa → crystal spire → floating sky-castle.
+   A mascot avatar walks the ground to your current tier, and
+   every tier unlocks its own collectible avatar.
+   Third option — lives alongside Journey + Track, replaces nothing.
+   ============================================================ */
+
+.tv-scroll { overflow-x: auto; border-radius: var(--r-2xl); -webkit-overflow-scrolling: touch; }
+
+.tv-scene {
+  position: relative;
+  min-width: 1040px;
+  aspect-ratio: 1100 / 500;
+  border-radius: var(--r-2xl);
+  overflow: hidden;
+  isolation: isolate;
+  /* dusk-to-night sky: violet crown up top, warm horizon glow low */
+  background:
+    radial-gradient(120% 90% at 82% -12%, rgba(120, 30, 214, .5), transparent 55%),
+    radial-gradient(90% 70% at 20% 120%, rgba(245, 165, 80, .16), transparent 60%),
+    radial-gradient(70% 60% at 60% 118%, rgba(189, 102, 255, .18), transparent 62%),
+    linear-gradient(178deg, #1B1430 0%, #241A3C 42%, #2E2148 74%, #3A2A54 100%);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+/* ---- distant twinkling stars (single-node constellations) ---- */
+.tv-stars, .tv-stars::after {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 2px; height: 2px; border-radius: 50%;
+  background: transparent; pointer-events: none;
+}
+.tv-stars {
+  box-shadow:
+    140px 60px 0 rgba(255,255,255,.4),  300px 120px 0 rgba(255,255,255,.22),
+    460px 44px 0 rgba(255,255,255,.32), 620px 96px 0 rgba(255,255,255,.2),
+    780px 40px 0 rgba(255,255,255,.34), 900px 150px 0 rgba(255,255,255,.22),
+    1000px 70px 0 rgba(255,255,255,.3), 200px 200px 0 rgba(255,255,255,.15),
+    540px 30px 0 rgba(255,255,255,.28), 720px 180px 0 rgba(255,255,255,.16),
+    120px 130px 0 rgba(255,255,255,.2), 380px 76px 0 rgba(255,255,255,.24);
+  animation: tvTwinkle 5.5s ease-in-out infinite;
+}
+.tv-stars::after {
+  box-shadow:
+    260px 90px 0 rgba(189,102,255,.55), 600px 60px 0 rgba(189,102,255,.4),
+    880px 210px 0 rgba(22,197,217,.5),  420px 150px 0 rgba(189,102,255,.32),
+    980px 110px 0 rgba(255,255,255,.5);
+  animation: tvTwinkle 5.5s ease-in-out 2.6s infinite;
+}
+@keyframes tvTwinkle { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* soft moon / aurora orb, top-left */
+.tv-moon {
+  position: absolute; top: 8%; left: 9%;
+  width: 74px; height: 74px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #F4ECFF, #C9A9F5 55%, rgba(155,110,230,.15) 78%);
+  box-shadow: 0 0 46px rgba(200,170,255,.5), 0 0 90px rgba(150,90,230,.28);
+  pointer-events: none;
+}
+
+/* drifting clouds / mist bands */
+.tv-mist {
+  position: absolute; height: 120px; left: -12%; right: -12%;
+  border-radius: 50%;
+  background: radial-gradient(60% 100% at 50% 50%, rgba(189,102,255,.12), transparent 72%);
+  filter: blur(4px); pointer-events: none;
+  animation: tvDrift 26s ease-in-out infinite alternate;
+}
+.tv-mist.m1 { top: 30%; }
+.tv-mist.m2 { top: 55%; animation-duration: 34s; animation-direction: alternate-reverse; opacity: .7; }
+@keyframes tvDrift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+
+/* ---- ground / hills (SVG fills sit under the dwellings) ---- */
+.tv-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.tv-bridge {
+  stroke-dasharray: 2 12; stroke-linecap: round;
+  animation: tvBridgeFlow 1.4s linear infinite;
+}
+@keyframes tvBridgeFlow { to { stroke-dashoffset: -14; } }
+
+/* ============================================================
+   DWELLINGS
+   ============================================================ */
+.tv-plot {
+  position: absolute; z-index: 3;
+  transform: translateX(-50%);   /* bottom edge (house base) sits on the ground */
+  display: flex; flex-direction: column; align-items: center;
+  cursor: pointer;
+  background: none; border: 0; padding: 0;
+  font-family: inherit;
+}
+.tv-plot:focus-visible { outline: none; }
+.tv-plot:focus-visible .tv-house { outline: 2px solid var(--brand-glow); outline-offset: 6px; border-radius: 18px; }
+
+.tv-house {
+  position: relative;
+  transition: transform .35s cubic-bezier(.22,1,.36,1);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+.tv-plot:hover .tv-house { transform: translateY(-4px) scale(1.04); }
+.tv-house svg { display: block; overflow: visible; }
+
+/* aura pooled under/behind each dwelling, tinted per tier */
+.tv-aura {
+  position: absolute; left: 50%; bottom: 2px;
+  width: 150%; height: 74%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(14px);
+  z-index: -1; pointer-events: none;
+  opacity: .8;
+}
+
+/* ground contact shadow ellipse */
+.tv-shadow {
+  position: absolute; left: 50%; bottom: -8px;
+  width: 78%; height: 15px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.42), transparent 72%);
+  border-radius: 50%; z-index: -1;
+}
+
+/* level pin above the roof */
+.tv-pin {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  z-index: 4;
+  display: flex; align-items: center; gap: 4px;
+  padding: 3px 9px 3px 4px;
+  background: rgba(20,14,36,.86);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: var(--r-pill);
+  box-shadow: 0 5px 14px rgba(0,0,0,.4);
+  backdrop-filter: blur(6px);
+}
+.tv-pin-n {
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 10px; color: #fff;
+}
+.tv-pin-name { font-family: var(--font-display); font-weight: 700; font-size: 11px; color: #fff; white-space: nowrap; padding-inline-end: 3px; }
+
+/* label plate — hangs just below the dwelling (absolute, so it never pushes the house up) */
+.tv-label {
+  position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  width: max-content; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.tv-label b { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: #fff; letter-spacing: -.01em; }
+.tv-label .tv-min { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.52); }
+.tv-stars-row { display: flex; gap: 3px; }
+.tv-strow-star { width: 13px; height: 13px; color: rgba(255,255,255,.2); transition: color .3s; }
+.tv-strow-star.on { color: #FFC93D; filter: drop-shadow(0 0 4px rgba(255,201,61,.6)); }
+
+/* state chip on the plot */
+.tv-chip {
+  position: absolute; top: 4px; inset-inline-end: -6px; z-index: 5;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid #1C1530;
+  box-shadow: 0 3px 8px rgba(0,0,0,.4);
+}
+.tv-chip svg { width: 12px; height: 12px; }
+.tv-chip.done { background: var(--accent-mint); color: #fff; }
+.tv-chip.lock { background: #39364A; color: rgba(255,255,255,.75); }
+
+/* future dwellings are dimmed & desaturated but still legible */
+.tv-plot.future .tv-house { filter: grayscale(.7) brightness(.66); }
+.tv-plot.future:hover .tv-house { filter: grayscale(.32) brightness(.82); }
+.tv-plot.future .tv-label b { color: rgba(255,255,255,.5); }
+.tv-plot.future .tv-aura { opacity: .32; }
+
+/* current dwelling — pulsing ground ring + gentle bob */
+.tv-plot.current .tv-house { animation: tvHouseBob 3.6s ease-in-out infinite; }
+@keyframes tvHouseBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.tv-ring {
+  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  width: 86%; height: 22px; z-index: -1;
+  border-radius: 50%;
+  border: 2px solid rgba(189,102,255,.6);
+  animation: tvRing 2.3s cubic-bezier(.22,1,.36,1) infinite;
+}
+@keyframes tvRing {
+  0% { transform: translateX(-50%) scale(.8); opacity: .9; }
+  70%,100% { transform: translateX(-50%) scale(1.35); opacity: 0; }
+}
+
+/* ============================================================
+   THE WALKING AVATAR (mascot on the ground)
+   ============================================================ */
+.tv-avatar {
+  position: absolute; z-index: 6;
+  left: 6%; bottom: 22%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.tv-avatar-hop { animation: tvHop .5s ease-in-out infinite; }
+@keyframes tvHop { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-14px); } }
+.tv-avatar-idle { animation: tvIdle 3s ease-in-out infinite; }
+@keyframes tvIdle { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-7px); } }
+.tv-avatar .tv-mascot-shadow {
+  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  width: 42px; height: 9px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.5), transparent 70%);
+  border-radius: 50%;
+}
+.tv-avatar .tv-you {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 10.5px; font-weight: 800; color: #fff;
+  background: var(--grad-brand); padding: 4px 10px; border-radius: var(--r-pill);
+  box-shadow: 0 6px 16px rgba(138,47,232,.55);
+  animation: tvYouBob 2.4s ease-in-out infinite;
+}
+.tv-avatar .tv-you::after {
+  content: ''; position: absolute; left: 50%; bottom: -3px;
+  width: 7px; height: 7px; transform: translateX(-50%) rotate(45deg);
+  background: var(--brand-deep);
+}
+@keyframes tvYouBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-3px); } }
+
+/* mascot walk-cycle: subtle squash + arm/leg swing driven in JS via class */
+.tv-mascot { transform-origin: bottom center; }
+.tv-mascot.walking .tv-m-leg-l { animation: tvLegL .5s linear infinite; transform-origin: top center; }
+.tv-mascot.walking .tv-m-leg-r { animation: tvLegR .5s linear infinite; transform-origin: top center; }
+.tv-mascot.walking .tv-m-arm-l { animation: tvArmL .5s linear infinite; transform-origin: top center; }
+.tv-mascot.walking .tv-m-arm-r { animation: tvArmR .5s linear infinite; transform-origin: top center; }
+@keyframes tvLegL { 0%,100% { transform: rotate(20deg); } 50% { transform: rotate(-20deg); } }
+@keyframes tvLegR { 0%,100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+@keyframes tvArmL { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes tvArmR { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+
+/* idle breathing when parked */
+.tv-mascot:not(.walking) { animation: tvBreathe 2.8s ease-in-out infinite; }
+@keyframes tvBreathe { 0%,100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(1.03) scaleX(.985); } }
+
+/* ============================================================
+   DETAIL SHEET — tap a dwelling to inspect its collectible avatar
+   ============================================================ */
+.tv-sheet-back {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10,6,22,.62);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  animation: tvFade .25s ease;
+  padding: 20px;
+}
+@keyframes tvFade { from { opacity: 0; } to { opacity: 1; } }
+.tv-sheet {
+  position: relative;
+  width: min(340px, 92%);
+  border-radius: var(--r-xl);
+  background: linear-gradient(168deg, rgba(42,30,68,.96), rgba(24,16,42,.98));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55);
+  padding: 22px 20px 20px;
+  text-align: center;
+  animation: tvPop .32s cubic-bezier(.22,1.4,.4,1);
+  overflow: hidden;
+}
+@keyframes tvPop { from { transform: translateY(14px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.tv-sheet-glow {
+  position: absolute; top: -40%; left: 50%; transform: translateX(-50%);
+  width: 260px; height: 260px; border-radius: 50%;
+  filter: blur(30px); opacity: .5; pointer-events: none;
+}
+.tv-sheet-close {
+  position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); color: #fff;
+}
+.tv-sheet-close:hover { background: rgba(255,255,255,.2); }
+.tv-sheet-close svg { width: 15px; height: 15px; }
+
+.tv-sheet-tierline { display: flex; align-items: center; justify-content: center; gap: 7px; margin-bottom: 3px; position: relative; z-index: 2; }
+.tv-sheet-lvl {
+  font-family: var(--font-display); font-weight: 800; font-size: 10px; color: #fff;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+}
+.tv-sheet h3 { font-family: var(--font-display); font-weight: 800; font-size: 21px; color: #fff; margin: 0; position: relative; z-index: 2; }
+.tv-sheet-sub { font-size: 11.5px; color: rgba(255,255,255,.6); margin: 2px 0 14px; position: relative; z-index: 2; }
+
+/* the collectible avatar stage */
+.tv-collect {
+  position: relative; z-index: 2;
+  width: 150px; height: 150px; margin: 0 auto 8px;
+  display: grid; place-items: center;
+  border-radius: var(--r-xl);
+  background: radial-gradient(60% 60% at 50% 42%, rgba(255,255,255,.09), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.1);
+}
+.tv-collect.locked .tv-mascot { filter: brightness(0) saturate(0) opacity(.42); }
+.tv-collect-lock {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  z-index: 3;
+}
+.tv-collect-lock span {
+  display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(16,10,30,.8); border: 1px solid rgba(255,255,255,.22);
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.4);
+}
+.tv-collect-lock svg { width: 22px; height: 22px; }
+.tv-collect-float { animation: tvFloat 3.2s ease-in-out infinite; }
+@keyframes tvFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+.tv-collect-name { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: #fff; position: relative; z-index: 2; }
+.tv-collect-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px; position: relative; z-index: 2;
+  font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill);
+}
+.tv-collect-tag.owned { color: var(--accent-mint); background: rgba(21,184,134,.16); border: 1px solid rgba(21,184,134,.34); }
+.tv-collect-tag.locked { color: rgba(255,255,255,.72); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+.tv-collect-tag svg { width: 13px; height: 13px; }
+
+/* perks list in the sheet */
+.tv-sheet-perks { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.1); position: relative; z-index: 2; text-align: start; display: flex; flex-direction: column; gap: 7px; }
+.tv-sheet-perks li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.82); }
+.tv-sheet-perks li svg { width: 13px; height: 13px; color: var(--accent-mint); flex-shrink: 0; margin-top: 1.5px; }
+
+/* ---- caption / hint under the scene ---- */
+.tv-hint {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--fg-3);
+}
+.tv-hint svg { width: 14px; height: 14px; color: var(--brand-glow); }
+
+@media (max-width: 640px) { .tv-scene { min-width: 980px; } }
+@media (prefers-reduced-motion: reduce) {
+  .tv-stars, .tv-stars::after, .tv-mist, .tv-bridge,
+  .tv-plot.current .tv-house, .tv-ring, .tv-avatar-hop, .tv-avatar-idle,
+  .tv-mascot, .tv-mascot.walking *, .tv-you, .tv-collect-float { animation: none !important; }
+  .tv-avatar { transition: none; }
+}

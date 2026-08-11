@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "terms": {
+      "type": "terms",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "terms"
+  ]
+}

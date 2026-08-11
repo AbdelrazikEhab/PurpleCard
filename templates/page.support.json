@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "support": {
+      "type": "support",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "support"
+  ]
+}

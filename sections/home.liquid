@@ -1,0 +1,79 @@
+﻿{% comment %} Purple Cards homepage, mirrored from handoff storefront. {% endcomment %}
+<section class="koun-section koun-section--home" data-koun-section="home">
+  <div class="koun-hero koun-reveal">
+    <div class="koun-hero__copy">
+      <span class="koun-hero__badge">{% if isRTL %}تسليم فوري وآمن{% else %}Instant secure delivery{% endif %}</span>
+      <h1 class="koun-hero__title" dir="auto">{{ storeName }}</h1>
+      <p class="koun-hero__sub">{% if isRTL %}اشحن ألعابك وتطبيقاتك ببطاقات رقمية جاهزة خلال ثوان، مع مكافآت على كل طلب.{% else %}Top up games, apps, and entertainment with digital cards delivered in seconds, with rewards on every order.{% endif %}</p>
+      <div class="koun-hero__actions">
+        <a class="koun-btn koun-btn--primary" href="/products">{% if isRTL %}تسوق الآن{% else %}Shop now{% endif %}</a>
+        <a class="koun-btn koun-btn--glass" href="/loyalty-points">{% if isRTL %}اكتشف المكافآت{% else %}Explore rewards{% endif %}</a>
+      </div>
+      <div class="koun-trust" aria-label="{% if isRTL %}مميزات المتجر{% else %}Store benefits{% endif %}">
+        <span class="koun-trust__item">{% if isRTL %}أكواد أصلية{% else %}Original codes{% endif %}</span>
+        <span class="koun-trust__item">{% if isRTL %}دفع مرن{% else %}Flexible payment{% endif %}</span>
+        <span class="koun-trust__item">{% if isRTL %}دعم سريع{% else %}Fast support{% endif %}</span>
+      </div>
+    </div>
+    <div class="koun-hero__art" aria-hidden="true">
+      <span class="koun-orbit koun-orbit--one"></span>
+      <span class="koun-orbit koun-orbit--two"></span>
+      <img src="{{ 'pc-mascot-jumping.png' | asset_url }}" alt="" width="230" height="230">
+    </div>
+  </div>
+
+  {% if categories.size > 0 %}
+    <section class="koun-section koun-section--home-cats koun-reveal" aria-label="{% if isRTL %}التصنيفات{% else %}Categories{% endif %}">
+      <div class="koun-grid koun-category-grid">
+        {% for cat in categories limit: 10 %}
+          <a class="koun-card koun-card--category" href="/categories/{{ cat.id }}" dir="auto">
+            <span class="koun-card__media">
+              {% if cat.image %}<img src="{{ cat.image }}" alt="{{ cat.name | escape }}" loading="lazy" width="96" height="96">{% else %}<span class="koun-card__placeholder" data-letter="{{ cat.name | slice: 0 }}" aria-hidden="true"></span>{% endif %}
+            </span>
+            <span class="koun-card__body"><strong>{% if isRTL and cat.nameAr %}{{ cat.nameAr }}{% else %}{{ cat.name }}{% endif %}</strong></span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <header class="koun-section__head koun-reveal">
+    <div>
+      <span class="koun-section__eyebrow">{% if isRTL %}الأكثر طلباً{% else %}Best sellers{% endif %}</span>
+      <h2 class="koun-section__title" dir="auto">{% if isRTL %}بطاقات مختارة لك{% else %}Featured digital cards{% endif %}</h2>
+    </div>
+    <a class="koun-link" href="/products">{% if isRTL %}عرض الكل{% else %}View all{% endif %}</a>
+  </header>
+
+  {% if products.size > 0 %}
+    <div class="koun-grid koun-reveal">
+      {% for item in products limit: 8 %}
+        <article class="koun-card" data-koun-product-card>
+          <a class="koun-card__media" href="/products/{{ item.id }}">
+            {% if item.badge %}<span class="koun-card__badge">{{ item.badge }}</span>{% endif %}
+            <span class="koun-card__delivery">{% if isRTL %}شوف التفاصيل{% else %}Details{% endif %}</span>
+            {% if item.images[0].url %}
+              <img src="{{ item.images[0].url }}" alt="{{ item.name | escape }}" loading="lazy" width="480" height="300">
+            {% elsif item.image %}
+              <img src="{{ item.image }}" alt="{{ item.name | escape }}" loading="lazy" width="480" height="300">
+            {% else %}
+              <span class="koun-card__placeholder" data-letter="{{ item.name | slice: 0 }}" aria-hidden="true"></span>
+            {% endif %}
+          </a>
+          <div class="koun-card__body">
+            {% if item.category %}<span class="koun-card__eyebrow" dir="auto">{% if isRTL and item.categoryAr %}{{ item.categoryAr }}{% else %}{{ item.category }}{% endif %}</span>{% endif %}
+            <h3 class="koun-card__title" dir="auto"><a href="/products/{{ item.id }}">{% if isRTL and item.nameAr %}{{ item.nameAr }}{% else %}{{ item.name }}{% endif %}</a></h3>
+            <p class="koun-price" dir="ltr"><span class="koun-price__now">{{ item.price | money }}</span>{% if item.compareAtPrice > item.price %}<s class="koun-price__was">{{ item.compareAtPrice | money }}</s>{% endif %}</p>
+            <button type="button" class="koun-btn koun-btn--secondary koun-btn--block" data-koun-action="add-to-cart" data-product-id="{{ item.id }}">{% if isRTL %}أضف للسلة{% else %}Add to cart{% endif %}</button>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="koun-empty" role="status"><p>{% if isRTL %}لا توجد منتجات بعد{% else %}No products yet{% endif %}</p></div>
+  {% endif %}
+</section>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

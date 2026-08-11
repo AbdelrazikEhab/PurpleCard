@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "about": {
+      "type": "about",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "about"
+  ]
+}

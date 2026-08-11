@@ -1,0 +1,45 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--merchant-dashboard" data-koun-section="merchant-dashboard">
+  <div class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}لوحة التحكم{% else %}Dashboard{% endif %}</h1>
+    </div>
+  {% if user %}
+    <div class="koun-grid">
+      <a class="koun-card koun-card--plain" href="/customer-orders">{% if isRTL %}طلباتي{% else %}My orders{% endif %}</a>
+      <a class="koun-card koun-card--plain" href="/wallet">{% if isRTL %}المحفظة{% else %}Wallet{% endif %}</a>
+      <a class="koun-card koun-card--plain" href="/wishlist">{% if isRTL %}المفضلة{% else %}Wishlist{% endif %}</a>
+      <a class="koun-card koun-card--plain" href="/profile">{% if isRTL %}الملف الشخصي{% else %}Profile{% endif %}</a>
+    </div>
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}سجّل الدخول لعرض هذه الصفحة.{% else %}Sign in to view this page.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

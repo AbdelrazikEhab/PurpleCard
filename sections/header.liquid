@@ -1,0 +1,40 @@
+﻿{% comment %} Purple Cards storefront chrome mirrored from handoff. {% endcomment %}
+<header class="koun-site-header" data-koun-section="header">
+  <div class="koun-site-header__inner">
+    <a class="koun-logo" href="/" aria-label="{{ storeName | escape }}">
+      {% if logoUrl %}
+        <img src="{{ logoUrl }}" alt="{{ storeName | escape }}" height="80">
+      {% else %}
+        <img src="{{ 'pc-logo-lockup.png' | asset_url }}" alt="{{ storeName | escape }}" height="80">
+      {% endif %}
+    </a>
+
+    <nav class="koun-nav koun-nav--desktop" aria-label="{% if isRTL %}الرئيسية{% else %}Main{% endif %}">
+      <a href="/">{% if isRTL %}الرئيسية{% else %}Home{% endif %}</a>
+      <a href="/products">{% if isRTL %}البطاقات{% else %}Cards{% endif %}</a>
+      <a href="/categories">{% if isRTL %}التصنيفات{% else %}Categories{% endif %}</a>
+      <a href="/loyalty-points">{% if isRTL %}المكافآت{% else %}Rewards{% endif %}</a>
+      <a href="/support">{% if isRTL %}الدعم{% else %}Support{% endif %}</a>
+    </nav>
+
+    <div class="koun-header-actions">
+      <a class="koun-icon-btn" href="/wishlist" aria-label="{% if isRTL %}المفضلة{% else %}Wishlist{% endif %}">
+        <span aria-hidden="true">♡</span>
+        {% if wishlistCount > 0 %}<span class="koun-badge-count">{{ wishlistCount }}</span>{% endif %}
+      </a>
+      <a class="koun-icon-btn" href="/cart" aria-label="{% if isRTL %}السلة{% else %}Cart{% endif %}">
+        <span aria-hidden="true">🛍</span>
+        {% if cartCount > 0 %}<span class="koun-badge-count">{{ cartCount }}</span>{% endif %}
+      </a>
+      {% if user %}
+        <a class="koun-btn koun-btn--secondary koun-btn--sm" href="/profile" dir="auto">{{ user.fullName }}</a>
+      {% else %}
+        <a class="koun-btn koun-btn--primary koun-btn--sm" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Sign in{% endif %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

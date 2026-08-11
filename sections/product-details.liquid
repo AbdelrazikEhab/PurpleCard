@@ -1,0 +1,50 @@
+﻿{% comment %} Purple Cards product detail buy box. {% endcomment %}
+<section class="koun-section koun-section--product-details" data-koun-section="product-details">
+  {% assign item = product %}
+  {% if item %}
+    <div class="koun-pdp koun-reveal">
+      <div class="koun-pdp__media">
+        {% if item.badge %}<span class="koun-card__badge">{{ item.badge }}</span>{% endif %}
+        {% if item.images[0].url %}
+          <img src="{{ item.images[0].url }}" alt="{{ item.name | escape }}" width="800" height="800">
+        {% elsif item.image %}
+          <img src="{{ item.image }}" alt="{{ item.name | escape }}" width="800" height="800">
+        {% else %}
+          <span class="koun-card__placeholder" data-letter="{{ item.name | slice: 0 }}" aria-hidden="true"></span>
+        {% endif %}
+      </div>
+      <div class="koun-pdp__info">
+        <span class="koun-hero__badge">{% if isRTL %}تسليم فوري{% else %}Instant delivery{% endif %}</span>
+        {% if item.category %}<span class="koun-card__eyebrow" dir="auto">{% if isRTL and item.categoryAr %}{{ item.categoryAr }}{% else %}{{ item.category }}{% endif %}</span>{% endif %}
+        <h1 class="koun-pdp__title" dir="auto">{% if isRTL and item.nameAr %}{{ item.nameAr }}{% else %}{{ item.name }}{% endif %}</h1>
+        <p class="koun-price" dir="ltr"><span class="koun-price__now">{{ item.price | money }}</span>{% if item.compareAtPrice > item.price %}<s class="koun-price__was">{{ item.compareAtPrice | money }}</s>{% endif %}</p>
+        {% if item.description %}<div class="koun-prose" dir="auto">{{ item.description | newline_to_br }}</div>{% endif %}
+
+        <div class="koun-buybox">
+          <label class="koun-field koun-field--inline">
+            <span>{% if isRTL %}الكمية{% else %}Quantity{% endif %}</span>
+            <span class="koun-stepper" data-koun-stepper>
+              <button type="button" data-step="-1" aria-label="{% if isRTL %}تقليل الكمية{% else %}Decrease quantity{% endif %}">−</button>
+              <input name="quantity" value="1" min="1" inputmode="numeric" aria-label="{% if isRTL %}الكمية{% else %}Quantity{% endif %}">
+              <button type="button" data-step="1" aria-label="{% if isRTL %}زيادة الكمية{% else %}Increase quantity{% endif %}">+</button>
+            </span>
+          </label>
+          <button type="button" class="koun-btn koun-btn--primary" data-koun-action="add-to-cart" data-product-id="{{ item.id }}">{% if isRTL %}أضف للسلة{% else %}Add to cart{% endif %}</button>
+          <a class="koun-btn koun-btn--outline" href="/checkout">{% if isRTL %}شراء سريع{% else %}Quick checkout{% endif %}</a>
+        </div>
+
+        <ul class="koun-feature-list">
+          <li>{% if isRTL %}الكود يظهر في الطلب فوراً بعد الدفع{% else %}Code appears on your order right after payment{% endif %}</li>
+          <li>{% if isRTL %}اكسب نقاط مكافآت مع كل عملية شراء{% else %}Earn reward points with every purchase{% endif %}</li>
+          <li>{% if isRTL %}دعم متاح عند الحاجة{% else %}Support is available when needed{% endif %}</li>
+        </ul>
+      </div>
+    </div>
+  {% else %}
+    <div class="koun-empty" role="status"><p>{% if isRTL %}المنتج غير موجود{% else %}Product not found{% endif %}</p></div>
+  {% endif %}
+</section>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

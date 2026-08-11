@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "payment": {
+      "type": "payment",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "payment"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "description": "Every screen the Purple Cards storefront can render. The app is a single-page React application: there is no URL router — the App component in source/index.html holds a `screen` state string and renders one screen branch at a time, plus a set of always-mounted overlays. `route` below is the logical route the screen corresponds to (and the route the Liquid theme layer uses in templates/); `stateValue` is the exact value of the `screen` state that renders it.",
+  "entryFile": "source/index.html",
+  "rootComponent": "App (declared inline in source/index.html)",
+  "mountNode": "<div id=\"root\"></div>",
+  "screenState": {
+    "variable": "screen",
+    "initial": "home",
+    "values": ["home", "browse", "product", "checkout", "success", "loyalty", "profile", "notifications", "favourites"],
+    "onChange": "useEffect scrolls window to 0,0 on every screen change"
+  },
+  "persistentChrome": [
+    { "component": "Header", "file": "source/pc-Chrome.js", "visibility": "desktop and tablet (hidden under the mobile breakpoint by source/mobile-chrome.css)", "contains": ["logo", "search trigger", "MegaMenu categories", "CurrencyMenu", "SettingsMenu", "NotificationBell", "ProfileMenu", "cart button with count badge", "loyalty entry"] },
+    { "component": "NavBar", "file": "source/pc-Chrome.js", "props": "activeIdx, onPick, onPickCat, onView", "items": ["Home", "All Categories", "Purple Loyalty"], "note": "activeIdx 0/1/2 maps to home / browse / loyalty" },
+    { "component": "MobileAppBar", "file": "source/mobile-chrome.js", "visibility": "mobile only", "contains": ["hamburger -> MobileDrawer", "logo -> home", "search -> SearchSheet", "notifications bell (requires sign-in, otherwise opens SignInModal)"] },
+    { "component": "MobileTabBar", "file": "source/mobile-nav.js", "visibility": "mobile only, fixed to bottom", "tabs": ["Home", "Browse", "Search", "Rewards", "Cart", "Account"], "note": "Account tab opens SignInModal when signed out" },
+    { "component": "Footer", "file": "source/pc-Chrome.js", "renderedOn": ["home", "notifications", "favourites", "browse", "loyalty", "profile", "product"], "notRenderedOn": ["checkout", "success"] },
+    { "component": "ChatWidget", "file": "source/pc-ChatWidget.js", "visibility": "all screens", "opensVia": "floating button or the window event 'pc:open-chat' dispatched by MobileDrawer help" }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "stateValue": "home",
+      "themeTemplate": "templates/index.json -> sections/home.liquid",
+      "sectionHierarchy": [
+        { "component": "HeroCarousel", "file": "source/pc-Carousel.js", "purpose": "Auto-advancing promotional banner carousel with localized Arabic/English copy per slide; tapping a slide opens the matching product detail." },
+        { "component": "Categories", "file": "source/pc-Catalog.js", "purpose": "Category tile row; picking one opens the browse screen filtered to that category id." },
+        { "component": "Brands", "file": "source/pc-Catalog.js", "purpose": "Brand tiles (BrandTile / BrandCard). Primary tap opens the brand product; the quick action opens ProductModal; 'see all' opens browse." },
+        { "component": "ProductGrid", "file": "source/pc-Catalog.js", "purpose": "Filterable product grid of PC_PRODUCTS with a category filter chip row (filterCat state). Card tap opens product detail; quick-buy opens ProductModal." },
+        { "component": "AppDownloadCTA", "file": "source/pc-Chrome.js", "purpose": "App download band with PhoneMockup2 and QR code (DownloadQRBtn / QRCodeSVG)." },
+        { "component": "Footer", "file": "source/pc-Chrome.js" }
+      ],
+      "wrapper": "<main class=\"pc-wrap\" id=\"pc-main\"> preceded by a visually hidden <h1> (class sr-only) carrying the bilingual page title",
+      "navigatesTo": ["browse", "product", "checkout (via quick buy)", "loyalty", "profile"]
+    },
+    {
+      "name": "Category browse / all categories",
+      "route": "/collections",
+      "stateValue": "browse",
+      "entryComponent": "CategoriesPage",
+      "file": "source/pc-CategoriesPage.js",
+      "themeTemplate": "templates/list-collections.json, templates/collection.json -> sections/categories.liquid, sections/product-list.liquid",
+      "props": "initialCat, onBack, onView, onQuick",
+      "notes": "initialCat comes from browseCat state; 'all' shows the full catalogue. CSS prefix cb- in source/kit.css.",
+      "navigatesTo": ["product", "home"]
+    },
+    {
+      "name": "Product detail",
+      "route": "/products/:id",
+      "stateValue": "product",
+      "entryComponent": "ProductDetailScreen",
+      "file": "source/pc-Screens.js",
+      "themeTemplate": "templates/product.json -> sections/product-details.liquid",
+      "props": "product, onBack, onBuyNow, onAddToCart, isSignedIn, onSignIn",
+      "childComponents": ["RegionPicker", "CoinSelector", "CardTypeChip", "RedeemDropdown", "StockTag", "Money"],
+      "notes": "Denomination / region / coin-amount selection lives here. Buy now goes straight to checkout with a single item; add to cart adds and returns home with a toast.",
+      "navigatesTo": ["checkout", "home"]
+    },
+    {
+      "name": "Checkout",
+      "route": "/checkout",
+      "stateValue": "checkout",
+      "entryComponent": "CheckoutScreen",
+      "file": "source/pc-Screens.js",
+      "themeTemplate": "templates/page.checkout.json -> sections/checkout.liquid, sections/payment.liquid",
+      "props": "items, isSignedIn, onSignIn, onBack, onSuccess",
+      "childComponents": ["ProcessingStep", "Money"],
+      "notes": "Footer and NavBar chrome are intentionally not rendered on this screen. onSuccess records the order via PcOrders.add({ items }) then moves to the success screen."
+    },
+    {
+      "name": "Order success",
+      "route": "/checkout/success",
+      "stateValue": "success",
+      "entryComponent": "OrderSuccessScreen",
+      "file": "source/pc-Screens.js",
+      "childComponents": ["OrderCodeCard"],
+      "notes": "Shows the delivered code(s) with copy affordances. Actions: buy again (returns to product) or browse (home)."
+    },
+    {
+      "name": "Purple Loyalty centre",
+      "route": "/pages/loyalty-points",
+      "stateValue": "loyalty",
+      "entryComponent": "LoyaltyCenter",
+      "file": "source/pc-Loyalty.js",
+      "themeTemplate": "templates/page.loyalty-points.json -> sections/loyalty-points.liquid",
+      "props": "onBack, onToast, isSignedIn, onSignIn, onShop, onRewardRedeemed, onGoProfile",
+      "sectionHierarchy": [
+        { "component": "LoyBar", "purpose": "points balance bar" },
+        { "component": "LoyHeroCompact", "purpose": "tier hero with mascot artwork" },
+        { "component": "LoyTabs", "purpose": "tab switcher between loyalty sub-sections" },
+        { "component": "LoyDailyMissions", "file": "source/pc-Loyalty.js", "purpose": "daily missions, progress persisted under PC_MISSIONS_LS" },
+        { "component": "LoyQuests" },
+        { "component": "LoyEarnGrid", "purpose": "how-to-earn cards; icon containers use the standard rounded-square (14px radius) treatment" },
+        { "component": "LoyRewardsStore", "file": "source/pc-LoyaltyRewards.js", "purpose": "redeemable rewards catalogue" },
+        { "component": "LoyRedeemConfirm", "file": "source/pc-LoyaltyRewards.js", "purpose": "redeem confirmation, fires confetti (source/confetti.js) and calls onRewardRedeemed" },
+        { "component": "LoyAchievements" },
+        { "component": "LoyStreak" },
+        { "component": "LoySurprise" },
+        { "component": "LoyReferral" },
+        { "component": "LoyLevelLadder / LoyLevelUp" },
+        { "component": "LoyRules / LoyFaq / LoyIntro" }
+      ],
+      "tierVisualisations": [
+        { "component": "LoyTierJourney", "file": "source/pc-TierJourney.js", "css": "source/tier-journey.css" },
+        { "component": "LoyTierVillage", "file": "source/pc-TierVillage.js", "css": "source/tier-village.css" },
+        { "component": "LoyTierRealm", "file": "source/pc-TierRealm.js", "css": "source/tier-realm.css" },
+        { "component": "LoyTierRealm2", "file": "source/pc-TierRealm2.js", "css": "source/tier-realm2.css", "assets": "source/r2-*.png, source/r2-*.webp, source/assets/r2-*.webp" }
+      ],
+      "data": "source/loyalty-data.js",
+      "spec": "docs/LOYALTY-SPEC.md (full written specification of the loyalty programme)"
+    },
+    {
+      "name": "Profile / account",
+      "route": "/account",
+      "stateValue": "profile",
+      "entryComponent": "ProfileScreen",
+      "file": "source/pc-Profile.js",
+      "themeTemplate": "templates/customers/account.json -> sections/profile.liquid, sections/orders.liquid, sections/account-settings.liquid",
+      "props": "member, purchaseHistory, redeemedHistory, onBack, onOpenLoyalty, onReorder, onLogout, lang, completionVariant, initialTab, focusField",
+      "tabs": ["orders", "settings"],
+      "childComponents": ["ProfCompletionCard", "ProfCompletionBar", "ProfStepper", "ProfCompletionModal", "ProfAvatarInline", "AvatarPickerModal", "ProfOrderItem", "ProfRewardItem", "ProfCodeRow", "ProfEmptyState", "ProfPhoneRow", "ProfDOBRow", "ProfGenderRow", "ProfLocationRow", "ProfPhoneLockedRow", "ProfEmailInputRow", "ProfChipGrid", "ProfSection", "ProfPrefs", "ProfLockedView", "ProfConfirmStrip"],
+      "notes": "completionVariant is driven by the Tweaks panel ('Hybrid' | 'Card'). focusField ({id, n}) scrolls/focuses a specific settings field when the profile is opened from the mobile drawer.",
+      "data": "source/profile-data.js, window.PC_ORDER_HISTORY, redeemedHistory state in App"
+    },
+    {
+      "name": "Notifications",
+      "route": "/pages/notifications",
+      "stateValue": "notifications",
+      "entryComponent": "NotificationsScreen",
+      "file": "source/pc-Chrome.js",
+      "themeTemplate": "templates/page.notifications.json -> sections/notifications.liquid",
+      "props": "onBack, onOpenLoyalty, onOpenRewards, onOrders",
+      "store": "PcNotifStore (source/pc-Chrome.js) — also backs the header NotificationBell badge"
+    },
+    {
+      "name": "Favourites / wishlist",
+      "route": "/pages/wishlist",
+      "stateValue": "favourites",
+      "entryComponent": "FavouritesPage",
+      "file": "source/pc-Catalog.js",
+      "themeTemplate": "templates/page.wishlist.json, templates/page.favourite.json -> sections/wishlist.liquid, sections/favourite.liquid",
+      "props": "onBack, onOpen, onQuick, onShop",
+      "emptyState": "rendered by FavouritesPage when the wishlist is empty; primary action calls onShop -> browse"
+    }
+  ],
+  "overlays": [
+    { "component": "ProductModal", "file": "source/pc-Panels.js", "trigger": "quick-buy action on any product/brand card", "condition": "active !== null", "props": "p, isSignedIn, onSignIn, onClose, onAdd, onBuyNow", "notes": "Quick checkout modal — shows product name, denomination options and price." },
+    { "component": "CartDrawer", "file": "source/pc-Panels.js", "trigger": "cart button (header or mobile tab bar)", "condition": "cartOpen", "props": "items, onClose, onCheckout, onQty, onRemove, onReorder, isSignedIn", "notes": "Slides in from the inline-end edge; RTL-aware. Checkout moves items to checkoutItems, clears the cart and routes to checkout." },
+    { "component": "SignInModal", "file": "source/pc-Panels.js", "condition": "signin", "props": "onClose, onDone, onGuest", "notes": "onDone sets isSignedIn true and toasts; onGuest closes with a 'continuing as guest' toast." },
+    { "component": "SuccessModal", "file": "source/pc-Panels.js", "condition": "success" },
+    { "component": "SearchSheet", "file": "source/mobile-nav.js", "condition": "searchOpen", "props": "open, onClose, onPick, onCategory", "states": ["results", "no matches (searchNoneTitle / searchNoneSub)", "category browse"] },
+    { "component": "MobileDrawer", "file": "source/mobile-chrome.js", "condition": "drawerOpen", "props": "open, onClose, isSignedIn, onSignIn, onOrders, onRewards, onProfile, onSettings, onHelp, onLogout, onPickCat, onAllCats, onView" },
+    { "component": "MegaMenu", "file": "source/pc-MegaMenu.js", "trigger": "hover/focus on the NavBar categories entry (desktop only)" },
+    { "component": "Toast", "file": "source/pc-Chrome.js", "condition": "toast !== ''", "autoDismissMs": 2200 },
+    { "component": "TweaksPanel", "file": "source/tweaks-panel.js", "notes": "Design-time control panel, not part of the shipped storefront UI. See docs/interactions-and-states.json -> tweaks." }
+  ]
+}

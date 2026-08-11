@@ -1,0 +1,45 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--profile" data-koun-section="profile">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}الملف الشخصي{% else %}Profile{% endif %}</h1>
+    </header>
+  {% if user %}
+    <ul class="koun-list">
+      <li class="koun-row"><span>{% if isRTL %}الاسم{% else %}Name{% endif %}</span><strong dir="auto">{{ user.fullName }}</strong></li>
+      <li class="koun-row"><span>{% if isRTL %}البريد الإلكتروني{% else %}Email{% endif %}</span><strong dir="ltr">{{ user.email }}</strong></li>
+      <li class="koun-row"><span>{% if isRTL %}الرصيد{% else %}Balance{% endif %}</span><strong dir="ltr">{{ balance | money }}</strong></li>
+      <li class="koun-row"><span>{% if isRTL %}النقاط{% else %}Points{% endif %}</span><strong dir="ltr">{{ points }}</strong></li>
+    </ul>
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}سجّل الدخول لعرض هذه الصفحة.{% else %}Sign in to view this page.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

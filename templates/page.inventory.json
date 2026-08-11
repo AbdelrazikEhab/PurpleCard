@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "inventory": {
+      "type": "inventory",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "inventory"
+  ]
+}

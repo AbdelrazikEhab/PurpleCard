@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "privacy-policy": {
+      "type": "privacy-policy",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "privacy-policy"
+  ]
+}

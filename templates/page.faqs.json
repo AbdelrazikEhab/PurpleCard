@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "faqs": {
+      "type": "faqs",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "faqs"
+  ]
+}

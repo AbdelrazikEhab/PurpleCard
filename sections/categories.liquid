@@ -1,0 +1,30 @@
+﻿{% comment %} Purple Cards categories. {% endcomment %}
+<section class="koun-section koun-section--categories" data-koun-section="categories">
+  <header class="koun-section__head koun-reveal">
+    <div>
+      <span class="koun-section__eyebrow">{% if isRTL %}اختصر الطريق{% else %}Quick browse{% endif %}</span>
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}التصنيفات{% else %}Categories{% endif %}</h1>
+    </div>
+  </header>
+  {% if categories.size > 0 %}
+    <div class="koun-grid koun-category-grid koun-reveal">
+      {% for cat in categories %}
+        <a class="koun-card koun-card--category" href="/categories/{{ cat.id }}" dir="auto">
+          <span class="koun-card__media">
+            {% if cat.image %}<img src="{{ cat.image }}" alt="{{ cat.name | escape }}" loading="lazy" width="96" height="96">{% else %}<span class="koun-card__placeholder" data-letter="{{ cat.name | slice: 0 }}" aria-hidden="true"></span>{% endif %}
+          </span>
+          <span class="koun-card__body">
+            <strong>{% if isRTL and cat.nameAr %}{{ cat.nameAr }}{% else %}{{ cat.name }}{% endif %}</strong>
+            <small>{% if isRTL %}تصفح الآن{% else %}Browse now{% endif %}</small>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="koun-empty" role="status"><p>{% if isRTL %}لا توجد تصنيفات بعد{% else %}No categories yet{% endif %}</p></div>
+  {% endif %}
+</section>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

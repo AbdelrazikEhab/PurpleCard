@@ -1,0 +1,132 @@
+{
+  "$schema": "https://purplecards.local/ai-index/v1",
+  "generated": "2026-08-11",
+  "project": {
+    "name": "Purple Cards",
+    "type": "bilingual (Arabic/English) gift-card and game top-up storefront",
+    "defaultLanguage": "ar",
+    "defaultDirection": "rtl",
+    "currencies": ["sar", "usd"],
+    "themes": ["light", "dark"]
+  },
+  "startHere": [
+    "README.md — what this archive is and how the layers relate",
+    "docs/architecture.md — how the application is built and boots",
+    "docs/pages.json — every screen, its component hierarchy and its navigation edges",
+    "source/index.html — the actual application entry point"
+  ],
+  "authority": "source/ is the authoritative implementation. The Liquid layer (layout/, sections/, snippets/, templates/, config/, locales/) is a compatibility representation of the same storefront; where they disagree, source/ wins.",
+  "entryPoints": {
+    "application": "source/index.html",
+    "rootComponent": "App (inline script at the end of source/index.html)",
+    "mountNode": "#root",
+    "themeLayout": "layout/theme.liquid",
+    "themeHomeTemplate": "templates/index.json"
+  },
+  "runtime": {
+    "framework": "React 18.3.1 (UMD, unpkg, SRI-pinned)",
+    "transpiler": "@babel/standalone 7.29.0 in-browser — no build step",
+    "icons": "lucide UMD, stamped via window.lucide.createIcons() in a useLayoutEffect",
+    "moduleStrategy": "each <script type=\"text/babel\"> has its own scope and publishes exports with Object.assign(window, {…}); the script order in source/index.html is load-bearing",
+    "howToRun": "serve source/ over any static HTTP server and open index.html"
+  },
+  "pages": {
+    "file": "docs/pages.json",
+    "count": 9,
+    "screens": ["home", "browse", "product", "checkout", "success", "loyalty", "profile", "notifications", "favourites"],
+    "routing": "single-page: App holds a `screen` state string, no URL router"
+  },
+  "components": {
+    "index": "docs/component-index.json",
+    "count": 120,
+    "detail": "docs/pages.json (hierarchy, props, purpose) and docs/theme-layer-mapping.json (Liquid ↔ React)",
+    "sourceFiles": [
+      "source/pc-Chrome.js — Header, NavBar, Footer, Toast, NotificationsScreen, notification store, menus, AppDownloadCTA",
+      "source/pc-Catalog.js — Categories, Brands, ProductCard, ProductGrid, FavouritesPage",
+      "source/pc-Carousel.js — HeroCarousel, ReorderStrip",
+      "source/pc-CategoriesPage.js — category browse screen",
+      "source/pc-Screens.js — ProductDetailScreen, CheckoutScreen, OrderSuccessScreen, RegionPicker, CoinSelector",
+      "source/pc-Panels.js — ProductModal, CartDrawer, SignInModal, SuccessModal",
+      "source/pc-Loyalty.js + source/pc-LoyaltyRewards.js — loyalty centre",
+      "source/pc-TierJourney.js, pc-TierVillage.js, pc-TierRealm.js, pc-TierRealm2.js — tier visualisations",
+      "source/pc-Profile.js — account screen and settings rows",
+      "source/mobile-chrome.js, source/mobile-nav.js — mobile app bar, drawer, tab bar, search sheet",
+      "source/pc-MegaMenu.js — desktop category mega menu",
+      "source/pc-ChatWidget.js — support chat",
+      "source/tweaks-panel.js — design-time variant panel (not part of the shipped UI)"
+    ]
+  },
+  "designSystem": {
+    "tokens": "docs/design-tokens.json — every CSS custom property with its exact declared value",
+    "typography": "docs/typography.json",
+    "darkMode": "docs/theming-dark-mode.json — 274 verbatim override rules",
+    "classInventory": "docs/css-class-inventory.json — all class names grouped by subsystem prefix",
+    "globalStyles": [
+      "source/colors_and_type.css — brand foundations (loaded first)",
+      "source/kit.css — component layer",
+      "source/tier-journey.css",
+      "source/tier-village.css",
+      "source/tier-realm.css",
+      "source/tier-realm2.css",
+      "source/responsive.css",
+      "source/mobile-chrome.css"
+    ],
+    "cascadeOrder": "colors_and_type.css → kit.css → tier-journey.css → tier-village.css → tier-realm.css → tier-realm2.css → responsive.css → mobile-chrome.css"
+  },
+  "responsive": {
+    "file": "docs/responsive-breakpoints.json",
+    "mediaBlocks": 106,
+    "distinctQueries": 35,
+    "strategy": "fluid clamp() type scale in the tokens, plus explicit @media layers in responsive.css and mobile-chrome.css; desktop chrome (Header, NavBar, MegaMenu) and mobile chrome (MobileAppBar, MobileDrawer, MobileTabBar, SearchSheet) are separate component sets swapped by display rules"
+  },
+  "i18n": {
+    "file": "docs/i18n-and-rtl.json",
+    "strings": "source/i18n.js (STRINGS.en / STRINGS.ar, 300 keys)",
+    "themeLocales": ["locales/ar.json", "locales/en.default.json"]
+  },
+  "interactions": {
+    "file": "docs/interactions-and-states.json",
+    "covers": ["app state table", "handlers", "hover/active/selected/focus/disabled/loading/empty/error/success states", "animations", "design-time tweaks", "custom events"]
+  },
+  "data": {
+    "file": "docs/data-model.json",
+    "sources": ["source/data.js", "source/loyalty-data.js", "source/profile-data.js", "source/logos.js"]
+  },
+  "assets": {
+    "map": "docs/asset-map.json",
+    "count": 73,
+    "directories": {
+      "source/assets/": "loyalty tier islands, mascots, realm backgrounds, xp icon",
+      "source/logos/": "brand logos (PSN, PUBG, Free Fire, Roblox, iTunes, OSN, Careem, STC, Yalla Ludo, Purple Cards Arabic logo)",
+      "source/pay/": "payment method marks (visa, mastercard, mada, apple pay, stc pay)",
+      "source/media/": "images decoded from inline base64 data URIs in the original source, byte-for-byte",
+      "source/fonts/": "self-hosted Tajawal Arabic faces",
+      "source/r2-*.png|webp, source/mascot-gift.webp": "tier realm v2 clouds, mascots and backgrounds"
+    },
+    "policy": "no asset was regenerated, resized or re-encoded"
+  },
+  "specs": [
+    "docs/LOYALTY-SPEC.md — full written specification of the Purple Loyalty programme",
+    "docs/CATEGORY-NAV-PLAN.md — category navigation plan",
+    "docs/PROJECT-README-original.md — the project's own README as it stands in the design project"
+  ],
+  "themeLayer": {
+    "mapping": "docs/theme-layer-mapping.json",
+    "layout": "layout/theme.liquid",
+    "sections": 37,
+    "snippets": ["snippets/product-card.liquid", "snippets/price.liquid", "snippets/empty-state.liquid"],
+    "templates": 35,
+    "config": ["config/settings_schema.json", "config/settings_data.json"],
+    "assets": "assets/ — theme.css, theme.js, Tajawal faces and brand marks used by the Liquid layer"
+  },
+  "fileRelationships": {
+    "source/index.html": ["all source/*.css", "all source/*.js", "source/*.js"],
+    "source/kit.css": ["source/media/embedded-019.png"],
+    "source/colors_and_type.css": ["source/fonts/Tajawal-*.ttf", "Google Fonts: Poppins, Plus Jakarta Sans, JetBrains Mono"],
+    "source/pc-Loyalty.js": ["source/loyalty-data.js", "source/pc-LoyaltyRewards.js", "source/pc-TierJourney.js", "source/pc-TierVillage.js", "source/pc-TierRealm.js", "source/pc-TierRealm2.js", "source/confetti.js"],
+    "source/pc-Profile.js": ["source/profile-data.js"],
+    "source/pc-Catalog.js": ["source/data.js", "source/logos.js"],
+    "source/pc-Screens.js": ["source/data.js", "source/currency.js"],
+    "all components": ["source/i18n.js (LangContext, ThemeContext, STRINGS)", "source/currency.js (CurrencyContext, Money)"]
+  }
+}

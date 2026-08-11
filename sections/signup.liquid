@@ -1,0 +1,15 @@
+﻿<section class="koun-section koun-section--signup" data-koun-section="signup">
+  <header class="koun-section__head koun-reveal"><div><span class="koun-section__eyebrow">{% if isRTL %}ابدأ المكافآت{% else %}Start rewards{% endif %}</span><h1 class="koun-section__title" dir="auto">{% if isRTL %}إنشاء حساب{% else %}Create account{% endif %}</h1></div></header>
+  <div class="koun-two-col koun-reveal">
+    <form class="koun-form koun-form--wide" data-koun-action="signup">
+      <div class="koun-field"><label for="af-name">{% if isRTL %}الاسم الكامل{% else %}Full name{% endif %}</label><input id="af-name" name="fullName" required></div>
+      <div class="koun-field"><label for="af-email">{% if isRTL %}البريد الإلكتروني{% else %}Email{% endif %}</label><input id="af-email" name="email" type="email" required dir="ltr"></div>
+      <div class="koun-field"><label for="af-pass">{% if isRTL %}كلمة المرور{% else %}Password{% endif %}</label><input id="af-pass" name="password" type="password" required></div>
+      <button type="submit" class="koun-btn koun-btn--primary">{% if isRTL %}إنشاء حساب{% else %}Create account{% endif %}</button>
+    </form>
+    <aside class="koun-summary"><img src="{{ 'pc-mascot-dancing.png' | asset_url }}" alt="" width="120" height="120"><h2>{% if isRTL %}كل عملية شراء تكسبك{% else %}Every purchase earns{% endif %}</h2><p>{% if isRTL %}اجمع النقاط وافتح خصومات وهدايا رقمية من نظام الولاء.{% else %}Collect points and unlock discounts and digital gifts through loyalty.{% endif %}</p></aside>
+  </div>
+</section>
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

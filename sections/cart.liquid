@@ -1,0 +1,44 @@
+﻿{% comment %} Purple Cards cart. {% endcomment %}
+<section class="koun-section koun-section--cart" data-koun-section="cart">
+  <header class="koun-section__head koun-reveal">
+    <div>
+      <span class="koun-section__eyebrow">{% if isRTL %}طلبك{% else %}Your order{% endif %}</span>
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}السلة{% else %}Cart{% endif %}</h1>
+    </div>
+    <a class="koun-link" href="/products">{% if isRTL %}متابعة التسوق{% else %}Keep shopping{% endif %}</a>
+  </header>
+  {% if cart.items.size > 0 %}
+    <div class="koun-two-col koun-reveal">
+      <ul class="koun-list">
+        {% for line in cart.items %}
+          <li class="koun-row koun-cart-line">
+            <div class="koun-row__main">
+              {% if line.image %}<img class="koun-row__img" src="{{ line.image }}" alt="{{ line.name | escape }}" width="72" height="72">{% else %}<span class="koun-row__img koun-row__img--empty"></span>{% endif %}
+              <div>
+                <p class="koun-row__title" dir="auto">{{ line.name }}</p>
+                <p class="koun-row__meta" dir="ltr">{{ line.quantity }} × {{ line.price | money }}</p>
+              </div>
+            </div>
+            <button type="button" class="koun-btn koun-btn--ghost koun-btn--sm" data-koun-action="remove-from-cart" data-product-id="{{ line.productId }}">{% if isRTL %}إزالة{% else %}Remove{% endif %}</button>
+          </li>
+        {% endfor %}
+      </ul>
+      <aside class="koun-summary">
+        <h2>{% if isRTL %}ملخص الطلب{% else %}Order summary{% endif %}</h2>
+        <div class="koun-row koun-row--total"><span>{% if isRTL %}الإجمالي{% else %}Total{% endif %}</span><strong dir="ltr">{{ cart.total | money }}</strong></div>
+        <p>{% if isRTL %}سيتم تسليم الأكواد رقمياً بعد تأكيد الدفع مباشرة.{% else %}Codes are delivered digitally right after payment confirmation.{% endif %}</p>
+        <a class="koun-btn koun-btn--primary koun-btn--block" href="/checkout">{% if isRTL %}إتمام الطلب{% else %}Checkout{% endif %}</a>
+      </aside>
+    </div>
+  {% else %}
+    <div class="koun-empty koun-empty--hero" role="status">
+      <img src="{{ 'purple-mascot-curious.png' | asset_url }}" alt="" width="120" height="120">
+      <p>{% if isRTL %}سلتك فارغة، اختر بطاقة وابدأ الشحن.{% else %}Your cart is empty. Pick a card and start topping up.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/products">{% if isRTL %}تصفح البطاقات{% else %}Browse cards{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

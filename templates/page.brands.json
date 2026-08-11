@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "brands": {
+      "type": "brands",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "brands"
+  ]
+}

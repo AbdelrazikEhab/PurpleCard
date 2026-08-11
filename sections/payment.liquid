@@ -1,0 +1,35 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--payment" data-koun-section="payment">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}الدفع{% else %}Payment{% endif %}</h1>
+    </header>
+  <div class="koun-empty" role="status">
+      <p>{% if isRTL %}تُفتح خطوة الدفع تلقائيًا بعد تأكيد الطلب.{% else %}The payment step opens automatically after you place an order.{% endif %}</p>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

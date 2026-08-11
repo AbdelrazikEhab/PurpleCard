@@ -1,0 +1,662 @@
+{
+  "description": "Original filename -> archive path -> files that reference it. Assets flagged extractedFromInlineDataURIIn were embedded as base64 data URIs in the original source and were decoded byte-for-byte into source/media/; the referencing file now points at the extracted file. Nothing was regenerated, resized or re-encoded. Assets with an empty referencedBy list are present in the original project and shipped here for completeness but are not referenced by the current build (mostly alternative tier-artwork variants).",
+  "totalAssets": 101,
+  "assets": [
+    {
+      "archivePath": "source/assets/island-cabin.png",
+      "originalFilename": "island-cabin.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/isle-bronze.png",
+      "originalFilename": "isle-bronze.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/isle-gold.png",
+      "originalFilename": "isle-gold.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/isle-platinum.png",
+      "originalFilename": "isle-platinum.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/isle-silver.png",
+      "originalFilename": "isle-silver.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/isle-vip.png",
+      "originalFilename": "isle-vip.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/mascot-curious.png",
+      "originalFilename": "mascot-curious.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/r2-bronze.webp",
+      "originalFilename": "r2-bronze.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/r2-gold.webp",
+      "originalFilename": "r2-gold.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/r2-platinum.webp",
+      "originalFilename": "r2-platinum.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/r2-silver.webp",
+      "originalFilename": "r2-silver.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/r2-vip.webp",
+      "originalFilename": "r2-vip.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/realm-landscape.png",
+      "originalFilename": "realm-landscape.png",
+      "referencedBy": [
+        "source/pc-TierRealm.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/realm-portrait.png",
+      "originalFilename": "realm-portrait.png",
+      "referencedBy": [
+        "source/pc-TierRealm.js"
+      ]
+    },
+    {
+      "archivePath": "source/assets/realm2-bg.png",
+      "originalFilename": "realm2-bg.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/realm2-mascot.png",
+      "originalFilename": "realm2-mascot.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/realm2-sunset.webp",
+      "originalFilename": "realm2-sunset.webp",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/assets/xp-icon.svg",
+      "originalFilename": "xp-icon.svg",
+      "referencedBy": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-Black.ttf",
+      "originalFilename": "Tajawal-Black.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-Bold.ttf",
+      "originalFilename": "Tajawal-Bold.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-ExtraBold.ttf",
+      "originalFilename": "Tajawal-ExtraBold.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-ExtraLight.ttf",
+      "originalFilename": "Tajawal-ExtraLight.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-Light.ttf",
+      "originalFilename": "Tajawal-Light.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-Medium.ttf",
+      "originalFilename": "Tajawal-Medium.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/fonts/Tajawal-Regular.ttf",
+      "originalFilename": "Tajawal-Regular.ttf",
+      "referencedBy": [
+        "source/colors_and_type.css"
+      ]
+    },
+    {
+      "archivePath": "source/logos/arabic-logo.png",
+      "originalFilename": "arabic-logo.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/arabic-logo.svg",
+      "originalFilename": "arabic-logo.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/careem.svg",
+      "originalFilename": "careem.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/freefire.png",
+      "originalFilename": "freefire.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/itunes.webp",
+      "originalFilename": "itunes.webp",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/osn.png",
+      "originalFilename": "osn.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/psn.png",
+      "originalFilename": "psn.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/pubg.png",
+      "originalFilename": "pubg.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/roblox.png",
+      "originalFilename": "roblox.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/stc.svg",
+      "originalFilename": "stc.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/logos/yallaludo.png",
+      "originalFilename": "yallaludo.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/media/embedded-001.png",
+      "originalFilename": "embedded-001.png",
+      "extractedFromInlineDataURIIn": "source/pc-ChatWidget.js",
+      "referencedBy": [
+        "source/pc-ChatWidget.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-002.png",
+      "originalFilename": "embedded-002.png",
+      "extractedFromInlineDataURIIn": "source/pc-ChatWidget.js",
+      "referencedBy": [
+        "source/pc-ChatWidget.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-003.png",
+      "originalFilename": "embedded-003.png",
+      "extractedFromInlineDataURIIn": "source/pc-Panels.js",
+      "referencedBy": [
+        "source/pc-Panels.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-004.png",
+      "originalFilename": "embedded-004.png",
+      "extractedFromInlineDataURIIn": "source/pc-Panels.js",
+      "referencedBy": [
+        "source/pc-Panels.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-005.png",
+      "originalFilename": "embedded-005.png",
+      "extractedFromInlineDataURIIn": "source/pc-Panels.js",
+      "referencedBy": [
+        "source/pc-Panels.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-006.png",
+      "originalFilename": "embedded-006.png",
+      "extractedFromInlineDataURIIn": "source/pc-Screens.js",
+      "referencedBy": [
+        "source/pc-Screens.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-007.png",
+      "originalFilename": "embedded-007.png",
+      "extractedFromInlineDataURIIn": "source/pc-CategoriesPage.js",
+      "referencedBy": [
+        "source/pc-CategoriesPage.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-008.png",
+      "originalFilename": "embedded-008.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-009.png",
+      "originalFilename": "embedded-009.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-010.png",
+      "originalFilename": "embedded-010.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-011.png",
+      "originalFilename": "embedded-011.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-012.png",
+      "originalFilename": "embedded-012.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-013.webp",
+      "originalFilename": "embedded-013.webp",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-014.png",
+      "originalFilename": "embedded-014.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-015.png",
+      "originalFilename": "embedded-015.png",
+      "extractedFromInlineDataURIIn": "source/pc-Chrome.js",
+      "referencedBy": [
+        "source/pc-Chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-019.png",
+      "originalFilename": "embedded-019.png",
+      "extractedFromInlineDataURIIn": "source/kit.css",
+      "referencedBy": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-101.png",
+      "originalFilename": "embedded-101.png",
+      "extractedFromInlineDataURIIn": "source/mobile-nav.js",
+      "referencedBy": [
+        "source/mobile-nav.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-102.png",
+      "originalFilename": "embedded-102.png",
+      "extractedFromInlineDataURIIn": "source/mobile-chrome.js",
+      "referencedBy": [
+        "source/mobile-chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/media/embedded-103.png",
+      "originalFilename": "embedded-103.png",
+      "extractedFromInlineDataURIIn": "source/mobile-chrome.js",
+      "referencedBy": [
+        "source/mobile-chrome.js"
+      ]
+    },
+    {
+      "archivePath": "source/pay/apple-pay.svg",
+      "originalFilename": "apple-pay.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/pay/mada.svg",
+      "originalFilename": "mada.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/pay/mastercard.svg",
+      "originalFilename": "mastercard.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/pay/stc-pay.svg",
+      "originalFilename": "stc-pay.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/pay/visa.svg",
+      "originalFilename": "visa.svg",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/uploads/Amazon.png",
+      "originalFilename": "Amazon.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Apple-3.png",
+      "originalFilename": "Apple-3.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Apple-f3c95072.png",
+      "originalFilename": "Apple-f3c95072.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/FreeFire.png",
+      "originalFilename": "FreeFire.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Genshin.png",
+      "originalFilename": "Genshin.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Netflix.png",
+      "originalFilename": "Netflix.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/New Project-7-2.png",
+      "originalFilename": "New Project-7-2.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/uploads/New Project-7-3.png",
+      "originalFilename": "New Project-7-3.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/uploads/New Project-7.png",
+      "originalFilename": "New Project-7.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/uploads/New Project-8-srgb.png",
+      "originalFilename": "New Project-8-srgb.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/uploads/Playstation.png",
+      "originalFilename": "Playstation.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Pubg-2 copy-3.png",
+      "originalFilename": "Pubg-2 copy-3.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Pubg-3.png",
+      "originalFilename": "Pubg-3.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Pubg-5.png",
+      "originalFilename": "Pubg-5.png",
+      "referencedBy": [
+        "source/data.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Razer Gold.png",
+      "originalFilename": "Razer Gold.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Steam.png",
+      "originalFilename": "Steam.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Valorant.png",
+      "originalFilename": "Valorant.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/uploads/Xbox.png",
+      "originalFilename": "Xbox.png",
+      "referencedBy": [
+        "source/logos.js"
+      ]
+    },
+    {
+      "archivePath": "source/mascot-gift.webp",
+      "originalFilename": "mascot-gift.webp",
+      "referencedBy": [
+        "source/pc-LoyaltyRewards.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-bg-mobile.webp",
+      "originalFilename": "r2-bg-mobile.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-bg.webp",
+      "originalFilename": "r2-bg.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-1.png",
+      "originalFilename": "r2-cloud-1.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-10.png",
+      "originalFilename": "r2-cloud-10.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-2.png",
+      "originalFilename": "r2-cloud-2.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-3.png",
+      "originalFilename": "r2-cloud-3.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-4.png",
+      "originalFilename": "r2-cloud-4.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-5.png",
+      "originalFilename": "r2-cloud-5.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-6.png",
+      "originalFilename": "r2-cloud-6.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-7.png",
+      "originalFilename": "r2-cloud-7.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-8.png",
+      "originalFilename": "r2-cloud-8.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-cloud-9.png",
+      "originalFilename": "r2-cloud-9.png",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-mascot-bronze-n.webp",
+      "originalFilename": "r2-mascot-bronze-n.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-mascot-bronze.png",
+      "originalFilename": "r2-mascot-bronze.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/r2-mascot-gold-n.webp",
+      "originalFilename": "r2-mascot-gold-n.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-mascot-gold.png",
+      "originalFilename": "r2-mascot-gold.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/r2-mascot-platinum-n.webp",
+      "originalFilename": "r2-mascot-platinum-n.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-mascot-platinum.png",
+      "originalFilename": "r2-mascot-platinum.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/r2-mascot-silver-n.webp",
+      "originalFilename": "r2-mascot-silver-n.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-mascot-silver.png",
+      "originalFilename": "r2-mascot-silver.png",
+      "referencedBy": []
+    },
+    {
+      "archivePath": "source/r2-mascot-vip-n.webp",
+      "originalFilename": "r2-mascot-vip-n.webp",
+      "referencedBy": [
+        "source/pc-TierRealm2.js"
+      ]
+    },
+    {
+      "archivePath": "source/r2-mascot-vip.png",
+      "originalFilename": "r2-mascot-vip.png",
+      "referencedBy": []
+    }
+  ]
+}

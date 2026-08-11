@@ -1,0 +1,56 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--orders" data-koun-section="orders">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}طلباتي{% else %}My orders{% endif %}</h1>
+    </header>
+  {% if user %}
+    {% if orders.size > 0 %}
+      <ul class="koun-list">
+        {% for order in orders %}
+          <li class="koun-row">
+            <div>
+              <p class="koun-row__title" dir="ltr">#{{ order.orderNumber }}</p>
+              <p class="koun-row__meta">{{ order.status }}</p>
+            </div>
+            <strong dir="ltr">{{ order.totalAmount | money }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="koun-empty" role="status">
+      <p>{% if isRTL %}لا توجد طلبات بعد{% else %}No orders yet{% endif %}</p>
+    </div>
+    {% endif %}
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}سجّل الدخول لعرض هذه الصفحة.{% else %}Sign in to view this page.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

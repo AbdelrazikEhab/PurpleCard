@@ -1,0 +1,28 @@
+{
+  "general": {
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account",
+    "home": "Home",
+    "menu": "Menu"
+  },
+  "products": {
+    "title": "Products",
+    "add_to_cart": "Add to cart",
+    "empty": "No products yet",
+    "sold_out": "Sold out"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "checkout": "Checkout",
+    "total": "Total"
+  },
+  "customer": {
+    "login": "Log in",
+    "signup": "Create account",
+    "orders": "My orders",
+    "wallet": "Wallet",
+    "logout": "Log out"
+  }
+}

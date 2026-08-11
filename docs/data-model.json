@@ -1,0 +1,55 @@
+{
+  "description": "Shape of the static content that drives the storefront. All of it is plain JavaScript published on window by the data files; there is no API and no CMS.",
+  "files": {
+    "source/data.js": {
+      "publishes": ["PC_PRODUCTS", "PC_CAT_BRANDS", "PC_CATEGORIES", "PC_COIN_PACKAGES", "PC_COIN_CUSTOM", "PC_COIN_QUICKS", "ITUNES_REGIONS", "YALLA_LUDO_CURRENCIES", "_sar", "pcCoinPrice"],
+      "productShape": {
+        "id": "string, stable slug used as the route key",
+        "cat": "category id",
+        "brandId": "brand id, links to PC_CAT_BRANDS",
+        "name / name_ar": "bilingual title",
+        "sub / sub_ar": "bilingual subtitle",
+        "desc / desc_ar": "bilingual description",
+        "amts": "array of selectable denominations",
+        "price": "base amount in the authored currency",
+        "cur": "currency symbol/code the denominations are authored in ('$', 'SAR', '€', '₺', 'AED', 'CA$')",
+        "amtLabels": "optional map of denomination -> in-game quantity label (e.g. 10 -> '5,150' diamonds)",
+        "popular": "optional array of highlighted denominations",
+        "image / logo": "asset reference, see docs/asset-map.json"
+      },
+      "pricing": {
+        "base": "USD",
+        "sarRate": 3.75,
+        "helper": "_sar(v) = v / 3.75 converts an authored SAR figure back to the USD base",
+        "coinTiers": [
+          { "under": 5000, "sarPerCoin": 0.011 },
+          { "under": 20000, "sarPerCoin": 0.0102 },
+          { "under": 50000, "sarPerCoin": 0.0096 },
+          { "under": 250000, "sarPerCoin": 0.009 },
+          { "under": 1000000, "sarPerCoin": 0.0085 },
+          { "from": 1000000, "sarPerCoin": 0.008 }
+        ],
+        "rounding": "nearest 0.5 SAR",
+        "customTopUp": { "min": 500, "max": 10000000, "step": 100, "premium": 1.05, "quickPicks": [1000, 5000, 30000, 100000, 1000000] }
+      }
+    },
+    "source/loyalty-data.js": {
+      "publishes": ["tier definitions", "missions", "quests", "rewards catalogue", "achievements", "earn rules", "PC_EARN_RATE", "PC_REDEEMED_HISTORY"],
+      "notes": "Reward and earn cards are colour-coded from the fixed 10-colour category palette (purple, pink, cyan, orange, red, teal, blue and neighbours) — no off-palette colours. Icon containers are rounded squares with a 14px radius, solid violet tint on light surfaces and translucent white on gradient banners.",
+      "spec": "docs/LOYALTY-SPEC.md"
+    },
+    "source/profile-data.js": {
+      "publishes": ["PC_MEMBER", "PC_ORDER_HISTORY", "PC_REDEEMED_HISTORY"],
+      "orderShape": "{ id, date, items:[{ ...product, amt, cur, qty }], total, status, code }",
+      "redeemedShape": "{ id: 'RWD-<timestamp>', icon, isNew, grad, name, name_ar, cost, date, code, status }"
+    },
+    "source/logos.js": { "publishes": "brand logo registry", "assets": "source/logos/*.svg, *.png, *.webp" },
+    "source/i18n.js": { "publishes": ["STRINGS", "LangContext", "useLang", "ThemeContext", "useTheme"], "keys": 300, "see": "docs/i18n-and-rtl.json" },
+    "source/currency.js": { "publishes": ["PC_RATE", "CurrencyContext", "useCurrency", "Money", "Riyal"], "notes": "Riyal renders the Saudi riyal symbol glyph; Money formats an amount in the active currency and forces dir=\"ltr\"." }
+  },
+  "localStorage": [
+    { "key": "pc-currency", "values": ["sar", "usd"] },
+    { "key": "pc-dark", "values": ["1", "0"] },
+    { "key": "PC_MISSIONS_LS", "purpose": "daily-mission progress (constant declared in source/pc-Loyalty.js)" }
+  ]
+}

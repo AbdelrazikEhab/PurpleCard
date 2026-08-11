@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "loyalty-points": {
+      "type": "loyalty-points",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "loyalty-points"
+  ]
+}

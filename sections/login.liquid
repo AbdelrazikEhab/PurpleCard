@@ -1,0 +1,14 @@
+﻿<section class="koun-section koun-section--login" data-koun-section="login">
+  <header class="koun-section__head koun-reveal"><div><span class="koun-section__eyebrow">{% if isRTL %}حساب Purple{% else %}Purple account{% endif %}</span><h1 class="koun-section__title" dir="auto">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</h1></div></header>
+  <div class="koun-two-col koun-reveal">
+    <form class="koun-form koun-form--wide" data-koun-action="login">
+      <div class="koun-field"><label for="af-email">{% if isRTL %}البريد الإلكتروني{% else %}Email{% endif %}</label><input id="af-email" name="email" type="email" required dir="ltr"></div>
+      <div class="koun-field"><label for="af-pass">{% if isRTL %}كلمة المرور{% else %}Password{% endif %}</label><input id="af-pass" name="password" type="password" required></div>
+      <button type="submit" class="koun-btn koun-btn--primary">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</button>
+    </form>
+    <aside class="koun-summary"><img src="{{ 'pc-mascot-curious.png' | asset_url }}" alt="" width="120" height="120"><h2>{% if isRTL %}نقاطك بانتظارك{% else %}Your points are waiting{% endif %}</h2><p>{% if isRTL %}ادخل لحفظ طلباتك ومتابعة مكافآتك واسترداد أكوادك بسهولة.{% else %}Sign in to save orders, track rewards, and redeem codes easily.{% endif %}</p><a class="koun-btn koun-btn--secondary koun-btn--block" href="/register">{% if isRTL %}إنشاء حساب{% else %}Create account{% endif %}</a></aside>
+  </div>
+</section>
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

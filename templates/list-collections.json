@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "categories": {
+      "type": "categories",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "categories"
+  ]
+}

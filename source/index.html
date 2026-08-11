@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit — Web Store" name="Web Store — Homepage" subtitle="Full storefront: header, hero, categories, catalog, modals, cart" viewport="1200x760" -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple Cards — Store</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="kit.css?v=116">
+<link rel="stylesheet" href="tier-journey.css?v=1">
+<link rel="stylesheet" href="tier-village.css?v=4">
+<link rel="stylesheet" href="tier-realm.css?v=1">
+<link rel="stylesheet" href="tier-realm2.css?v=19">
+<link rel="stylesheet" href="responsive.css?v=31">
+<link rel="stylesheet" href="mobile-chrome.css?v=13">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#7C3AED"/><text x="100" y="112" font-size="64" text-anchor="middle" fill="#fff" font-family="sans-serif">P</text></svg></template>
+<div id="root"></div>
+
+<!-- Load order: i18n first, then data, then components -->
+<script type="text/babel" src="i18n.js?v=4"></script>
+<script type="text/babel" src="currency.js"></script>
+<script src="logos.js"></script>
+<script type="text/babel" src="data.js"></script>
+<script type="text/babel" src="loyalty-data.js?v=4"></script>
+<script type="text/babel" src="profile-data.js?v=3"></script>
+<script src="confetti.js"></script>
+<script type="text/babel" src="pc-MegaMenu.js?v=3"></script>
+<script type="text/babel" src="pc-Chrome.js?v=13"></script>
+<script type="text/babel" src="pc-Carousel.js?v=2"></script>
+<script type="text/babel" src="pc-Catalog.js?v=5"></script>
+<script type="text/babel" src="pc-CategoriesPage.js"></script>
+<script type="text/babel" src="pc-Panels.js?v=14"></script>
+<script type="text/babel" src="pc-Screens.js?v=8"></script>
+<script type="text/babel" src="pc-LoyaltyRewards.js?v=6"></script>
+<script type="text/babel" src="pc-TierJourney.js"></script>
+<script type="text/babel" src="pc-TierVillage.js?v=3"></script>
+<script type="text/babel" src="pc-TierRealm.js?v=1"></script>
+<script type="text/babel" src="pc-TierRealm2.js?v=29"></script>
+<script type="text/babel" src="pc-Loyalty.js?v=14"></script>
+<script type="text/babel" src="pc-Profile.js?v=16"></script>
+<script type="text/babel" src="mobile-nav.js?v=2"></script>
+<script type="text/babel" src="mobile-chrome.js?v=8"></script>
+<script type="text/babel" src="pc-ChatWidget.js"></script>
+<script type="text/babel" src="tweaks-panel.js"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "vibe": "Purple",
+  "surface": "Clean",
+  "density": "Airy",
+  "completion": "Hybrid"
+}/*EDITMODE-END*/;
+const { useState, useEffect, useLayoutEffect } = React;
+
+function App() {
+  const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [lang, setLang]           = useState('ar');
+  const [currency, setCurrencyState] = useState(() => localStorage.getItem('pc-currency') || 'sar');
+  const setCurrency = (c) => { localStorage.setItem('pc-currency', c); setCurrencyState(c); };
+  const [dark, setDark]           = useState(() => localStorage.getItem('pc-dark') === '1');
+  const [screen, setScreen]       = useState('home'); // 'home' | 'browse' | 'product' | 'checkout' | 'success'
+  const [detailProd, setDetailProd] = useState(null);
+  const [browseCat, setBrowseCat] = useState('all');
+  const [checkoutItems, setCheckoutItems] = useState([]);
+  const [navIdx, setNavIdx]       = useState(0);
+  const [filterCat, setFilterCat] = useState('all');
+  const [active, setActive]       = useState(null);   // quick-buy modal (carousel)
+  const [cart, setCart]           = useState([]);
+  const [cartOpen, setCartOpen]   = useState(false);
+  const [success, setSuccess]     = useState(false);
+  const [signin, setSignin]       = useState(false);
+  const [profileTab, setProfileTab] = useState('orders');
+  const [profileFocus, setProfileFocus] = useState(null);  const [searchOpen, setSearchOpen] = useState(false);
+  const [toast, setToast]         = useState('');
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [redeemedHistory, setRedeemedHistory] = useState(() => [...(window.PC_REDEEMED_HISTORY || [])]);
+
+  const addRedeemedReward = (reward, code) => {
+    setRedeemedHistory(h => [{
+      id: 'RWD-' + Date.now(),
+      icon: reward.icon,
+      isNew: true,
+      grad: reward.grad || null,
+      name: reward.name,
+      name_ar: reward.name_ar,
+      cost: reward.cost,
+      date: new Date().toISOString().replace(/\.\d+Z$/, ''),
+      code,
+      status: 'delivered',
+    }, ...h]);
+  };
+
+  const t = k => STRINGS[lang][k];
+
+  const toggleDark = () => setDark(d => {
+    const next = !d;
+    localStorage.setItem('pc-dark', next ? '1' : '0');
+    return next;
+  });
+
+  // Scroll to top on screen change
+  useEffect(() => { window.scrollTo(0,0); }, [screen]);
+
+  // Sync dir + lang + dark theme on <html>
+  useEffect(() => {
+    document.documentElement.dir  = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+    document.body.style.background = dark ? '#1E1735' : '';
+  }, [lang, dark]);
+
+  // Re-run Lucide icon stamping before paint (avoids a flash of blank icons on re-render)
+  useLayoutEffect(() => { if (window.lucide) window.lucide.createIcons(); });
+
+  // Toast auto-dismiss
+  useEffect(() => {
+    if (toast) { const id = setTimeout(() => setToast(''), 2200); return () => clearTimeout(id); }
+  }, [toast]);
+
+  // ── Tweaks: inject CSS overrides for vibe / surface / density ──
+  useEffect(() => {
+    const VIBES = {
+      Purple: '',
+      Rose:     ':root{--violet-50:#FFF0F5;--violet-100:#FFD6E7;--violet-200:#FFB3CF;--violet-300:#FF85B3;--violet-400:#F0508A;--violet-500:#E03D7A;--violet-600:#D6306A;--violet-700:#B8235A;--violet-800:#96194A;--violet-900:#700F36;--brand-bright:#FF6B9D;--brand-core:#E8365A;--brand-deep:#C01E48;--brand-glow:#FF9EBF;--grad-brand:linear-gradient(150deg,#FF6B9D 0%,#E8365A 42%,#C01E48 100%);--grad-brand-v:linear-gradient(180deg,#FF9EBF 0%,#D6306A 50%,#C01E48 100%);--grad-glow:radial-gradient(120% 120% at 30% 20%,#FF9EBF 0%,#E8365A 45%,#C01E48 100%);--shadow-brand:0 12px 30px rgba(214,48,106,.38);--ring:color-mix(in srgb,#D6306A 45%,transparent);}',
+      Ocean:    ':root{--violet-50:#EFF8FF;--violet-100:#D6EEFF;--violet-200:#ADDBFF;--violet-300:#75C0FF;--violet-400:#3DA5F9;--violet-500:#1C8FD9;--violet-600:#0E7EBB;--violet-700:#0A69A0;--violet-800:#075280;--violet-900:#033D61;--brand-bright:#38B6FF;--brand-core:#0E7EBB;--brand-deep:#055A8E;--brand-glow:#80D4FF;--grad-brand:linear-gradient(150deg,#38B6FF 0%,#0E7EBB 42%,#055A8E 100%);--grad-brand-v:linear-gradient(180deg,#80D4FF 0%,#0E7EBB 50%,#055A8E 100%);--grad-glow:radial-gradient(120% 120% at 30% 20%,#80D4FF 0%,#0E7EBB 45%,#055A8E 100%);--shadow-brand:0 12px 30px rgba(14,126,187,.38);--ring:color-mix(in srgb,#0E7EBB 45%,transparent);}',
+      Midnight: ':root{--violet-50:#F0EEFF;--violet-100:#DDD8FF;--violet-200:#BCB3FF;--violet-300:#9585FF;--violet-400:#7560FF;--violet-500:#5940E8;--violet-600:#3D1FA0;--violet-700:#311285;--violet-800:#230D68;--violet-900:#170849;--brand-bright:#7560FF;--brand-core:#4D30D4;--brand-deep:#1E0E78;--brand-glow:#9585FF;--grad-brand:linear-gradient(150deg,#7560FF 0%,#4D30D4 42%,#1E0E78 100%);--grad-brand-v:linear-gradient(180deg,#9585FF 0%,#3D1FA0 50%,#1E0E78 100%);--grad-glow:radial-gradient(120% 120% at 30% 20%,#9585FF 0%,#4D30D4 45%,#1E0E78 100%);--shadow-brand:0 12px 30px rgba(61,31,160,.38);--ring:color-mix(in srgb,#3D1FA0 45%,transparent);}',
+    };
+    const SURFACES = {
+      Clean: '',
+      Frosted:  `.pc-pcard,.cb-card,.loy-earn,.loy-tier,.loy-ach,.loy-reward,.loy-vip,.loy-streak{background:rgba(255,255,255,.58)!important;backdrop-filter:blur(20px) saturate(1.8)!important;-webkit-backdrop-filter:blur(20px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.72)!important;}[data-theme=dark] .pc-pcard,[data-theme=dark] .cb-card,[data-theme=dark] .loy-earn,[data-theme=dark] .loy-tier,[data-theme=dark] .loy-ach,[data-theme=dark] .loy-reward,[data-theme=dark] .loy-vip,[data-theme=dark] .loy-streak{background:rgba(26,18,48,.45)!important;backdrop-filter:blur(20px) saturate(1.4)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4)!important;border:1px solid rgba(255,255,255,.09)!important;}`,
+      Elevated: `.pc-pcard{box-shadow:0 18px 52px rgba(92,18,172,.16),0 4px 12px rgba(27,26,34,.07)!important;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s!important;}.pc-pcard:hover{transform:translateY(-8px) scale(1.005)!important;box-shadow:0 32px 72px rgba(92,18,172,.24),0 8px 20px rgba(27,26,34,.09)!important;}.cb-card{box-shadow:0 14px 40px rgba(92,18,172,.14),0 3px 10px rgba(27,26,34,.06)!important;}.cb-card:hover{transform:translateY(-7px)!important;box-shadow:0 28px 60px rgba(92,18,172,.22),0 6px 16px rgba(27,26,34,.08)!important;}`,
+    };
+    const DENSITIES = {
+      Airy:    '',
+      Compact: `.pc-grid{grid-template-columns:repeat(5,1fr)!important;gap:14px!important;}.pc-sec{margin-top:36px!important;}.pc-pcard .art{height:144px!important;}.pc-pcard .pbody{padding:10px 16px 22px!important;}`,
+    };
+    let el = document.getElementById('pc-tweaks-style');
+    if (!el) { el = document.createElement('style'); el.id = 'pc-tweaks-style'; document.head.appendChild(el); }
+    el.textContent = (VIBES[tw.vibe]||'') + (SURFACES[tw.surface]||'') + (DENSITIES[tw.density]||'');
+  }, [tw.vibe, tw.surface, tw.density]);
+
+  const goHome = () => setScreen('home');
+
+  const openBrowse = (cat = 'all') => { setBrowseCat(cat); setScreen('browse'); };
+
+  const openProduct = (p) => {
+    setDetailProd(p);
+    setScreen('product');
+  };
+
+  // guest first-purchase nudge: surface the points value they'd earn by signing in
+  const guestEarn = (item) => Math.round(pcToUSD(item.amt, item.cur) * (item.qty || 1) * PC_EARN_RATE);
+  const addToast = (item) => setToast(
+    isSignedIn ? t('addedToCart')
+    : `${t('addedToCart')} · ${lang === 'ar' ? `سجّل لتكسب +${window.pcN(guestEarn(item))} نقطة` : `Sign in to earn +${window.pcN(guestEarn(item))} pts`}`
+  );
+  const addToCart = (item) => {
+    setCart(c => [...c, item]);
+    setActive(null);
+    addToast(item);
+  };
+  const addToCartFromDetail = (item) => {
+    setCart(c => [...c, item]);
+    addToast(item);
+    goHome();
+  };
+  const buyNow = (item) => {
+    setCheckoutItems([item]);
+    setScreen('checkout');
+  };
+  const changeQty = (idx, d) => setCart(c => {
+    const it = c[idx];
+    if (it && it.qty + d < 1) return c;
+    return c.map((x, i) => i === idx ? { ...x, qty: x.qty + d } : x);
+  });
+  const removeItem = (idx) => setCart(c => c.filter((_, i) => i !== idx));
+  const reorder = (item) => {
+    setCart(c => [...c, { ...item, qty: item.qty || 1 }]);
+    setCartOpen(true);
+    addToast(item);
+  };
+  const cartCheckout = () => {
+    setCheckoutItems(cart);
+    setCartOpen(false);
+    setCart([]);
+    setScreen('checkout');
+  };
+  const cartCount = cart.reduce((s, i) => s + i.qty, 0);
+
+  const ctxVal   = { lang, setLang, t };
+  const themeVal = { dark, toggleDark };
+  const curVal   = { currency, setCurrency, rate: PC_RATE };
+
+  return (
+    <ThemeContext.Provider value={themeVal}>
+    <CurrencyContext.Provider value={curVal}>
+    <LangContext.Provider value={ctxVal}>
+      <div className="pc-app" data-theme={dark ? 'dark' : undefined} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
+        <a className="pc-skiplink" href="#pc-main">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
+        <Header
+          cartCount={cartCount}
+          currency={currency}
+          onCurrency={() => setCurrency(currency === 'sar' ? 'usd' : 'sar')}
+          onCart={() => setCartOpen(true)}
+          onLogo={goHome}
+          onSearch={() => setSearchOpen(true)}
+          onSignIn={() => setSignin(true)}
+          onOpenLoyalty={() => { setNavIdx(2); setScreen('loyalty'); }}
+          isSignedIn={isSignedIn}
+          onProfile={(tab) => { setProfileTab(tab || 'orders'); setScreen('profile'); }}
+          onWishlist={() => setScreen('favourites')}
+          onLogout={() => { setIsSignedIn(false); setScreen('home'); setToast(t('loggedOut')); }}
+          onViewAllNotifs={() => setScreen('notifications')}
+        />
+        <MobileAppBar
+          isSignedIn={isSignedIn}
+          onMenu={() => setDrawerOpen(true)}
+          onLogo={goHome}
+          onSearch={() => setSearchOpen(true)}
+          onNotifs={() => { if (isSignedIn) setScreen('notifications'); else setSignin(true); }}
+        />
+        <MobileDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          isSignedIn={isSignedIn}
+          onSignIn={() => setSignin(true)}
+          onOrders={() => { setProfileTab('orders'); setScreen('profile'); }}
+          onRewards={() => { setNavIdx(2); setScreen('loyalty'); }}
+          onProfile={() => { setProfileTab('settings'); setProfileFocus({ id: 'email', n: Date.now() }); setScreen('profile'); }}
+          onSettings={() => { setProfileTab('settings'); setProfileFocus({ id: 'phone', n: Date.now() }); setScreen('profile'); }}
+          onHelp={() => window.dispatchEvent(new CustomEvent('pc:open-chat'))}
+          onLogout={() => { setIsSignedIn(false); setScreen('home'); setToast(t('loggedOut')); }}
+          onPickCat={cat => { setNavIdx(1); openBrowse(cat); }}
+          onAllCats={() => { setNavIdx(1); openBrowse('all'); }}
+          onView={openProduct}
+        />
+        <NavBar activeIdx={navIdx} onPick={idx => { setNavIdx(idx); if (idx === 1) openBrowse('all'); else if (idx === 2) setScreen('loyalty'); else goHome(); }} onPickCat={cat => { setNavIdx(1); openBrowse(cat); }} onView={openProduct}/>
+
+        {/* ===== SCREEN ROUTER ===== */}
+        {screen === 'home' && (
+          <>
+            <main className="pc-wrap" id="pc-main">
+              <h1 className="sr-only">{lang === 'ar' ? 'بيربل كاردز — بطاقات الهدايا وشحن الألعاب' : 'Purple Cards — gift cards & game top-ups'}</h1>
+              <HeroCarousel onTopUp={it => {
+                const p = PC_PRODUCTS.find(x => x.cat === it.id) || PC_CAT_BRANDS.find(x => x.id === it.id) || PC_PRODUCTS[0];
+                openProduct(p);
+              }}/>
+              <Categories onPick={c => openBrowse(c.id)}/>
+              <Brands
+                onBrand={b => {
+                  const prod = PC_CAT_BRANDS.find(x => x.id === b.id);
+                  if (prod) openProduct(prod); else openBrowse('all');
+                }}
+                onQuick={b => {
+                  const prod = PC_CAT_BRANDS.find(x => x.id === b.id) || PC_PRODUCTS.find(x => x.brandId === b.id);
+                  if (prod) setActive(prod); else openBrowse('all');
+                }}
+                onSeeAll={() => openBrowse('all')}
+              />
+              <ProductGrid
+                products={PC_PRODUCTS}
+                filterCat={filterCat}
+                setFilterCat={setFilterCat}
+                onOpen={openProduct}
+                onQuick={p => setActive(p)}
+              />
+            </main>
+            <AppDownloadCTA/>
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'notifications' && (
+          <>
+            <NotificationsScreen
+              onBack={goHome}
+              onOpenLoyalty={() => { setNavIdx(2); setScreen('loyalty'); }}
+              onOpenRewards={() => { setNavIdx(2); setScreen('loyalty'); }}
+              onOrders={() => { setProfileTab('orders'); setScreen('profile'); }}
+            />
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'favourites' && (
+          <>
+            <FavouritesPage
+              onBack={goHome}
+              onOpen={openProduct}
+              onQuick={p => setActive(p)}
+              onShop={() => openBrowse('all')}
+            />
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'browse' && (
+          <>
+            <CategoriesPage
+              initialCat={browseCat}
+              onBack={goHome}
+              onView={openProduct}
+              onQuick={p => setActive(p)}
+            />
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'loyalty' && (
+          <>
+            <LoyaltyCenter
+              onBack={goHome}
+              onToast={setToast}
+              isSignedIn={isSignedIn}
+              onSignIn={() => setSignin(true)}
+              onShop={() => openBrowse('all')}
+              onRewardRedeemed={addRedeemedReward}
+              onGoProfile={() => setScreen('profile')}
+            />
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'profile' && (
+          <>
+            <ProfileScreen
+              member={PC_MEMBER}
+              purchaseHistory={window.PC_ORDER_HISTORY || []}
+              redeemedHistory={redeemedHistory}
+              onBack={goHome}
+              onOpenLoyalty={() => { setNavIdx(2); setScreen('loyalty'); }}
+              onReorder={(item) => buyNow(item)}
+              onLogout={() => { setIsSignedIn(false); setScreen('home'); setToast(t('loggedOut')); }}
+              lang={lang}
+              completionVariant={tw.completion}
+              initialTab={profileTab}
+              focusField={profileFocus}
+            />
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'product' && detailProd && (
+          <>
+            <ProductDetailScreen
+              product={detailProd}
+              onBack={goHome}
+              onBuyNow={buyNow}
+              onAddToCart={addToCartFromDetail}
+              isSignedIn={isSignedIn}
+              onSignIn={() => setSignin(true)}
+            />
+            <Footer/>
+          </>
+        )}
+
+        {screen === 'checkout' && (
+          <CheckoutScreen
+            items={checkoutItems}
+            isSignedIn={isSignedIn}
+            onSignIn={() => setSignin(true)}
+            onBack={goHome}
+            onSuccess={() => { try { PcOrders.add({ items: checkoutItems }); } catch(e){} setScreen('success'); }}
+          />
+        )}
+
+        {screen === 'success' && (
+          <OrderSuccessScreen
+            items={checkoutItems}
+            onBuyAgain={() => { setScreen('product'); }}
+            onBrowse={goHome}
+          />
+        )}
+
+        {/* Overlays (always rendered on top) */}
+        {active   && <ProductModal p={active} isSignedIn={isSignedIn} onSignIn={() => setSignin(true)} onClose={() => setActive(null)} onAdd={addToCart} onBuyNow={(item) => { setActive(null); buyNow(item); }}/>}
+        {cartOpen && <CartDrawer items={cart} onClose={() => setCartOpen(false)} onCheckout={cartCheckout} onQty={changeQty} onRemove={removeItem} onReorder={reorder} isSignedIn={isSignedIn}/>}
+        {success  && <SuccessModal onClose={() => setSuccess(false)}/>}
+        {signin   && <SignInModal onClose={() => setSignin(false)} onDone={() => { setSignin(false); setIsSignedIn(true); setToast(t('signedIn')); }} onGuest={() => { setSignin(false); setToast(t('continuingGuest')); }}/>}
+        <Toast msg={toast}/>
+        <ChatWidget/>
+        <MobileTabBar
+          screen={screen}
+          searchOpen={searchOpen}
+          cartCount={cartCount}
+          isSignedIn={isSignedIn}
+          onHome={() => { setNavIdx(0); goHome(); }}
+          onBrowse={() => { setNavIdx(1); openBrowse('all'); }}
+          onSearch={() => setSearchOpen(true)}
+          onRewards={() => { setNavIdx(2); setScreen('loyalty'); }}
+          onCart={() => setCartOpen(true)}
+          onProfile={() => { if (isSignedIn) { setProfileTab('orders'); setScreen('profile'); } else { setSignin(true); } }}
+        />
+        <SearchSheet
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onPick={(p) => { setSearchOpen(false); openProduct(p); }}
+          onCategory={(catId) => { setSearchOpen(false); setNavIdx(1); openBrowse(catId); }}
+        />
+        <TweaksPanel title="Tweaks">
+          <TweakSection label="Brand Vibe" />
+          <TweakSelect label="Palette" value={tw.vibe}
+            options={['Purple','Rose','Ocean','Midnight']}
+            onChange={v => setTweak('vibe', v)} />
+          <TweakSection label="Card Surface" />
+          <TweakRadio label="Style" value={tw.surface}
+            options={['Clean','Frosted','Elevated']}
+            onChange={v => setTweak('surface', v)} />
+          <TweakSection label="Layout" />
+          <TweakRadio label="Density" value={tw.density}
+            options={['Airy','Compact']}
+            onChange={v => setTweak('density', v)} />
+          <TweakSection label="Profile Completion" />
+          <TweakRadio label="Style" value={tw.completion}
+            options={['Hybrid','Card']}
+            onChange={v => setTweak('completion', v)} />
+        </TweaksPanel>
+      </div>
+    </LangContext.Provider>
+    </CurrencyContext.Provider>
+    </ThemeContext.Provider>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

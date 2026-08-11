@@ -1,0 +1,2271 @@
+{
+  "description": "Every React component declared in the project, in declaration order, with its source file, line number, destructured props signature, and the CSS class names it renders near its top. Read the file at the given line for the authoritative implementation — it is included verbatim in source/.",
+  "totalComponents": 120,
+  "files": [
+    {
+      "file": "source/pc-Carousel.js",
+      "components": [
+        {
+          "name": "HeroCarousel",
+          "line": 4,
+          "props": "{ onTopUp }",
+          "cssClassesNear": [
+            "pc-stage-wrap",
+            "pc-stage-head",
+            "pc-stage",
+            "pc-wheel",
+            "cover",
+            "cover-bg"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-Catalog.js",
+      "components": [
+        {
+          "name": "ReorderStrip",
+          "line": 64,
+          "props": "{ onReorder }",
+          "cssClassesNear": [
+            "pc-sec",
+            "pc-reorder-sec",
+            "pc-reorder-strip",
+            "pc-reorder-label",
+            "pc-reorder-row",
+            "pc-reorder-chip",
+            "pc-reorder-ico",
+            "pc-reorder-name",
+            "pc-sec-cats",
+            "pc-cats-scroll",
+            "pc-cats-row",
+            "pc-cat",
+            "pc-cat-circle",
+            "pc-cat-emoji",
+            "pc-cat-label",
+            "pc-pcard",
+            "art"
+          ]
+        },
+        {
+          "name": "LogoOrLetter",
+          "line": 92,
+          "props": "{ id, letter, size = 76, className }",
+          "cssClassesNear": [
+            "pc-sec",
+            "pc-sec-cats",
+            "pc-cats-scroll",
+            "pc-cats-row",
+            "pc-cat",
+            "pc-cat-circle",
+            "pc-cat-emoji",
+            "pc-cat-label",
+            "pc-pcard",
+            "art",
+            "bdg",
+            "bdg-disc",
+            "bdg-tr",
+            "ico",
+            "pc-pcard-quick",
+            "pbody",
+            "cat",
+            "name",
+            "pfoot",
+            "price-row",
+            "price-old",
+            "price"
+          ]
+        },
+        {
+          "name": "Categories",
+          "line": 130,
+          "props": "{ onPick }",
+          "cssClassesNear": [
+            "pc-sec",
+            "pc-sec-cats",
+            "pc-cats-scroll",
+            "pc-cats-row",
+            "pc-cat",
+            "pc-cat-circle",
+            "pc-cat-emoji",
+            "pc-cat-label",
+            "pc-pcard",
+            "art",
+            "bdg",
+            "bdg-disc",
+            "bdg-tr",
+            "ico",
+            "pc-pcard-quick",
+            "pbody",
+            "cat",
+            "name",
+            "pfoot",
+            "price-row",
+            "price-old",
+            "price",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall"
+          ]
+        },
+        {
+          "name": "StockTag",
+          "line": 150,
+          "props": "{ stock }",
+          "cssClassesNear": [
+            "pc-pcard",
+            "art",
+            "bdg",
+            "bdg-disc",
+            "bdg-tr",
+            "ico",
+            "pc-pcard-quick",
+            "pbody",
+            "cat",
+            "name",
+            "pfoot",
+            "price-row",
+            "price-old",
+            "price",
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-chips",
+            "pc-grid",
+            "pc-wrap"
+          ]
+        },
+        {
+          "name": "ProductCard",
+          "line": 165,
+          "props": "{ p, onOpen, onQuick }",
+          "cssClassesNear": [
+            "pc-pcard",
+            "art",
+            "bdg",
+            "bdg-disc",
+            "bdg-tr",
+            "ico",
+            "pc-pcard-quick",
+            "pbody",
+            "cat",
+            "name",
+            "pfoot",
+            "price-row",
+            "price-old",
+            "price",
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-chips",
+            "pc-grid",
+            "pc-wrap",
+            "pc-fav-empty",
+            "pc-fav-empty-ico"
+          ]
+        },
+        {
+          "name": "ProductGrid",
+          "line": 200,
+          "props": "{ products, filterCat, setFilterCat, onOpen, onQuick }",
+          "cssClassesNear": [
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-chips",
+            "pc-grid",
+            "pc-wrap",
+            "pc-fav-empty",
+            "pc-fav-empty-ico",
+            "pc-pillbtn",
+            "pc-cta",
+            "pc-brands-grid",
+            "pc-brand-card",
+            "pc-brand-img",
+            "pc-brand-letter",
+            "pc-brand-quick"
+          ]
+        },
+        {
+          "name": "FavouritesPage",
+          "line": 227,
+          "props": "{ onBack, onOpen, onQuick, onShop }",
+          "cssClassesNear": [
+            "pc-wrap",
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-fav-empty",
+            "pc-fav-empty-ico",
+            "pc-pillbtn",
+            "pc-cta",
+            "pc-grid",
+            "pc-brands-grid",
+            "pc-brand-card",
+            "pc-brand-img",
+            "pc-brand-letter",
+            "pc-brand-quick",
+            "pc-quick-txt",
+            "pc-brand-name"
+          ]
+        },
+        {
+          "name": "BrandTile",
+          "line": 275,
+          "props": "{ b }",
+          "cssClassesNear": [
+            "pc-brand-card",
+            "pc-brand-img",
+            "pc-brand-letter",
+            "pc-brand-quick",
+            "pc-quick-txt",
+            "pc-brand-name",
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-brands-grid"
+          ]
+        },
+        {
+          "name": "Brands",
+          "line": 297,
+          "props": "{ onBrand, onSeeAll, onQuick }",
+          "cssClassesNear": [
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-brands-grid"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-CategoriesPage.js",
+      "components": [
+        {
+          "name": "BrandCard",
+          "line": 5,
+          "props": "{ b, onView, onQuick }",
+          "cssClassesNear": [
+            "cb-card",
+            "cb-art",
+            "cb-letter",
+            "cb-quick",
+            "cb-body",
+            "cb-name"
+          ]
+        },
+        {
+          "name": "CategoriesPage",
+          "line": 35,
+          "props": "{ initialCat = 'all', onBack, onView, onQuick }",
+          "cssClassesNear": [
+            "pc-wrap",
+            "cb-page",
+            "sc-breadcrumb",
+            "sc-back",
+            "sc-crumb-sep",
+            "sc-crumb",
+            "sc-crumb-active",
+            "cb-head",
+            "cb-head-text",
+            "pc-overline",
+            "cb-title",
+            "cb-sub",
+            "cb-search",
+            "cb-search-x",
+            "cb-layout",
+            "cb-side",
+            "cb-side-block",
+            "cb-side-h",
+            "cb-catlist"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-ChatWidget.js",
+      "components": [
+        {
+          "name": "ChatWidget",
+          "line": 4,
+          "props": "",
+          "cssClassesNear": [
+            "pc-chat-panel",
+            "pc-chat-head",
+            "pc-chat-head-glow",
+            "pc-chat-avatar",
+            "pc-chat-online",
+            "pc-chat-head-txt",
+            "pc-chat-close",
+            "pc-chat-body",
+            "pc-chat-daystamp",
+            "pc-chat-bubavatar",
+            "pc-chat-bub",
+            "pc-chat-row",
+            "bot"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-Chrome.js",
+      "components": [
+        {
+          "name": "Icon",
+          "line": 4,
+          "props": "{ name, size=20, sw=2 }",
+          "cssClassesNear": [
+            "pc-pts-wrap",
+            "pc-pts-coin",
+            "pc-pts-pop",
+            "pc-pts-guest-hero",
+            "pc-pts-guest-badge",
+            "pc-pts-cta",
+            "pc-pts-textlink",
+            "pc-pts-unit",
+            "pc-pts-pop-head",
+            "pc-pts-tier",
+            "pc-pts-lvl",
+            "pc-pts-bal",
+            "pc-pts-balsub",
+            "pc-pts-bar",
+            "pc-pts-tonext"
+          ]
+        },
+        {
+          "name": "PointsPill",
+          "line": 8,
+          "props": "{ onOpen, isSignedIn = true, onSignIn }",
+          "cssClassesNear": [
+            "pc-pts-wrap",
+            "pc-pts-coin",
+            "pc-pts-pop",
+            "pc-pts-guest-hero",
+            "pc-pts-guest-badge",
+            "pc-pts-cta",
+            "pc-pts-textlink",
+            "pc-pts-unit",
+            "pc-pts-pop-head",
+            "pc-pts-tier",
+            "pc-pts-lvl",
+            "pc-pts-bal",
+            "pc-pts-balsub",
+            "pc-pts-bar",
+            "pc-pts-tonext"
+          ]
+        },
+        {
+          "name": "QRCodeSVG",
+          "line": 82,
+          "props": "",
+          "cssClassesNear": [
+            "pc-qr-wrap",
+            "pc-qr-trigger",
+            "pc-qr-pop",
+            "pc-qr-pop-title",
+            "pc-qr-canvas",
+            "pc-qr-stores",
+            "pc-qr-dot"
+          ]
+        },
+        {
+          "name": "DownloadQRBtn",
+          "line": 108,
+          "props": "",
+          "cssClassesNear": [
+            "pc-qr-wrap",
+            "pc-qr-trigger",
+            "pc-qr-pop",
+            "pc-qr-pop-title",
+            "pc-qr-canvas",
+            "pc-qr-stores",
+            "pc-qr-dot"
+          ]
+        },
+        {
+          "name": "NotifIcon",
+          "line": 175,
+          "props": "{ type }",
+          "cssClassesNear": [
+            "pc-notif-wrap",
+            "cnt"
+          ]
+        },
+        {
+          "name": "PcNotifStore",
+          "line": 187,
+          "props": "(",
+          "cssClassesNear": [
+            "pc-notif-wrap",
+            "cnt",
+            "pc-notif-pop",
+            "pc-notif-head",
+            "pc-notif-count",
+            "pc-notif-markall",
+            "pc-notif-pop-empty",
+            "pc-notif-list",
+            "pc-notif-ico",
+            "pc-notif-txt"
+          ]
+        },
+        {
+          "name": "NotificationBell",
+          "line": 213,
+          "props": "{ onViewAll }",
+          "cssClassesNear": [
+            "pc-notif-wrap",
+            "cnt",
+            "pc-notif-pop",
+            "pc-notif-head",
+            "pc-notif-count",
+            "pc-notif-markall",
+            "pc-notif-pop-empty",
+            "pc-notif-list",
+            "pc-notif-ico",
+            "pc-notif-txt",
+            "pc-notif-title",
+            "pc-notif-time",
+            "pc-notif-dot",
+            "pc-notif-foot"
+          ]
+        },
+        {
+          "name": "CurrencyMenu",
+          "line": 276,
+          "props": "",
+          "cssClassesNear": [
+            "pc-riyal-btn",
+            "pc-cur-dollar",
+            "pc-cur-wrap",
+            "pc-cur-chev",
+            "pc-cur-menu",
+            "pc-cur-opt-sym",
+            "pc-cur-opt-txt",
+            "pc-cur-opt-check",
+            "pc-settings-menu",
+            "pc-settings-pop",
+            "pc-settings-row",
+            "pc-settings-lbl",
+            "pc-settings-seg"
+          ]
+        },
+        {
+          "name": "OPTS",
+          "line": 288,
+          "props": "['sar', 'usd', 'kwd'].map(id",
+          "cssClassesNear": [
+            "pc-riyal-btn",
+            "pc-cur-dollar",
+            "pc-cur-wrap",
+            "pc-cur-chev",
+            "pc-cur-menu",
+            "pc-cur-opt-sym",
+            "pc-cur-opt-txt",
+            "pc-cur-opt-check",
+            "pc-settings-menu",
+            "pc-settings-pop",
+            "pc-settings-row",
+            "pc-settings-lbl",
+            "pc-settings-seg",
+            "pc-settings-switch-knob"
+          ]
+        },
+        {
+          "name": "SettingsMenu",
+          "line": 313,
+          "props": "",
+          "cssClassesNear": [
+            "pc-riyal-btn",
+            "pc-cur-dollar",
+            "pc-settings-menu",
+            "pc-settings-pop",
+            "pc-settings-row",
+            "pc-settings-lbl",
+            "pc-settings-seg",
+            "pc-settings-switch-knob",
+            "pc-profmenu-wrap",
+            "pc-profile-avatar",
+            "pc-cta-txt",
+            "pc-profmenu-chev",
+            "pc-profmenu-pop",
+            "pc-profmenu-item"
+          ]
+        },
+        {
+          "name": "CURS",
+          "line": 327,
+          "props": "['sar', 'usd', 'kwd'].map(id",
+          "cssClassesNear": [
+            "pc-riyal-btn",
+            "pc-cur-dollar",
+            "pc-settings-menu",
+            "pc-settings-pop",
+            "pc-settings-row",
+            "pc-settings-lbl",
+            "pc-settings-seg",
+            "pc-settings-switch-knob",
+            "pc-profmenu-wrap",
+            "pc-profile-avatar",
+            "pc-cta-txt",
+            "pc-profmenu-chev",
+            "pc-profmenu-pop",
+            "pc-profmenu-item",
+            "pc-profmenu-sep",
+            "pc-profmenu-logout"
+          ]
+        },
+        {
+          "name": "ProfileMenu",
+          "line": 366,
+          "props": "{ onProfile, onLogout }",
+          "cssClassesNear": [
+            "pc-profmenu-wrap",
+            "pc-profile-avatar",
+            "pc-cta-txt",
+            "pc-profmenu-chev",
+            "pc-profmenu-pop",
+            "pc-profmenu-item",
+            "pc-profmenu-sep",
+            "pc-profmenu-logout",
+            "pc-header",
+            "pc-wrap",
+            "pc-header-in",
+            "pc-logo",
+            "pc-logo-full",
+            "pc-search",
+            "pc-hicons",
+            "pc-hprefs",
+            "pc-iconbtn",
+            "pc-theme-toggle",
+            "pc-divider"
+          ]
+        },
+        {
+          "name": "Header",
+          "line": 407,
+          "props": "{ cartCount, currency, onCurrency, onCart, onLogo, onSearch, onSignIn, onOpenLoyalty, isSignedIn, onProfile, onWishlist, onLogout, onViewAllNotifs }",
+          "cssClassesNear": [
+            "pc-header",
+            "pc-wrap",
+            "pc-header-in",
+            "pc-logo",
+            "pc-logo-full",
+            "pc-search",
+            "pc-hicons",
+            "pc-hprefs",
+            "pc-iconbtn",
+            "pc-theme-toggle",
+            "pc-divider",
+            "pc-hide-mobile",
+            "cnt",
+            "pc-pillbtn",
+            "pc-cta",
+            "pc-cta-txt",
+            "pc-nav",
+            "pc-nav-qr"
+          ]
+        },
+        {
+          "name": "NavBar",
+          "line": 469,
+          "props": "{ activeIdx, onPick, onPickCat, onView }",
+          "cssClassesNear": [
+            "pc-wrap",
+            "pc-nav",
+            "pc-nav-qr"
+          ]
+        },
+        {
+          "name": "PhoneMockup2",
+          "line": 487,
+          "props": "",
+          "cssClassesNear": [
+            "pc-app-cta-wrap",
+            "pc-app-cta",
+            "pc-app-copy",
+            "pc-overline"
+          ]
+        },
+        {
+          "name": "Coin",
+          "line": 537,
+          "props": "{ size=28 }",
+          "cssClassesNear": [
+            "pc-app-cta-wrap",
+            "pc-app-cta",
+            "pc-app-copy",
+            "pc-overline",
+            "pc-app-cta-title",
+            "pc-app-cta-sub",
+            "pc-app-btns",
+            "pc-app-btn-dark"
+          ]
+        },
+        {
+          "name": "AppDownloadCTA",
+          "line": 547,
+          "props": "",
+          "cssClassesNear": [
+            "pc-app-cta-wrap",
+            "pc-app-cta",
+            "pc-app-copy",
+            "pc-overline",
+            "pc-app-cta-title",
+            "pc-app-cta-sub",
+            "pc-app-btns",
+            "pc-app-btn-dark",
+            "pc-app-scene",
+            "pc-app-glow",
+            "pc-o3",
+            "pc-o3-ring"
+          ]
+        },
+        {
+          "name": "FooterGroup",
+          "line": 633,
+          "props": "{ title, links }",
+          "cssClassesNear": [
+            "pc-footer-acc",
+            "pc-footer-group-links",
+            "pc-footer",
+            "pc-footer-wm",
+            "pc-footer-wm-ar",
+            "pc-footer-mesh",
+            "pc-footer-inner",
+            "pc-wrap",
+            "pc-footer-logo-row",
+            "pc-footer-cols",
+            "pc-footer-store-btns",
+            "pc-footer-store-btn"
+          ]
+        },
+        {
+          "name": "Footer",
+          "line": 649,
+          "props": "",
+          "cssClassesNear": [
+            "pc-footer",
+            "pc-footer-wm",
+            "pc-footer-wm-ar",
+            "pc-footer-mesh",
+            "pc-footer-inner",
+            "pc-wrap",
+            "pc-footer-logo-row",
+            "pc-footer-cols",
+            "pc-footer-store-btns",
+            "pc-footer-store-btn",
+            "pc-social",
+            "pc-social-btn"
+          ]
+        },
+        {
+          "name": "Toast",
+          "line": 723,
+          "props": "{ msg }",
+          "cssClassesNear": [
+            "pc-toast",
+            "pc-wrap",
+            "pc-notifpage",
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-notifpage-bar",
+            "pc-notifpage-filters",
+            "pc-notiffilter-cnt",
+            "pc-notifpage-markall",
+            "pc-notifpage-empty",
+            "pc-notifpage-empty-ico",
+            "pc-notifpage-groups",
+            "pc-notifpage-group"
+          ]
+        },
+        {
+          "name": "NotificationsScreen",
+          "line": 743,
+          "props": "{ onBack, onOpenLoyalty, onOpenRewards, onOrders }",
+          "cssClassesNear": [
+            "pc-wrap",
+            "pc-notifpage",
+            "pc-sec",
+            "pc-sec-head",
+            "ovl",
+            "pc-seeall",
+            "pc-notifpage-bar",
+            "pc-notifpage-filters",
+            "pc-notiffilter-cnt",
+            "pc-notifpage-markall",
+            "pc-notifpage-empty",
+            "pc-notifpage-empty-ico",
+            "pc-notifpage-groups",
+            "pc-notifpage-group",
+            "pc-notifpage-grouphead",
+            "pc-notifpage-list",
+            "pc-notifcard-ico",
+            "pc-notifcard-body",
+            "pc-notifcard-top"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-Loyalty.js",
+      "components": [
+        {
+          "name": "LoyBar",
+          "line": 8,
+          "props": "{ pct, grad, height = 12 }",
+          "cssClassesNear": [
+            "loy-bar",
+            "loy-bar-fill",
+            "loy-hero-aura",
+            "loy-hc-grid",
+            "loy-hc-main",
+            "loy-hc-who",
+            "loy-hc-greeting",
+            "loy-hc-tier-name"
+          ]
+        },
+        {
+          "name": "LoyHeroCompact",
+          "line": 21,
+          "props": "{ member, onGoRewards, isSignedIn = true, onSignIn }",
+          "cssClassesNear": [
+            "loy-hero-aura",
+            "loy-hc-grid",
+            "loy-hc-main",
+            "loy-hc-who",
+            "loy-hc-greeting",
+            "loy-hc-tier-name",
+            "loy-bal-label",
+            "loy-balance-num",
+            "loy-balance-unit",
+            "loy-balance-sub"
+          ]
+        },
+        {
+          "name": "LoyTabs",
+          "line": 231,
+          "props": "{ tab, setTab, lang }",
+          "cssClassesNear": [
+            "loy-tabs",
+            "loy-sec",
+            "loy-sec-head",
+            "loy-mission-timer",
+            "loy-store-grid",
+            "loy-missions-list",
+            "loy-reward-art",
+            "loy-reward-body",
+            "loy-reward-name",
+            "loy-reward-val",
+            "muted",
+            "loy-dual",
+            "loy-dual-xp",
+            "pc-xp-ico",
+            "loy-dual-pp"
+          ]
+        },
+        {
+          "name": "PC_MISSIONS_LS",
+          "line": 251,
+          "props": "",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-sec-head",
+            "loy-mission-timer",
+            "loy-store-grid",
+            "loy-missions-list",
+            "loy-reward-art",
+            "loy-reward-body",
+            "loy-reward-name",
+            "loy-reward-val",
+            "muted",
+            "loy-dual",
+            "loy-dual-xp",
+            "pc-xp-ico",
+            "loy-dual-pp",
+            "loy-reward-cta",
+            "loy-missions-complete"
+          ]
+        },
+        {
+          "name": "LoyDailyMissions",
+          "line": 252,
+          "props": "{ isAR, onShop, locked = false, onSignIn }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-sec-head",
+            "loy-mission-timer",
+            "loy-store-grid",
+            "loy-missions-list",
+            "loy-reward-art",
+            "loy-reward-body",
+            "loy-reward-name",
+            "loy-reward-val",
+            "muted",
+            "loy-dual",
+            "loy-dual-xp",
+            "pc-xp-ico",
+            "loy-dual-pp",
+            "loy-reward-cta",
+            "loy-missions-complete"
+          ]
+        },
+        {
+          "name": "LoyQuests",
+          "line": 339,
+          "props": "{ isAR, locked = false, onSignIn, onShop }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-sec-head",
+            "loy-store-grid",
+            "loy-quests",
+            "loy-reward-tag",
+            "lim",
+            "loy-reward-art",
+            "loy-reward-body",
+            "loy-reward-name",
+            "loy-reward-val",
+            "muted",
+            "loy-quest-prog",
+            "loy-dual",
+            "loy-dual-xp",
+            "pc-xp-ico",
+            "loy-dual-pp",
+            "loy-reward-btn",
+            "solo",
+            "loy-reward-cta"
+          ]
+        },
+        {
+          "name": "LoyEarnGrid",
+          "line": 387,
+          "props": "{ isAR, member, onShop, onGoProfile, locked = false, onSignIn }",
+          "cssClassesNear": []
+        },
+        {
+          "name": "LoyRules",
+          "line": 492,
+          "props": "{ isAR, member, locked = false }",
+          "cssClassesNear": [
+            "loy-two-currency",
+            "loy-cur",
+            "loy-cur-xp",
+            "loy-cur-ic",
+            "pc-xp-ico",
+            "loy-cur-txt",
+            "loy-cur-now",
+            "loy-cur-plus",
+            "loy-cur-pp"
+          ]
+        },
+        {
+          "name": "LoyIntro",
+          "line": 557,
+          "props": "{ isAR, open, onClose }",
+          "cssClassesNear": [
+            "loy-intro",
+            "loy-intro-x",
+            "loy-intro-head",
+            "loy-intro-steps",
+            "loy-intro-step",
+            "loy-intro-ic",
+            "loy-intro-n",
+            "loy-levelup",
+            "loy-levelup-ic",
+            "loy-levelup-txt",
+            "loy-levelup-x"
+          ]
+        },
+        {
+          "name": "LoyLevelUp",
+          "line": 598,
+          "props": "{ isAR }",
+          "cssClassesNear": [
+            "loy-levelup",
+            "loy-levelup-ic",
+            "loy-levelup-txt",
+            "loy-levelup-x",
+            "loy-sec",
+            "loy-sec-head",
+            "loy-ladder",
+            "loy-ladder-head",
+            "loy-ladder-badge",
+            "loy-ladder-htxt",
+            "loy-ladder-hxp",
+            "loy-ladder-chev",
+            "loy-ladder-rows",
+            "loy-ladder-dot",
+            "loy-ladder-name"
+          ]
+        },
+        {
+          "name": "LoyLevelLadder",
+          "line": 624,
+          "props": "{ member, isAR, locked = false }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-sec-head",
+            "loy-ladder",
+            "loy-ladder-head",
+            "loy-ladder-badge",
+            "loy-ladder-htxt",
+            "loy-ladder-hxp",
+            "loy-ladder-chev",
+            "loy-ladder-rows",
+            "loy-ladder-dot",
+            "loy-ladder-name",
+            "loy-ladder-meta",
+            "loy-ladder-xp",
+            "loy-ladder-pp",
+            "loy-faq",
+            "loy-faq-intro-btn"
+          ]
+        },
+        {
+          "name": "LoyFaq",
+          "line": 683,
+          "props": "{ isAR, onShowIntro }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-faq",
+            "loy-sec-head",
+            "loy-faq-intro-btn",
+            "loy-faq-list",
+            "loy-faq-q",
+            "loy-faq-chev",
+            "loy-faq-a"
+          ]
+        },
+        {
+          "name": "LoyaltyCenter",
+          "line": 716,
+          "props": "{ onBack, onToast, onShop, onRewardRedeemed, onGoProfile, isSignedIn = true, onSignIn }",
+          "cssClassesNear": [
+            "pc-wrap",
+            "loy-page",
+            "sc-breadcrumb",
+            "sc-back",
+            "sc-crumb-sep",
+            "sc-crumb",
+            "sc-crumb-active"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-LoyaltyRewards.js",
+      "components": [
+        {
+          "name": "LoyAchievements",
+          "line": 5,
+          "props": "{ member, claimed, onClaim, locked = false, onSignIn }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-sec-head",
+            "pc-overline",
+            "loy-filter-row",
+            "cnt",
+            "loy-ach-grid",
+            "loy-ach-top",
+            "loy-ach-ico",
+            "loy-dual",
+            "sm",
+            "loy-dual-xp",
+            "pc-xp-ico",
+            "loy-dual-pp",
+            "loy-ach-name",
+            "loy-ach-desc",
+            "loy-ach-prog",
+            "loy-ach-count"
+          ]
+        },
+        {
+          "name": "LoyRedeemConfirm",
+          "line": 101,
+          "props": "{ reward, balance, onConfirm, onCancel, onGoProfile, lang }",
+          "cssClassesNear": [
+            "loy-confirm-backdrop",
+            "loy-confirm",
+            "loy-confirm-art",
+            "loy-confirm-art-success",
+            "loy-confirm-body",
+            "loy-confirm-label",
+            "loy-confirm-label-success",
+            "loy-confirm-name",
+            "loy-confirm-value",
+            "loy-confirm-code-wrap",
+            "loy-confirm-code-label",
+            "loy-confirm-code",
+            "loy-confirm-code-val",
+            "loy-confirm-code-copy",
+            "loy-confirm-actions",
+            "loy-confirm-cancel",
+            "loy-confirm-cta",
+            "loy-confirm-cta-ghost"
+          ]
+        },
+        {
+          "name": "LoyRewardsStore",
+          "line": 244,
+          "props": "{ balance, onRedeem, onGoProfile, isSignedIn = true, onSignIn }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-sec-head",
+            "pc-overline",
+            "loy-afford-toggle",
+            "loy-afford-balance",
+            "loy-store-grid",
+            "loy-reward-tag",
+            "hot",
+            "lim",
+            "loy-reward-art",
+            "loy-reward-body",
+            "loy-reward-name",
+            "loy-reward-val",
+            "muted",
+            "loy-reward-cost",
+            "loy-reward-cta"
+          ]
+        },
+        {
+          "name": "LoyReferral",
+          "line": 335,
+          "props": "{ member, onToast, locked = false, onSignIn }",
+          "cssClassesNear": [
+            "loy-card",
+            "loy-refer",
+            "loy-refer-aura",
+            "loy-card-ico",
+            "loy-refer-rewards",
+            "loy-refer-r",
+            "loy-refer-plus",
+            "loy-refer-terms",
+            "loy-refer-linkrow",
+            "loy-refer-link",
+            "loy-refer-copy",
+            "loy-refer-stats",
+            "loy-streak",
+            "fire",
+            "loy-streak-now",
+            "loy-streak-marks",
+            "pp"
+          ]
+        },
+        {
+          "name": "LoyStreak",
+          "line": 378,
+          "props": "{ member }",
+          "cssClassesNear": [
+            "loy-card",
+            "loy-streak",
+            "loy-card-ico",
+            "fire",
+            "loy-streak-now",
+            "loy-streak-marks",
+            "pp",
+            "loy-sec",
+            "loy-surprise",
+            "loy-surprise-aura",
+            "loy-surprise-txt",
+            "pc-overline",
+            "loy-surprise-result"
+          ]
+        },
+        {
+          "name": "LoySurprise",
+          "line": 412,
+          "props": "{ locked = false, onSignIn }",
+          "cssClassesNear": [
+            "loy-sec",
+            "loy-surprise",
+            "loy-surprise-aura",
+            "loy-surprise-txt",
+            "pc-overline",
+            "loy-surprise-result"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-MegaMenu.js",
+      "components": [
+        {
+          "name": "MegaMenu",
+          "line": 6,
+          "props": "{ onPickCat, onView, label, active, onActivate }",
+          "cssClassesNear": [
+            "mm-wrap",
+            "mm-chev",
+            "mm-panel",
+            "mm-cats",
+            "mm-catrow-ico",
+            "mm-catrow-name",
+            "mm-catrow-chev",
+            "mm-brands",
+            "mm-brands-head",
+            "mm-brands-title",
+            "mm-brands-all",
+            "mm-grid",
+            "mm-brand",
+            "mm-brand-art",
+            "mm-brand-name"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-Panels.js",
+      "components": [
+        {
+          "name": "ProductModal",
+          "line": 4,
+          "props": "{ p, onClose, onAdd, onBuyNow, isSignedIn, onSignIn }",
+          "cssClassesNear": [
+            "pc-scrim",
+            "pc-modal",
+            "pc-modal-card",
+            "pc-x",
+            "pc-overline",
+            "sc-pdp-region-flag",
+            "sc-region-wrap",
+            "sc-field-label",
+            "sc-region-empty",
+            "sc-region-empty-flag",
+            "sc-region-empty-txt",
+            "sc-region-empty-sub"
+          ]
+        },
+        {
+          "name": "CartDrawer",
+          "line": 150,
+          "props": "{ items, onClose, onCheckout, onQty, onRemove, onReorder, isSignedIn }",
+          "cssClassesNear": [
+            "pc-scrim",
+            "pc-drawer",
+            "pc-drawer-head",
+            "pc-x",
+            "pc-drawer-body",
+            "pc-empty",
+            "pc-line",
+            "th",
+            "info",
+            "pc-line-actions",
+            "pc-qty",
+            "pc-line-del",
+            "pc-reorder-block",
+            "pc-reorder-block-head",
+            "pc-reorder-line",
+            "pc-reorder-add",
+            "pc-drawer-foot",
+            "pc-summary"
+          ]
+        },
+        {
+          "name": "SuccessModal",
+          "line": 234,
+          "props": "{ onClose }",
+          "cssClassesNear": [
+            "pc-scrim",
+            "pc-modal",
+            "pc-modal-card",
+            "pc-codebox",
+            "pc-copy",
+            "pc-btn-block",
+            "pc-auth-card",
+            "pc-auth-body",
+            "pc-auth-head",
+            "pc-auth-logo",
+            "pc-x",
+            "pc-auth-div",
+            "pc-btn-google"
+          ]
+        },
+        {
+          "name": "SignInModal",
+          "line": 260,
+          "props": "{ onClose, onDone, onGuest }",
+          "cssClassesNear": [
+            "pc-scrim",
+            "pc-modal",
+            "pc-modal-card",
+            "pc-auth-card",
+            "pc-auth-body",
+            "pc-auth-head",
+            "pc-auth-logo",
+            "pc-x",
+            "pc-btn-block",
+            "pc-auth-div",
+            "pc-btn-google",
+            "pc-btn-apple",
+            "pc-guest-link"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-Profile.js",
+      "components": [
+        {
+          "name": "ProfCodeRow",
+          "line": 115,
+          "props": "{ code, isAR }",
+          "cssClassesNear": [
+            "prof-code-row",
+            "prof-code-val",
+            "prof-code-copy",
+            "prof-item",
+            "prof-item-art",
+            "prof-item-body",
+            "prof-item-top",
+            "prof-item-name",
+            "prof-item-amount",
+            "prof-item-meta",
+            "prof-item-ref",
+            "prof-meta-dot",
+            "prof-status",
+            "delivered",
+            "prof-reorder-btn",
+            "prof-new-badge",
+            "pp",
+            "prof-empty"
+          ]
+        },
+        {
+          "name": "ProfOrderItem",
+          "line": 132,
+          "props": "{ order, isAR, onReorder }",
+          "cssClassesNear": [
+            "prof-item",
+            "prof-item-art",
+            "prof-item-body",
+            "prof-item-top",
+            "prof-item-name",
+            "prof-item-amount",
+            "prof-item-meta",
+            "prof-item-ref",
+            "prof-meta-dot",
+            "prof-status",
+            "delivered",
+            "prof-reorder-btn",
+            "prof-new-badge",
+            "pp",
+            "prof-empty",
+            "prof-av-backdrop",
+            "prof-av-modal",
+            "prof-av-modal-head",
+            "prof-av-modal-title",
+            "prof-av-modal-close",
+            "prof-av-grid"
+          ]
+        },
+        {
+          "name": "ProfRewardItem",
+          "line": 166,
+          "props": "{ reward, isAR }",
+          "cssClassesNear": [
+            "prof-item",
+            "prof-item-art",
+            "prof-item-body",
+            "prof-item-top",
+            "prof-item-name",
+            "prof-new-badge",
+            "prof-item-amount",
+            "pp",
+            "prof-item-meta",
+            "prof-item-ref",
+            "prof-meta-dot",
+            "prof-status",
+            "delivered",
+            "prof-empty",
+            "prof-av-backdrop",
+            "prof-av-modal",
+            "prof-av-modal-head",
+            "prof-av-modal-title",
+            "prof-av-modal-close",
+            "prof-av-grid",
+            "prof-av-check"
+          ]
+        },
+        {
+          "name": "ProfEmptyState",
+          "line": 197,
+          "props": "{ isAR, type }",
+          "cssClassesNear": [
+            "prof-empty",
+            "prof-av-backdrop",
+            "prof-av-modal",
+            "prof-av-modal-head",
+            "prof-av-modal-title",
+            "prof-av-modal-close",
+            "prof-av-grid",
+            "prof-av-check",
+            "prof-complete-card",
+            "prof-complete-head",
+            "prof-complete-label",
+            "prof-complete-sub",
+            "prof-complete-sub--done",
+            "prof-complete-dismiss",
+            "prof-complete-bar-track",
+            "prof-complete-bar-fill",
+            "prof-complete-pct",
+            "prof-complete-steps",
+            "prof-complete-step"
+          ]
+        },
+        {
+          "name": "AvatarPickerModal",
+          "line": 212,
+          "props": "{ current, tierGrad, initials, onPick, onClose, isAR }",
+          "cssClassesNear": [
+            "prof-av-backdrop",
+            "prof-av-modal",
+            "prof-av-modal-head",
+            "prof-av-modal-title",
+            "prof-av-modal-close",
+            "prof-av-grid",
+            "prof-av-check",
+            "prof-complete-card",
+            "prof-complete-head",
+            "prof-complete-label",
+            "prof-complete-sub",
+            "prof-complete-sub--done",
+            "prof-complete-dismiss",
+            "prof-complete-bar-track",
+            "prof-complete-bar-fill",
+            "prof-complete-pct",
+            "prof-complete-steps",
+            "prof-complete-step",
+            "prof-step-icon",
+            "prof-step-label",
+            "prof-step-pp",
+            "prof-complete-step--redeem"
+          ]
+        },
+        {
+          "name": "ProfCompletionCard",
+          "line": 247,
+          "props": "{ profile, isAR, onStep, claimedSteps, onRedeem }",
+          "cssClassesNear": [
+            "prof-complete-card",
+            "prof-complete-head",
+            "prof-complete-label",
+            "prof-complete-sub",
+            "prof-complete-sub--done",
+            "prof-complete-dismiss",
+            "prof-complete-bar-track",
+            "prof-complete-bar-fill",
+            "prof-complete-pct",
+            "prof-complete-steps",
+            "prof-complete-step",
+            "prof-step-icon",
+            "prof-step-label",
+            "prof-step-pp",
+            "prof-complete-step--redeem",
+            "done",
+            "prof-redeem-btn",
+            "prof-claimed-chip",
+            "prof-cbar-icon"
+          ]
+        },
+        {
+          "name": "ProfCompletionBar",
+          "line": 323,
+          "props": "{ profile, isAR, onOpen, inHeader }",
+          "cssClassesNear": [
+            "prof-cbar-icon",
+            "prof-cbar-txt",
+            "prof-cbar-label",
+            "prof-cbar-sub",
+            "prof-cbar-track",
+            "prof-cbar-fill",
+            "prof-cbar-pct",
+            "prof-cbar-reward",
+            "pc-pts-coin",
+            "prof-pp-coin",
+            "prof-cbar-reward-unit",
+            "prof-cbar-chev",
+            "prof-stepper",
+            "prof-stepper-dot",
+            "prof-stepper-ic",
+            "prof-stepper-pulse",
+            "prof-stepper-lbl",
+            "prof-av-grid",
+            "prof-av-grid--inline",
+            "prof-av-check"
+          ]
+        },
+        {
+          "name": "ProfStepper",
+          "line": 364,
+          "props": "{ doneMask, active, onPick, isAR }",
+          "cssClassesNear": [
+            "prof-stepper",
+            "prof-stepper-dot",
+            "prof-stepper-ic",
+            "prof-stepper-pulse",
+            "prof-stepper-lbl",
+            "prof-av-grid",
+            "prof-av-grid--inline",
+            "prof-av-check",
+            "prof-cwiz-backdrop",
+            "prof-cwiz",
+            "prof-cwiz-close",
+            "prof-cwiz-head",
+            "prof-cwiz-title",
+            "prof-cwiz-lede",
+            "prof-cwiz-progress",
+            "prof-cwiz-progress-top",
+            "prof-cwiz-progress-lbl",
+            "prof-cwiz-progress-pct"
+          ]
+        },
+        {
+          "name": "ProfAvatarInline",
+          "line": 390,
+          "props": "{ current, tierGrad, initials, onPick, isAR }",
+          "cssClassesNear": [
+            "prof-av-grid",
+            "prof-av-grid--inline",
+            "prof-av-check",
+            "prof-cwiz-backdrop",
+            "prof-cwiz",
+            "prof-cwiz-close",
+            "prof-cwiz-head",
+            "prof-cwiz-title",
+            "prof-cwiz-lede",
+            "prof-cwiz-progress",
+            "prof-cwiz-progress-top",
+            "prof-cwiz-progress-lbl",
+            "prof-cwiz-progress-pct",
+            "prof-cwiz-track",
+            "prof-cwiz-fill",
+            "prof-cwiz-flag",
+            "prof-cwiz-body",
+            "prof-cwiz-reward",
+            "prof-cwiz-reward-art",
+            "prof-cwiz-reward-title",
+            "prof-cwiz-reward-pp",
+            "prof-cwiz-cta"
+          ]
+        },
+        {
+          "name": "ProfCompletionModal",
+          "line": 414,
+          "props": "{ profile, isAR, active, setActive, renderBody, onClose }",
+          "cssClassesNear": [
+            "prof-cwiz-backdrop",
+            "prof-cwiz",
+            "prof-cwiz-close",
+            "prof-cwiz-head",
+            "prof-cwiz-title",
+            "prof-cwiz-lede",
+            "prof-cwiz-progress",
+            "prof-cwiz-progress-top",
+            "prof-cwiz-progress-lbl",
+            "prof-cwiz-progress-pct",
+            "prof-cwiz-track",
+            "prof-cwiz-fill",
+            "prof-cwiz-flag",
+            "prof-cwiz-body",
+            "prof-cwiz-reward",
+            "prof-cwiz-reward-art",
+            "prof-cwiz-reward-title",
+            "prof-cwiz-reward-pp",
+            "prof-cwiz-cta",
+            "prof-cwiz-step-head",
+            "prof-cwiz-step-name",
+            "prof-cwiz-step-desc",
+            "prof-cwiz-step-body",
+            "prof-confirm-wrap",
+            "prof-confirm-preview"
+          ]
+        },
+        {
+          "name": "ProfConfirmStrip",
+          "line": 497,
+          "props": "{ displayValue, onConfirm, onEdit, isAR }",
+          "cssClassesNear": [
+            "prof-confirm-wrap",
+            "prof-confirm-preview",
+            "prof-confirm-val",
+            "prof-confirm-warn",
+            "prof-confirm-actions",
+            "prof-sfield-cancel",
+            "prof-confirm-btn",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "prof-sfield-val--filled",
+            "prof-verified",
+            "prof-sfield-lbl",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-phone-input-wrap",
+            "prof-phone-flag",
+            "prof-sfield-input",
+            "prof-phone-input",
+            "prof-field-error",
+            "prof-sfield-actions"
+          ]
+        },
+        {
+          "name": "ProfLockedView",
+          "line": 520,
+          "props": "{ value, isAR, verified }",
+          "cssClassesNear": [
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "prof-sfield-val--filled",
+            "prof-verified",
+            "prof-sfield-lbl",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-phone-input-wrap",
+            "prof-phone-flag",
+            "prof-sfield-input",
+            "prof-phone-input",
+            "prof-field-error",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-save",
+            "prof-phone-verify",
+            "prof-verify-hint",
+            "prof-otp-row",
+            "prof-otp-input"
+          ]
+        },
+        {
+          "name": "ProfPhoneRow",
+          "line": 535,
+          "props": "{ id, isAR, highlighted, onSave, instant }",
+          "cssClassesNear": [
+            "prof-sfield-lbl",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-phone-input-wrap",
+            "prof-phone-flag",
+            "prof-sfield-input",
+            "prof-phone-input",
+            "prof-field-error",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-save",
+            "prof-phone-verify",
+            "prof-verify-hint",
+            "prof-otp-row",
+            "prof-otp-input",
+            "prof-verify-footer",
+            "prof-verify-countdown",
+            "prof-resend-btn"
+          ]
+        },
+        {
+          "name": "ProfDOBRow",
+          "line": 647,
+          "props": "{ id, isAR, highlighted, onSave, instant }",
+          "cssClassesNear": [
+            "prof-sfield-lbl",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-dob-grid",
+            "prof-sfield-input",
+            "prof-country-select",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-save"
+          ]
+        },
+        {
+          "name": "ProfGenderRow",
+          "line": 721,
+          "props": "{ id, isAR, highlighted, onSave }",
+          "cssClassesNear": [
+            "prof-sfield-lbl",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-gender-opts",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-input",
+            "prof-country-select"
+          ]
+        },
+        {
+          "name": "ProfLocationRow",
+          "line": 778,
+          "props": "{ id, isAR, highlighted, onSave, instant }",
+          "cssClassesNear": [
+            "prof-sfield-lbl",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-sfield-input",
+            "prof-country-select",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-save",
+            "prof-sfield-val--filled",
+            "prof-sfield",
+            "prof-sfield--rest"
+          ]
+        },
+        {
+          "name": "ProfPhoneLockedRow",
+          "line": 836,
+          "props": "{ id, phone, isAR }",
+          "cssClassesNear": [
+            "prof-sfield",
+            "prof-sfield--rest",
+            "prof-sfield-lbl",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-sfield-input",
+            "prof-field-error",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-save",
+            "prof-chipgrid-chev",
+            "prof-chipgrid-head",
+            "prof-chipgrid-meta",
+            "prof-chipgrid-preview",
+            "prof-chipgrid-preview-chip",
+            "prof-chipgrid-preview-more"
+          ]
+        },
+        {
+          "name": "ProfEmailInputRow",
+          "line": 846,
+          "props": "{ id, isAR, highlighted, onSave, instant, value }",
+          "cssClassesNear": [
+            "prof-sfield-lbl",
+            "prof-sfield-view",
+            "prof-sfield-val",
+            "empty",
+            "prof-sfield-edit-mode",
+            "prof-sfield-input",
+            "prof-field-error",
+            "prof-sfield-actions",
+            "prof-sfield-cancel",
+            "prof-sfield-save",
+            "prof-chipgrid-chev",
+            "prof-chipgrid-head",
+            "prof-chipgrid-meta",
+            "prof-chipgrid-preview",
+            "prof-chipgrid-preview-chip",
+            "prof-chipgrid-preview-more",
+            "prof-chipgrid-count",
+            "prof-chip-grid"
+          ]
+        },
+        {
+          "name": "ProfChipGrid",
+          "line": 885,
+          "props": "{ id, label, items, selected, onToggle, isAR, highlighted, defaultOpen }",
+          "cssClassesNear": [
+            "prof-chipgrid-chev",
+            "prof-chipgrid-head",
+            "prof-sfield-lbl",
+            "prof-chipgrid-meta",
+            "prof-chipgrid-preview",
+            "prof-chipgrid-preview-chip",
+            "prof-chipgrid-preview-more",
+            "prof-chipgrid-count",
+            "prof-chip-grid",
+            "prof-ssection-title",
+            "prof-ssection-icon",
+            "prof-ssection-body",
+            "prof-ssection-footer",
+            "prof-sfield-chev"
+          ]
+        },
+        {
+          "name": "ProfSection",
+          "line": 933,
+          "props": "{ title, icon, footer, children, className }",
+          "cssClassesNear": [
+            "prof-ssection-title",
+            "prof-ssection-icon",
+            "prof-ssection-body",
+            "prof-ssection-footer",
+            "prof-sfield-chev"
+          ]
+        },
+        {
+          "name": "ProfChevron",
+          "line": 944,
+          "props": "",
+          "cssClassesNear": [
+            "prof-sfield-chev"
+          ]
+        },
+        {
+          "name": "ProfileScreen",
+          "line": 956,
+          "props": "{ member, purchaseHistory, redeemedHistory, onBack, lang, completionVariant, onOpenLoyalty, onReorder, onLogout, initialTab, focusField }",
+          "cssClassesNear": [
+            "prof-sfield",
+            "prof-sfield-lbl"
+          ]
+        },
+        {
+          "name": "ProfPrefs",
+          "line": 1345,
+          "props": "{ isAR }",
+          "cssClassesNear": [
+            "prof-pref-row",
+            "prof-pref-ic",
+            "prof-pref-lbl",
+            "pc-dw-knob",
+            "pc-dw-seg"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-Screens.js",
+      "components": [
+        {
+          "name": "RegionPicker",
+          "line": 7,
+          "props": "{ regions, selected, onPick, lang }",
+          "cssClassesNear": [
+            "sc-region-scroll",
+            "sc-region-flag",
+            "sc-region-label",
+            "sc-region-check"
+          ]
+        },
+        {
+          "name": "CoinSelector",
+          "line": 31,
+          "props": "{ value, onChange, lang }",
+          "cssClassesNear": [
+            "sc-coin",
+            "sc-coin-tabs",
+            "sc-coin-panel",
+            "sc-coin-grid"
+          ]
+        },
+        {
+          "name": "ProductDetailScreen",
+          "line": 168,
+          "props": "{ product, onBack, onBuyNow, onAddToCart, isSignedIn, onSignIn }",
+          "cssClassesNear": [
+            "sc-page",
+            "sc-breadcrumb",
+            "sc-back",
+            "sc-crumb-sep",
+            "sc-crumb",
+            "sc-crumb-active",
+            "sc-pdp-grid",
+            "sc-pdp-art",
+            "sc-pdp-region-flag",
+            "sc-pdp-art-glow",
+            "sc-pdp-info",
+            "sc-pdp-meta"
+          ]
+        },
+        {
+          "name": "RedeemDropdown",
+          "line": 487,
+          "props": "{ title, steps, cardClass }",
+          "cssClassesNear": [
+            "sc-box-title",
+            "sc-steps",
+            "sc-step",
+            "sc-step-num",
+            "sc-step-txt",
+            "sc-ctype",
+            "sc-ctype-visa",
+            "sc-ctype-mc",
+            "sc-ctype-mada",
+            "sc-ctype-blank",
+            "sc-pstep-icon",
+            "sc-pstep-spinner"
+          ]
+        },
+        {
+          "name": "CardTypeChip",
+          "line": 508,
+          "props": "{ type }",
+          "cssClassesNear": [
+            "sc-ctype",
+            "sc-ctype-visa",
+            "sc-ctype-mc",
+            "sc-ctype-mada",
+            "sc-ctype-blank",
+            "sc-pstep-icon",
+            "sc-pstep-spinner"
+          ]
+        },
+        {
+          "name": "ProcessingStep",
+          "line": 523,
+          "props": "{ label, delay }",
+          "cssClassesNear": [
+            "sc-pstep-icon",
+            "sc-pstep-spinner",
+            "sc-page",
+            "sc-breadcrumb",
+            "sc-back"
+          ]
+        },
+        {
+          "name": "CheckoutScreen",
+          "line": 548,
+          "props": "{ items, onBack, onSuccess, isSignedIn = true, onSignIn }",
+          "cssClassesNear": [
+            "sc-page",
+            "sc-breadcrumb",
+            "sc-back",
+            "sc-crumb-sep",
+            "sc-crumb",
+            "sc-crumb-active",
+            "sc-checkout-grid",
+            "sc-checkout-form",
+            "sc-card",
+            "sc-card-title",
+            "sc-card-hint"
+          ]
+        },
+        {
+          "name": "OrderCodeCard",
+          "line": 952,
+          "props": "{ item, code, lang, steps, showHow }",
+          "cssClassesNear": [
+            "sc-code-section",
+            "sc-code-item-head",
+            "sc-code-item-art",
+            "sc-code-item-name",
+            "sc-code-box",
+            "sc-code",
+            "sc-code-actions",
+            "sc-copy-btn",
+            "sc-how-chev",
+            "sc-steps",
+            "sc-code-steps",
+            "sc-step",
+            "sc-step-num",
+            "sc-step-txt"
+          ]
+        },
+        {
+          "name": "OrderSuccessScreen",
+          "line": 1002,
+          "props": "{ items, onBuyAgain, onBrowse }",
+          "cssClassesNear": [
+            "sc-page",
+            "sc-success-page",
+            "sc-tierup-modal-scrim",
+            "sc-tierup-modal",
+            "sc-tierup-hero",
+            "sc-tierup-hero-glow",
+            "sc-tierup-hero-shine",
+            "sc-tierup-spark",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "sc-tierup-modal-x",
+            "sc-tierup-hero-ring",
+            "sc-tierup-modal-kicker",
+            "sc-tierup-modal-title",
+            "sc-tierup-mult",
+            "sc-tierup-body",
+            "sc-tierup-modal-perks"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-TierJourney.js",
+      "components": [
+        {
+          "name": "LoyTierJourney",
+          "line": 23,
+          "props": "{ member }",
+          "cssClassesNear": [
+            "loy-sec",
+            "tj-sec",
+            "loy-sec-head",
+            "pc-overline",
+            "tj-scroll",
+            "tj-scene",
+            "tj-starfield",
+            "tj-svg",
+            "tj-progress",
+            "tj-orb"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-TierRealm.js",
+      "components": [
+        {
+          "name": "TrIcon",
+          "line": 27,
+          "props": "{ name, size = 14 }",
+          "cssClassesNear": [
+            "loy-sec",
+            "tr-sec",
+            "loy-sec-head",
+            "pc-overline",
+            "tr-scroll",
+            "tr-motes",
+            "tr-trail",
+            "tr-you",
+            "tr-ring",
+            "tr-badge",
+            "tr-badge-num"
+          ]
+        },
+        {
+          "name": "LoyTierRealm",
+          "line": 39,
+          "props": "{ member }",
+          "cssClassesNear": [
+            "loy-sec",
+            "tr-sec",
+            "loy-sec-head",
+            "pc-overline",
+            "tr-scroll",
+            "tr-motes",
+            "tr-trail",
+            "tr-you",
+            "tr-ring",
+            "tr-badge",
+            "tr-badge-num",
+            "tr-badge-chip",
+            "done",
+            "lock",
+            "tr-plate",
+            "tr-pts",
+            "tr-hint"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/pc-TierRealm2.js",
+      "components": [
+        {
+          "name": "R2Check",
+          "line": 96,
+          "props": "",
+          "cssClassesNear": []
+        },
+        {
+          "name": "R2Lock",
+          "line": 97,
+          "props": "",
+          "cssClassesNear": []
+        },
+        {
+          "name": "R2Crown",
+          "line": 98,
+          "props": "",
+          "cssClassesNear": []
+        },
+        {
+          "name": "R2X",
+          "line": 99,
+          "props": "",
+          "cssClassesNear": []
+        },
+        {
+          "name": "R2RewardIcon",
+          "line": 100,
+          "props": "name }",
+          "cssClassesNear": []
+        },
+        {
+          "name": "LoyTierRealm2",
+          "line": 110,
+          "props": "{ member, showAdmin = false, locked = false }",
+          "cssClassesNear": []
+        }
+      ]
+    },
+    {
+      "file": "source/pc-TierVillage.js",
+      "components": [
+        {
+          "name": "TvStar",
+          "line": 43,
+          "props": "{ on }",
+          "cssClassesNear": [
+            "tv-m-leg-l",
+            "tv-m-leg-r",
+            "tv-m-arm-l",
+            "tv-m-arm-r"
+          ]
+        },
+        {
+          "name": "TvIcon",
+          "line": 52,
+          "props": "{ name, size = 14 }",
+          "cssClassesNear": [
+            "tv-m-leg-l",
+            "tv-m-leg-r",
+            "tv-m-arm-l",
+            "tv-m-arm-r"
+          ]
+        },
+        {
+          "name": "TvMascot",
+          "line": 62,
+          "props": "{ tier, uid, walking }",
+          "cssClassesNear": [
+            "tv-m-leg-l",
+            "tv-m-leg-r",
+            "tv-m-arm-l",
+            "tv-m-arm-r",
+            "tv-house-svg"
+          ]
+        },
+        {
+          "name": "TvHouse",
+          "line": 141,
+          "props": "{ id }",
+          "cssClassesNear": [
+            "tv-house-svg"
+          ]
+        },
+        {
+          "name": "LoyTierVillage",
+          "line": 279,
+          "props": "{ member }",
+          "cssClassesNear": [
+            "loy-sec",
+            "tv-sec",
+            "loy-sec-head",
+            "pc-overline",
+            "tv-scroll",
+            "tv-scene",
+            "tv-moon",
+            "tv-stars",
+            "tv-mist",
+            "m1",
+            "m2",
+            "tv-svg"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/currency.js",
+      "components": [
+        {
+          "name": "CurrencyContext",
+          "line": 21,
+          "props": "React.createContext({ currency: 'sar', setCurrency: (",
+          "cssClassesNear": [
+            "pc-money"
+          ]
+        },
+        {
+          "name": "Riyal",
+          "line": 25,
+          "props": "{ className = '' }",
+          "cssClassesNear": [
+            "pc-money"
+          ]
+        },
+        {
+          "name": "Money",
+          "line": 30,
+          "props": "{ value, cur = '$' }",
+          "cssClassesNear": [
+            "pc-money"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "source/i18n.js",
+      "components": [
+        {
+          "name": "ThemeContext",
+          "line": 628,
+          "props": "React.createContext({ dark: false, toggleDark: (",
+          "cssClassesNear": []
+        },
+        {
+          "name": "LangContext",
+          "line": 631,
+          "props": "React.createContext({ lang:'en', setLang:(",
+          "cssClassesNear": []
+        }
+      ]
+    },
+    {
+      "file": "source/tweaks-panel.js",
+      "components": [
+        {
+          "name": "TweaksPanel",
+          "line": 197,
+          "props": "{ title = 'Tweaks', children }",
+          "cssClassesNear": [
+            "twk-panel",
+            "twk-hd",
+            "twk-x",
+            "twk-body",
+            "twk-sect",
+            "twk-lbl",
+            "twk-val",
+            "twk-slider"
+          ]
+        },
+        {
+          "name": "TweakSection",
+          "line": 289,
+          "props": "{ label, children }",
+          "cssClassesNear": [
+            "twk-sect",
+            "twk-lbl",
+            "twk-val",
+            "twk-slider",
+            "twk-row",
+            "twk-row-h",
+            "twk-toggle",
+            "twk-seg-thumb"
+          ]
+        },
+        {
+          "name": "TweakRow",
+          "line": 298,
+          "props": "{ label, value, children, inline = false }",
+          "cssClassesNear": [
+            "twk-lbl",
+            "twk-val",
+            "twk-slider",
+            "twk-row",
+            "twk-row-h",
+            "twk-toggle",
+            "twk-seg-thumb"
+          ]
+        },
+        {
+          "name": "TweakSlider",
+          "line": 312,
+          "props": "{ label, value, min = 0, max = 100, step = 1, unit = '', onChange }",
+          "cssClassesNear": [
+            "twk-slider",
+            "twk-row",
+            "twk-row-h",
+            "twk-lbl",
+            "twk-toggle",
+            "twk-seg-thumb",
+            "twk-field"
+          ]
+        },
+        {
+          "name": "TweakToggle",
+          "line": 321,
+          "props": "{ label, value, onChange }",
+          "cssClassesNear": [
+            "twk-row",
+            "twk-row-h",
+            "twk-lbl",
+            "twk-toggle",
+            "twk-seg-thumb",
+            "twk-field"
+          ]
+        },
+        {
+          "name": "TweakRadio",
+          "line": 332,
+          "props": "{ label, value, options, onChange }",
+          "cssClassesNear": [
+            "twk-seg-thumb",
+            "twk-field"
+          ]
+        },
+        {
+          "name": "TweakSelect",
+          "line": 404,
+          "props": "{ label, value, options, onChange }",
+          "cssClassesNear": [
+            "twk-field",
+            "twk-num",
+            "twk-num-lbl",
+            "twk-num-unit",
+            "twk-row",
+            "twk-row-h",
+            "twk-lbl",
+            "twk-swatch"
+          ]
+        },
+        {
+          "name": "TweakText",
+          "line": 418,
+          "props": "{ label, value, placeholder, onChange }",
+          "cssClassesNear": [
+            "twk-field",
+            "twk-num",
+            "twk-num-lbl",
+            "twk-num-unit",
+            "twk-row",
+            "twk-row-h",
+            "twk-lbl",
+            "twk-swatch",
+            "twk-chips",
+            "twk-chip"
+          ]
+        },
+        {
+          "name": "TweakNumber",
+          "line": 427,
+          "props": "{ label, value, min, max, step = 1, unit = '', onChange }",
+          "cssClassesNear": [
+            "twk-num",
+            "twk-num-lbl",
+            "twk-num-unit",
+            "twk-row",
+            "twk-row-h",
+            "twk-lbl",
+            "twk-swatch",
+            "twk-chips",
+            "twk-chip"
+          ]
+        },
+        {
+          "name": "TweakColor",
+          "line": 487,
+          "props": "{ label, value, options, onChange }",
+          "cssClassesNear": [
+            "twk-row",
+            "twk-row-h",
+            "twk-lbl",
+            "twk-swatch",
+            "twk-chips",
+            "twk-chip"
+          ]
+        },
+        {
+          "name": "TweakButton",
+          "line": 530,
+          "props": "{ label, onClick, secondary = false }",
+          "cssClassesNear": []
+        }
+      ]
+    }
+  ]
+}

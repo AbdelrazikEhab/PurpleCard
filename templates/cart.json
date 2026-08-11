@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "cart": {
+      "type": "cart",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "cart"
+  ]
+}

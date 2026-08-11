@@ -1,0 +1,33 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--not-found" data-koun-section="not-found">
+  <div class="koun-empty" role="status">
+      <h1>{% if isRTL %}الصفحة غير موجودة{% else %}Page not found{% endif %}</h1>
+      <a class="koun-btn koun-btn--primary" href="/">{% if isRTL %}العودة للرئيسية{% else %}Back to home{% endif %}</a>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

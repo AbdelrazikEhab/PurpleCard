@@ -1,0 +1,42 @@
+{% comment %} Exported from this store's own design for "custom-html". {% endcomment %}
+<section class="koun-section koun-section--packages" data-koun-section="packages">
+  <header class="koun-section__head">
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}باقاتي{% else %}My packages{% endif %}</h1>
+    </header>
+  {% if user %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}لا توجد باقات بعد{% else %}No packages yet{% endif %}</p>
+    </div>
+  {% else %}
+    <div class="koun-empty" role="status">
+      <p>{% if isRTL %}سجّل الدخول لعرض هذه الصفحة.{% else %}Sign in to view this page.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom-html",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Visible",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-html"
+    }
+  ]
+}
+{% endschema %}

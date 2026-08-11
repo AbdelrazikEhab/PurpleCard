@@ -1,0 +1,7 @@
+{% comment %} Price for `item`, formatted by KOON's own money filter. {% endcomment %}
+<p class="koun-price" dir="ltr">
+      <span class="koun-price__now">{{ item.price | money }}</span>
+      {% if item.compareAtPrice > item.price %}
+        <s class="koun-price__was">{{ item.compareAtPrice | money }}</s>
+      {% endif %}
+    </p>

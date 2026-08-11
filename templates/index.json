@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "home": {
+      "type": "home",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "home"
+  ]
+}

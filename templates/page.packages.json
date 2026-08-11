@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "packages": {
+      "type": "packages",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "packages"
+  ]
+}

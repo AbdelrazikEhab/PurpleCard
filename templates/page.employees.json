@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "employees": {
+      "type": "employees",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "employees"
+  ]
+}

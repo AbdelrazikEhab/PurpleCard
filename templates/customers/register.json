@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "signup": {
+      "type": "signup",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "signup"
+  ]
+}

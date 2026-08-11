@@ -1,0 +1,20 @@
+﻿{% comment %} Purple Cards footer mirrored from handoff. {% endcomment %}
+<footer class="koun-site-footer" data-koun-section="footer">
+  <div class="koun-site-footer__inner">
+    <div class="koun-logo" aria-hidden="true">
+      <img src="{{ 'pc-logo-light.png' | asset_url }}" alt="" height="80">
+    </div>
+    <nav class="koun-nav" aria-label="{% if isRTL %}روابط التذييل{% else %}Footer{% endif %}">
+      <a href="/products">{% if isRTL %}البطاقات{% else %}Cards{% endif %}</a>
+      <a href="/orders">{% if isRTL %}طلباتي{% else %}Orders{% endif %}</a>
+      <a href="/support">{% if isRTL %}الدعم{% else %}Support{% endif %}</a>
+      <a href="/terms">{% if isRTL %}الشروط{% else %}Terms{% endif %}</a>
+      <a href="/privacy-policy">{% if isRTL %}الخصوصية{% else %}Privacy{% endif %}</a>
+    </nav>
+    <p dir="auto">© {{ 'now' | date: '%Y' }} {{ storeName }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

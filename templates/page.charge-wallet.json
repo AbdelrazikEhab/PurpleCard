@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "charge-wallet": {
+      "type": "charge-wallet",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "charge-wallet"
+  ]
+}

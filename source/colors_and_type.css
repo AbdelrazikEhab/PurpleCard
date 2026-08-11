@@ -1,0 +1,188 @@
+/* ============================================================
+   PURPLE CARDS — Color & Type Foundations
+   bilingual (EN / AR) gift-card commerce brand
+   Vibrant-but-professional · purple / charcoal / off-white
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ============================================================
+   SELF-HOSTED BRAND FONTS
+   Tajawal — Arabic (self-hosted, weights 200–900)
+   ============================================================ */
+
+/* ---- Tajawal — Arabic ---- */
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-ExtraLight.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap;}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-ExtraBold.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap;}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-Black.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap;}
+
+/* ---- IBM Plex Sans Arabic (legacy — kept for fallback) ---- */
+
+:root {
+  /* ---------- BRAND PURPLE SCALE (hue ~282°) ---------- */
+  --violet-50:  #F6F1FE;
+  --violet-100: #ECE0FE;
+  --violet-200: #D9C2FC;
+  --violet-300: #C09BFA;
+  --violet-400: #A766F6;
+  --violet-500: #9A45F2;
+  --violet-600: #8A2FE8;   /* ★ PRIMARY brand purple */
+  --violet-700: #7518D6;   /* hover / pressed-bright  */
+  --violet-800: #5C12AC;
+  --violet-900: #410B7A;
+
+  /* logo-true anchor tones (sampled from the P mark) */
+  --brand-bright: #A738F9; /* top of gradient   */
+  --brand-core:   #9529F4; /* mid               */
+  --brand-deep:   #6C12DC; /* bottom of gradient*/
+  --brand-glow:   #BD66FF; /* light lobe / highlight */
+
+  /* ---------- NEUTRALS (purple-tinted charcoal → off-white) ---------- */
+  --ink-900: #1B1A22;   /* near-black headings */
+  --ink-800: #29272F;
+  --ink-700: #3A3843;   /* wordmark charcoal   */
+  --ink-600: #54515F;
+  --ink-500: #6E6B7B;   /* secondary text      */
+  --ink-400: #98949F;   /* muted / placeholder */
+  --ink-300: #C7C3D0;   /* borders strong      */
+  --ink-200: #E5E1ED;   /* borders / hairlines */
+  --ink-100: #F1EFF6;   /* subtle fill         */
+  --ink-50:  #F8F7FB;   /* faintest track fill */
+  --paper:   #F7F5FB;   /* ★ off-white app bg  */
+  --paper-2: #FBFAFE;   /* raised off-white    */
+  --white:   #FFFFFF;
+
+  /* ---------- ACCENTS (category + semantic) ---------- */
+  --accent-mint:  #15B886;  /* success / in-stock        */
+  --accent-gold:  #F5A524;  /* gold cards (Razer/iTunes) */
+  --accent-pink:  #F2469D;  /* highlight / hot deals     */
+  --accent-blue:  #2D7FF9;  /* info / links              */
+  --accent-coral: #F5455C;  /* danger / sold-out         */
+  --accent-cyan:  #16C5D9;  /* fresh / new               */
+
+  --success: var(--accent-mint);
+  --warning: var(--accent-gold);
+  --danger:  var(--accent-coral);
+  --info:    var(--accent-blue);
+
+  /* ---------- SEMANTIC SURFACES & TEXT ---------- */
+  --bg-app:        var(--paper);
+  --bg-surface:    var(--white);
+  --bg-raised:     var(--paper-2);
+  --bg-sunken:     var(--ink-100);
+  --fg-1:          var(--ink-900);  /* primary text   */
+  --fg-2:          var(--ink-500);  /* secondary text */
+  --fg-3:          var(--ink-400);  /* tertiary/muted */
+  --fg-on-brand:   #FFFFFF;
+  --border:        var(--ink-200);
+  --border-strong: var(--ink-300);
+  --ring:          color-mix(in srgb, var(--violet-600) 45%, transparent);
+
+  /* ---------- GRADIENTS ---------- */
+  --grad-brand:   linear-gradient(150deg, var(--brand-bright) 0%, var(--brand-core) 42%, var(--brand-deep) 100%);
+  --grad-brand-v: linear-gradient(180deg, var(--brand-glow) 0%, var(--violet-600) 50%, var(--brand-deep) 100%);
+  --grad-glow:    radial-gradient(120% 120% at 30% 20%, var(--brand-glow) 0%, var(--violet-600) 45%, var(--brand-deep) 100%);
+  --grad-paper:   linear-gradient(180deg, #FFFFFF 0%, var(--paper) 100%);
+  --grad-dark:    linear-gradient(165deg, #221E33 0%, #15121F 100%); /* @kind color */
+
+  /* ---------- RADII ---------- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;     /* inputs, chips        */
+  --r-lg: 20px;     /* cards                */
+  --r-xl: 28px;     /* feature cards, modals*/
+  --r-2xl: 36px;
+  --r-pill: 999px;  /* buttons, badges      */
+
+  /* ---------- SPACING (4px base) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  /* ---------- SHADOWS (soft, purple-tinted) ---------- */
+  --shadow-xs:  0 1px 2px rgba(27,26,34,.06);
+  --shadow-sm:  0 2px 8px rgba(65,11,122,.06), 0 1px 2px rgba(27,26,34,.05);
+  --shadow-md:  0 8px 24px rgba(92,18,172,.10), 0 2px 6px rgba(27,26,34,.05);
+  --shadow-lg:  0 18px 48px rgba(92,18,172,.16), 0 6px 14px rgba(27,26,34,.06);
+  --shadow-xl:  0 32px 70px rgba(65,11,122,.22), 0 10px 24px rgba(27,26,34,.08);
+  --shadow-brand: 0 12px 30px rgba(138,47,232,.38);  /* glow under primary CTA */
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,.6);
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display: 'Poppins', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif; /* logo-like headings */
+  --font-sans:    'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-arabic:  'Tajawal', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* redeem codes */
+
+  /* ---------- TYPE SCALE (clamped, fluid) ---------- */
+  --text-display:  clamp(40px, 6vw, 64px);
+  --text-h1:       clamp(32px, 4.5vw, 46px);
+  --text-h2:       clamp(26px, 3.4vw, 34px);
+  --text-h3:       22px;
+  --text-h4:       18px;
+  --text-lg:       17px;
+  --text-base:     15px;
+  --text-sm:       13px;
+  --text-xs:       11.5px;
+
+  --lh-tight: 1.08; /* @kind font */
+  --lh-snug:  1.25;  /* @kind font */
+  --lh-base:  1.55;  /* @kind font */
+
+  --ls-tight: -0.02em;
+  --ls-snug:  -0.01em;
+  --ls-wide:  0.04em;
+  --ls-caps:  0.08em;
+}
+
+/* ============================================================
+   SEMANTIC TYPOGRAPHY
+   ============================================================ */
+.pc-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-1);
+}
+.pc-h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h1); line-height: var(--lh-tight); letter-spacing: var(--ls-tight); color: var(--fg-1); }
+.pc-h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h2); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); color: var(--fg-1); }
+.pc-h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); color: var(--fg-1); }
+.pc-h4 { font-family: var(--font-sans); font-weight: 700; font-size: var(--text-h4); line-height: var(--lh-snug); color: var(--fg-1); }
+
+.pc-body     { font-family: var(--font-sans); font-weight: 400; font-size: var(--text-base); line-height: var(--lh-base); color: var(--fg-1); }
+.pc-body-lg  { font-family: var(--font-sans); font-weight: 400; font-size: var(--text-lg);   line-height: var(--lh-base); color: var(--fg-1); }
+.pc-secondary{ font-family: var(--font-sans); font-weight: 400; font-size: var(--text-sm);   line-height: var(--lh-base); color: var(--fg-2); }
+.pc-caption  { font-family: var(--font-sans); font-weight: 500; font-size: var(--text-xs);   line-height: 1.4; color: var(--fg-3); }
+
+.pc-overline {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-caps);
+  color: var(--violet-600);
+}
+.pc-code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--fg-1);
+}
+
+/* gradient text — use sparingly for hero words */
+.pc-grad-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Arabic text helper — switch family + RTL */
+[dir="rtl"], .pc-ar { font-family: var(--font-arabic); }

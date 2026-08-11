@@ -1,0 +1,1767 @@
+{
+  "description": "All CSS class names appearing in source/kit.css, grouped by their naming prefix. Prefix tells you the subsystem: pc- = storefront chrome/catalog, loy- = loyalty centre, prof- = profile, cb- = category browse, tr-/tv-/r2- = tier journey visualisations, mob- = mobile chrome.",
+  "prefixes": [
+    {
+      "prefix": "loy",
+      "uniqueClasses": 281,
+      "declarations": 735,
+      "classes": [
+        "loy-ac-body",
+        "loy-ac-btn",
+        "loy-ac-desc",
+        "loy-ac-footer",
+        "loy-ac-icon",
+        "loy-ac-pp",
+        "loy-ac-pp-sub",
+        "loy-ac-pp-val",
+        "loy-ac-tag",
+        "loy-ac-tag--done",
+        "loy-ac-tag--once",
+        "loy-ac-title",
+        "loy-ac-top",
+        "loy-ach",
+        "loy-ach-btn",
+        "loy-ach-count",
+        "loy-ach-desc",
+        "loy-ach-grid",
+        "loy-ach-ico",
+        "loy-ach-name",
+        "loy-ach-prog",
+        "loy-ach-reward",
+        "loy-ach-top",
+        "loy-action-board",
+        "loy-action-card",
+        "loy-activity-btn",
+        "loy-activity-caret",
+        "loy-activity-close",
+        "loy-activity-head",
+        "loy-activity-list",
+        "loy-activity-panel",
+        "loy-afford-balance",
+        "loy-afford-toggle",
+        "loy-bal-label",
+        "loy-balance",
+        "loy-balance-num",
+        "loy-balance-sub",
+        "loy-balance-unit",
+        "loy-bar",
+        "loy-bar-fill",
+        "loy-card",
+        "loy-card-ico",
+        "loy-chips",
+        "loy-confirm",
+        "loy-confirm-actions",
+        "loy-confirm-art",
+        "loy-confirm-art-success",
+        "loy-confirm-backdrop",
+        "loy-confirm-body",
+        "loy-confirm-breakdown",
+        "loy-confirm-cancel",
+        "loy-confirm-code",
+        "loy-confirm-code-copy",
+        "loy-confirm-code-label",
+        "loy-confirm-code-val",
+        "loy-confirm-code-wrap",
+        "loy-confirm-cta",
+        "loy-confirm-cta-ghost",
+        "loy-confirm-divider",
+        "loy-confirm-label",
+        "loy-confirm-label-success",
+        "loy-confirm-name",
+        "loy-confirm-row",
+        "loy-confirm-val",
+        "loy-confirm-value",
+        "loy-cur",
+        "loy-cur-ic",
+        "loy-cur-now",
+        "loy-cur-plus",
+        "loy-cur-pp",
+        "loy-cur-txt",
+        "loy-cur-xp",
+        "loy-dual",
+        "loy-dual-pp",
+        "loy-dual-xp",
+        "loy-earn",
+        "loy-earn-big",
+        "loy-earn-grid",
+        "loy-earn-ico",
+        "loy-faq-intro-btn",
+        "loy-filter-chip",
+        "loy-filter-row",
+        "loy-ghost-trace",
+        "loy-ghost-track",
+        "loy-greeting",
+        "loy-guest-banner",
+        "loy-guest-banner-btn",
+        "loy-guest-banner-ic",
+        "loy-guest-banner-txt",
+        "loy-h1",
+        "loy-h1-sub",
+        "loy-hc-activity",
+        "loy-hc-bar",
+        "loy-hc-greeting",
+        "loy-hc-grid",
+        "loy-hc-level-badge",
+        "loy-hc-level-row",
+        "loy-hc-level-tier",
+        "loy-hc-prog-ends",
+        "loy-hc-prog-head",
+        "loy-hc-prog-label",
+        "loy-hc-prog-pct",
+        "loy-hc-seg",
+        "loy-hc-seg-fill",
+        "loy-hc-segbar",
+        "loy-hc-side",
+        "loy-hc-stat",
+        "loy-hc-stats",
+        "loy-hc-tier-badge",
+        "loy-hc-tier-name",
+        "loy-hc-who",
+        "loy-hero",
+        "loy-hero-actions",
+        "loy-hero-aura",
+        "loy-hero-compact",
+        "loy-hero-grid",
+        "loy-hero-mult",
+        "loy-hero-redeem",
+        "loy-hero-redeem-arr",
+        "loy-hero-side",
+        "loy-hist-filter",
+        "loy-hist-filters",
+        "loy-hist-main",
+        "loy-hist-meta",
+        "loy-hist-pp",
+        "loy-hist-row",
+        "loy-hist-status",
+        "loy-hist-title",
+        "loy-hist-vals",
+        "loy-hist-xp",
+        "loy-intro",
+        "loy-intro-head",
+        "loy-intro-ic",
+        "loy-intro-n",
+        "loy-intro-step",
+        "loy-intro-steps",
+        "loy-intro-x",
+        "loy-ladder",
+        "loy-ladder-badge",
+        "loy-ladder-chev",
+        "loy-ladder-dot",
+        "loy-ladder-head",
+        "loy-ladder-htxt",
+        "loy-ladder-hxp",
+        "loy-ladder-meta",
+        "loy-ladder-name",
+        "loy-ladder-pp",
+        "loy-ladder-row",
+        "loy-ladder-rows",
+        "loy-ladder-tier",
+        "loy-ladder-xp",
+        "loy-lc-body",
+        "loy-lc-empty",
+        "loy-lc-header",
+        "loy-lc-label",
+        "loy-lc-tab",
+        "loy-lc-tabs",
+        "loy-lc-title-col",
+        "loy-lc-top-row",
+        "loy-lc-xp-count",
+        "loy-lc-xp-hint",
+        "loy-level-badge",
+        "loy-level-badge-wrap",
+        "loy-level-bar-bot",
+        "loy-level-bar-top",
+        "loy-level-bar-wrap",
+        "loy-level-card",
+        "loy-level-card--tabbed",
+        "loy-level-left",
+        "loy-level-ring-svg",
+        "loy-level-title",
+        "loy-level-xpbar-glow",
+        "loy-level-xpbar-wrap",
+        "loy-levelup",
+        "loy-levelup-ic",
+        "loy-levelup-txt",
+        "loy-levelup-x",
+        "loy-mission",
+        "loy-mission-body",
+        "loy-mission-btn",
+        "loy-mission-claimed",
+        "loy-mission-desc",
+        "loy-mission-icon",
+        "loy-mission-rewards",
+        "loy-mission-right",
+        "loy-mission-timer",
+        "loy-mission-title",
+        "loy-missions-complete",
+        "loy-missions-list",
+        "loy-mult-card",
+        "loy-mult-card--total",
+        "loy-mult-card-lbl",
+        "loy-mult-card-val",
+        "loy-mult-grid",
+        "loy-offer",
+        "loy-offer-ic",
+        "loy-offer-txt",
+        "loy-page",
+        "loy-pending-note",
+        "loy-pill-chip",
+        "loy-pp-chip",
+        "loy-pts-pop",
+        "loy-qn-card",
+        "loy-qn-chev",
+        "loy-qn-icon",
+        "loy-qn-txt",
+        "loy-quest",
+        "loy-quest-prog",
+        "loy-quicknav",
+        "loy-refer",
+        "loy-refer-aura",
+        "loy-refer-copy",
+        "loy-refer-link",
+        "loy-refer-linkrow",
+        "loy-refer-plus",
+        "loy-refer-r",
+        "loy-refer-rewards",
+        "loy-refer-stats",
+        "loy-refer-terms",
+        "loy-reward",
+        "loy-reward-art",
+        "loy-reward-body",
+        "loy-reward-btn",
+        "loy-reward-cost",
+        "loy-reward-cta",
+        "loy-reward-name",
+        "loy-reward-tag",
+        "loy-reward-val",
+        "loy-ring",
+        "loy-ring-ico",
+        "loy-ring-mid",
+        "loy-ring-pct",
+        "loy-ring-tier",
+        "loy-sec",
+        "loy-sec-head",
+        "loy-stat",
+        "loy-stat-ico",
+        "loy-stats",
+        "loy-store-grid",
+        "loy-streak",
+        "loy-streak-mark",
+        "loy-streak-marks",
+        "loy-streak-now",
+        "loy-surprise",
+        "loy-surprise-aura",
+        "loy-surprise-box",
+        "loy-surprise-result",
+        "loy-surprise-txt",
+        "loy-tab",
+        "loy-tabs",
+        "loy-tier",
+        "loy-tier-badge",
+        "loy-tier-chip",
+        "loy-tier-current",
+        "loy-tier-flag",
+        "loy-tier-future",
+        "loy-tier-mult",
+        "loy-tier-name",
+        "loy-tier-perks",
+        "loy-tier-th",
+        "loy-tiers",
+        "loy-title-row",
+        "loy-tonext",
+        "loy-two",
+        "loy-two-currency",
+        "loy-unlock-card",
+        "loy-unlock-grid",
+        "loy-unlock-icon",
+        "loy-unlock-lvl",
+        "loy-unlock-name",
+        "loy-vip",
+        "loy-vip-grid",
+        "loy-vip-ico",
+        "loy-vip-text",
+        "loy-vip-tier",
+        "loy-xp-chip",
+        "loy-xp-ev-ago",
+        "loy-xp-ev-icon",
+        "loy-xp-ev-text",
+        "loy-xp-ev-val",
+        "loy-xp-event"
+      ]
+    },
+    {
+      "prefix": "pc",
+      "uniqueClasses": 268,
+      "declarations": 982,
+      "classes": [
+        "pc-3dcard",
+        "pc-amt",
+        "pc-amt-hint",
+        "pc-amts",
+        "pc-app",
+        "pc-app-btn",
+        "pc-app-btn-dark",
+        "pc-app-btns",
+        "pc-app-chip",
+        "pc-app-chip-ic",
+        "pc-app-chip-txt",
+        "pc-app-chip1",
+        "pc-app-chip2",
+        "pc-app-copy",
+        "pc-app-cta",
+        "pc-app-cta-copy",
+        "pc-app-cta-sub",
+        "pc-app-cta-title",
+        "pc-app-cta-wrap",
+        "pc-app-glow",
+        "pc-app-mascot",
+        "pc-app-phone",
+        "pc-app-scene",
+        "pc-arrow",
+        "pc-auth-body",
+        "pc-auth-card",
+        "pc-auth-div",
+        "pc-auth-head",
+        "pc-auth-logo",
+        "pc-brand-card",
+        "pc-brand-img",
+        "pc-brand-letter",
+        "pc-brand-name",
+        "pc-brand-quick",
+        "pc-brands-grid",
+        "pc-btn-apple",
+        "pc-btn-block",
+        "pc-btn-google",
+        "pc-cat",
+        "pc-cat-circle",
+        "pc-cat-emoji",
+        "pc-cat-label",
+        "pc-cats",
+        "pc-cats-row",
+        "pc-cats-scroll",
+        "pc-chat",
+        "pc-chat-ar",
+        "pc-chat-avatar",
+        "pc-chat-body",
+        "pc-chat-bub",
+        "pc-chat-bubavatar",
+        "pc-chat-chip",
+        "pc-chat-close",
+        "pc-chat-daystamp",
+        "pc-chat-foot",
+        "pc-chat-head",
+        "pc-chat-head-glow",
+        "pc-chat-head-txt",
+        "pc-chat-input",
+        "pc-chat-launch",
+        "pc-chat-launch-dot",
+        "pc-chat-launch-mascot",
+        "pc-chat-launch-wrap",
+        "pc-chat-online",
+        "pc-chat-panel",
+        "pc-chat-quick",
+        "pc-chat-row",
+        "pc-chat-secure",
+        "pc-chat-send",
+        "pc-chat-tip",
+        "pc-chat-tip-tail",
+        "pc-chat-typing",
+        "pc-chip",
+        "pc-chips",
+        "pc-codebox",
+        "pc-copy",
+        "pc-cta",
+        "pc-cta-txt",
+        "pc-cur-chev",
+        "pc-cur-dollar",
+        "pc-cur-pill",
+        "pc-divider",
+        "pc-dot",
+        "pc-dots",
+        "pc-drawer",
+        "pc-drawer-body",
+        "pc-drawer-foot",
+        "pc-drawer-head",
+        "pc-dw-guestrow-ic",
+        "pc-empty",
+        "pc-fav-btn",
+        "pc-fav-btn-sm",
+        "pc-fav-empty",
+        "pc-fav-empty-ico",
+        "pc-footer",
+        "pc-footer-app",
+        "pc-footer-app-btns",
+        "pc-footer-app-copy",
+        "pc-footer-bottom",
+        "pc-footer-cols",
+        "pc-footer-copy",
+        "pc-footer-inner",
+        "pc-footer-logo-row",
+        "pc-footer-mesh",
+        "pc-footer-store-btn",
+        "pc-footer-store-btns",
+        "pc-footer-wm",
+        "pc-footer-wm-ar",
+        "pc-footer-wm-img",
+        "pc-ghostpill",
+        "pc-grid",
+        "pc-guest-link",
+        "pc-h1",
+        "pc-h2",
+        "pc-h3",
+        "pc-header",
+        "pc-header-in",
+        "pc-hero",
+        "pc-hero-copy",
+        "pc-hero-cta",
+        "pc-hero-mascot",
+        "pc-hicons",
+        "pc-hprefs",
+        "pc-iconbtn",
+        "pc-line",
+        "pc-line-actions",
+        "pc-line-del",
+        "pc-logo",
+        "pc-logo-full",
+        "pc-modal",
+        "pc-modal-card",
+        "pc-money",
+        "pc-nav",
+        "pc-nav-qr",
+        "pc-navlink",
+        "pc-notif-btn",
+        "pc-notif-count",
+        "pc-notif-dot",
+        "pc-notif-foot",
+        "pc-notif-head",
+        "pc-notif-ico",
+        "pc-notif-item",
+        "pc-notif-list",
+        "pc-notif-markall",
+        "pc-notif-pop",
+        "pc-notif-pop-empty",
+        "pc-notif-time",
+        "pc-notif-title",
+        "pc-notif-txt",
+        "pc-notif-wrap",
+        "pc-notifcard",
+        "pc-notifcard-body",
+        "pc-notifcard-dot",
+        "pc-notifcard-ico",
+        "pc-notifcard-tag",
+        "pc-notifcard-time",
+        "pc-notifcard-title",
+        "pc-notifcard-top",
+        "pc-notifcard-x",
+        "pc-notiffilter",
+        "pc-notiffilter-cnt",
+        "pc-notifpage-bar",
+        "pc-notifpage-clear",
+        "pc-notifpage-empty",
+        "pc-notifpage-empty-ico",
+        "pc-notifpage-filters",
+        "pc-notifpage-grouphead",
+        "pc-notifpage-groups",
+        "pc-notifpage-list",
+        "pc-notifpage-markall",
+        "pc-o3",
+        "pc-o3-bill",
+        "pc-o3-card",
+        "pc-o3-card-gold",
+        "pc-o3-card-teal",
+        "pc-o3-card-violet",
+        "pc-o3-coin",
+        "pc-o3-coin-sm",
+        "pc-o3-pos",
+        "pc-o3-ring",
+        "pc-o3-ring2",
+        "pc-o3-spin",
+        "pc-overline",
+        "pc-payment-pill",
+        "pc-payment-pills",
+        "pc-pcard",
+        "pc-pcard-quick",
+        "pc-pillbtn",
+        "pc-pp-img",
+        "pc-price-old",
+        "pc-profile-avatar",
+        "pc-profile-pill",
+        "pc-profmenu-chev",
+        "pc-profmenu-item",
+        "pc-profmenu-logout",
+        "pc-profmenu-pop",
+        "pc-profmenu-sep",
+        "pc-profmenu-wrap",
+        "pc-pts-bal",
+        "pc-pts-balsub",
+        "pc-pts-bar",
+        "pc-pts-coin",
+        "pc-pts-cta",
+        "pc-pts-cta-ghost",
+        "pc-pts-guest-badge",
+        "pc-pts-guest-feats",
+        "pc-pts-guest-hero",
+        "pc-pts-lvl",
+        "pc-pts-pill",
+        "pc-pts-pop",
+        "pc-pts-pop-head",
+        "pc-pts-textlink",
+        "pc-pts-tier",
+        "pc-pts-tonext",
+        "pc-pts-unit",
+        "pc-pts-wrap",
+        "pc-qr-canvas",
+        "pc-qr-dot",
+        "pc-qr-pop",
+        "pc-qr-pop-title",
+        "pc-qr-stores",
+        "pc-qr-trigger",
+        "pc-qr-wrap",
+        "pc-qty",
+        "pc-reorder-add",
+        "pc-reorder-block",
+        "pc-reorder-block-head",
+        "pc-reorder-chip",
+        "pc-reorder-ico",
+        "pc-reorder-label",
+        "pc-reorder-line",
+        "pc-reorder-name",
+        "pc-reorder-row",
+        "pc-reorder-sec",
+        "pc-reorder-strip",
+        "pc-riyal",
+        "pc-riyal-btn",
+        "pc-scrim",
+        "pc-search",
+        "pc-sec",
+        "pc-sec-cats",
+        "pc-sec-head",
+        "pc-seeall",
+        "pc-settings-lbl",
+        "pc-settings-menu",
+        "pc-settings-pop",
+        "pc-settings-row",
+        "pc-settings-seg",
+        "pc-settings-segbtn",
+        "pc-settings-segsym",
+        "pc-settings-switch",
+        "pc-settings-switch-knob",
+        "pc-skiplink",
+        "pc-social",
+        "pc-social-btn",
+        "pc-stage",
+        "pc-stage-head",
+        "pc-stage-wrap",
+        "pc-summary",
+        "pc-switch",
+        "pc-switch-on",
+        "pc-switch-pill",
+        "pc-toast",
+        "pc-trust",
+        "pc-wheel",
+        "pc-wrap",
+        "pc-x",
+        "pc-xp-ico"
+      ]
+    },
+    {
+      "prefix": "sc",
+      "uniqueClasses": 238,
+      "declarations": 478,
+      "classes": [
+        "sc-3ds-note",
+        "sc-accepted",
+        "sc-accepted-lbl",
+        "sc-amt-btn",
+        "sc-amt-grid",
+        "sc-amt-hint",
+        "sc-amt-more",
+        "sc-amt-named",
+        "sc-back",
+        "sc-box-title",
+        "sc-breadcrumb",
+        "sc-card",
+        "sc-card-chip",
+        "sc-card-form",
+        "sc-card-hint",
+        "sc-card-title",
+        "sc-checkout-grid",
+        "sc-chip-amex",
+        "sc-chip-mada",
+        "sc-chip-mc",
+        "sc-chip-visa",
+        "sc-code",
+        "sc-code-actions",
+        "sc-code-box",
+        "sc-code-item-art",
+        "sc-code-item-head",
+        "sc-code-item-name",
+        "sc-code-label",
+        "sc-code-list",
+        "sc-code-section",
+        "sc-code-steps",
+        "sc-coin",
+        "sc-coin-card",
+        "sc-coin-card-amt",
+        "sc-coin-card-price",
+        "sc-coin-card-unit",
+        "sc-coin-chip",
+        "sc-coin-chips",
+        "sc-coin-custom-foot",
+        "sc-coin-custom-price",
+        "sc-coin-entry",
+        "sc-coin-entry-caret",
+        "sc-coin-entry-input",
+        "sc-coin-entry-unit",
+        "sc-coin-entry-value",
+        "sc-coin-grid",
+        "sc-coin-hint",
+        "sc-coin-input",
+        "sc-coin-input-suffix",
+        "sc-coin-input-wrap",
+        "sc-coin-panel",
+        "sc-coin-quickfill",
+        "sc-coin-range",
+        "sc-coin-readout",
+        "sc-coin-readout-amt",
+        "sc-coin-readout-l",
+        "sc-coin-readout-label",
+        "sc-coin-readout-price",
+        "sc-coin-rule",
+        "sc-coin-scale",
+        "sc-coin-tab",
+        "sc-coin-tabs",
+        "sc-coin-tag",
+        "sc-coin-tag-best",
+        "sc-coin-tag-popular",
+        "sc-coin-tag-value",
+        "sc-confirm-row",
+        "sc-copy-btn",
+        "sc-crumb",
+        "sc-crumb-active",
+        "sc-crumb-sep",
+        "sc-ctype",
+        "sc-ctype-blank",
+        "sc-ctype-mada",
+        "sc-ctype-mc",
+        "sc-ctype-visa",
+        "sc-cvv-toggle",
+        "sc-earn",
+        "sc-earn-aura",
+        "sc-earn-bar",
+        "sc-earn-cell",
+        "sc-earn-coin",
+        "sc-earn-dual",
+        "sc-earn-flow",
+        "sc-earn-guest",
+        "sc-earn-head",
+        "sc-earn-headline",
+        "sc-earn-prog",
+        "sc-earn-row",
+        "sc-earn-signin",
+        "sc-earn-sub",
+        "sc-earn-text",
+        "sc-err-txt",
+        "sc-field",
+        "sc-field-2col",
+        "sc-field-label",
+        "sc-guest-toggle",
+        "sc-hint-txt",
+        "sc-how-card",
+        "sc-how-chev",
+        "sc-how-link",
+        "sc-input",
+        "sc-input-err",
+        "sc-input-trail",
+        "sc-label",
+        "sc-order-summary",
+        "sc-page",
+        "sc-pay-btn",
+        "sc-pay-dot",
+        "sc-pay-grid",
+        "sc-paynow-btn",
+        "sc-paynow-inner",
+        "sc-pdp-art",
+        "sc-pdp-art-glow",
+        "sc-pdp-badge",
+        "sc-pdp-ctas",
+        "sc-pdp-desc",
+        "sc-pdp-disc-chip",
+        "sc-pdp-fav",
+        "sc-pdp-grid",
+        "sc-pdp-info",
+        "sc-pdp-letter",
+        "sc-pdp-meta",
+        "sc-pdp-region-flag",
+        "sc-pdp-title",
+        "sc-pr-icon",
+        "sc-pr-ring",
+        "sc-pr-ring-1",
+        "sc-pr-ring-2",
+        "sc-pr-ring-3",
+        "sc-price-after",
+        "sc-price-before",
+        "sc-price-block",
+        "sc-price-label",
+        "sc-price-nodiscount",
+        "sc-price-now",
+        "sc-price-now-plain",
+        "sc-price-orig",
+        "sc-price-save-chip",
+        "sc-processing-card",
+        "sc-processing-overlay",
+        "sc-processing-rings",
+        "sc-processing-title",
+        "sc-promo-body",
+        "sc-promo-btn",
+        "sc-promo-row",
+        "sc-promo-success",
+        "sc-promo-trigger",
+        "sc-promo-well",
+        "sc-pstep",
+        "sc-pstep-done",
+        "sc-pstep-icon",
+        "sc-pstep-spinner",
+        "sc-ptab",
+        "sc-ptab-icon",
+        "sc-ptab-stc-lbl",
+        "sc-ptab-text",
+        "sc-ptabs",
+        "sc-qty-row",
+        "sc-redeem-box",
+        "sc-region-card",
+        "sc-region-check",
+        "sc-region-empty",
+        "sc-region-empty-flag",
+        "sc-region-empty-sub",
+        "sc-region-empty-txt",
+        "sc-region-flag",
+        "sc-region-label",
+        "sc-region-scroll",
+        "sc-region-wrap",
+        "sc-related-grid",
+        "sc-save-row",
+        "sc-secure-row",
+        "sc-spinner",
+        "sc-step",
+        "sc-step-btns",
+        "sc-step-dot",
+        "sc-step-label",
+        "sc-step-line",
+        "sc-step-num",
+        "sc-step-txt",
+        "sc-steps",
+        "sc-steps-indicator",
+        "sc-success-check",
+        "sc-success-content",
+        "sc-success-ctas",
+        "sc-success-earned",
+        "sc-success-glow",
+        "sc-success-mascot",
+        "sc-success-page",
+        "sc-success-ref",
+        "sc-success-sub",
+        "sc-success-title",
+        "sc-success-wrap",
+        "sc-summary-clear",
+        "sc-summary-divider",
+        "sc-summary-empty",
+        "sc-summary-info",
+        "sc-summary-line",
+        "sc-summary-qty",
+        "sc-summary-remove",
+        "sc-summary-right",
+        "sc-summary-row",
+        "sc-summary-thumb",
+        "sc-summary-total",
+        "sc-tb-dot",
+        "sc-tierup-banner",
+        "sc-tierup-body",
+        "sc-tierup-hero",
+        "sc-tierup-hero-glow",
+        "sc-tierup-hero-ring",
+        "sc-tierup-hero-shine",
+        "sc-tierup-icon",
+        "sc-tierup-modal",
+        "sc-tierup-modal-email",
+        "sc-tierup-modal-kicker",
+        "sc-tierup-modal-perks",
+        "sc-tierup-modal-scrim",
+        "sc-tierup-modal-title",
+        "sc-tierup-modal-x",
+        "sc-tierup-mult",
+        "sc-tierup-perk-check",
+        "sc-tierup-spark",
+        "sc-tierup-txt",
+        "sc-trail-end",
+        "sc-trust-bar",
+        "sc-trust-strip",
+        "sc-wallet-body",
+        "sc-wallet-chips",
+        "sc-wallet-logo",
+        "sc-wallet-name",
+        "sc-wallet-panel",
+        "sc-whats-next",
+        "sc-wl-apple",
+        "sc-wl-stc",
+        "sc-wn-item",
+        "sc-wn-num",
+        "sc-wn-title"
+      ]
+    },
+    {
+      "prefix": "prof",
+      "uniqueClasses": 193,
+      "declarations": 392,
+      "classes": [
+        "prof-autosave-hint",
+        "prof-av-backdrop",
+        "prof-av-change-btn",
+        "prof-av-change-btn--ring",
+        "prof-av-check",
+        "prof-av-grid",
+        "prof-av-grid--inline",
+        "prof-av-modal",
+        "prof-av-modal-close",
+        "prof-av-modal-head",
+        "prof-av-modal-title",
+        "prof-av-opt",
+        "prof-av-ring",
+        "prof-av-ring-btn",
+        "prof-av-wrap",
+        "prof-avatar",
+        "prof-balance",
+        "prof-balance--flash",
+        "prof-cbar",
+        "prof-cbar--done",
+        "prof-cbar-chev",
+        "prof-cbar-fill",
+        "prof-cbar-icon",
+        "prof-cbar-label",
+        "prof-cbar-pct",
+        "prof-cbar-pp",
+        "prof-cbar-reward",
+        "prof-cbar-reward-unit",
+        "prof-cbar-sub",
+        "prof-cbar-track",
+        "prof-cbar-txt",
+        "prof-chip",
+        "prof-chip-grid",
+        "prof-chipgrid-chev",
+        "prof-chipgrid-count",
+        "prof-chipgrid-head",
+        "prof-chipgrid-meta",
+        "prof-chipgrid-preview",
+        "prof-chipgrid-preview-chip",
+        "prof-chipgrid-preview-more",
+        "prof-claimed-chip",
+        "prof-code-copy",
+        "prof-code-row",
+        "prof-code-val",
+        "prof-complete-bar-fill",
+        "prof-complete-bar-track",
+        "prof-complete-card",
+        "prof-complete-dismiss",
+        "prof-complete-head",
+        "prof-complete-label",
+        "prof-complete-pct",
+        "prof-complete-step",
+        "prof-complete-step--redeem",
+        "prof-complete-steps",
+        "prof-complete-sub",
+        "prof-complete-sub--done",
+        "prof-confirm-actions",
+        "prof-confirm-btn",
+        "prof-confirm-preview",
+        "prof-confirm-val",
+        "prof-confirm-warn",
+        "prof-confirm-wrap",
+        "prof-country-select",
+        "prof-cring-chip",
+        "prof-cring-chip--done",
+        "prof-cring-chip-chev",
+        "prof-cring-chip-icon",
+        "prof-cring-chip-reward",
+        "prof-cring-chip-txt",
+        "prof-cwiz",
+        "prof-cwiz-backdrop",
+        "prof-cwiz-close",
+        "prof-cwiz-confirm",
+        "prof-cwiz-cta",
+        "prof-cwiz-fill",
+        "prof-cwiz-head",
+        "prof-cwiz-lede",
+        "prof-cwiz-progress",
+        "prof-cwiz-progress-lbl",
+        "prof-cwiz-progress-pct",
+        "prof-cwiz-progress-top",
+        "prof-cwiz-reward",
+        "prof-cwiz-reward-art",
+        "prof-cwiz-reward-chip",
+        "prof-cwiz-reward-pp",
+        "prof-cwiz-reward-title",
+        "prof-cwiz-step-body",
+        "prof-cwiz-step-desc",
+        "prof-cwiz-step-head",
+        "prof-cwiz-step-name",
+        "prof-cwiz-title",
+        "prof-cwiz-track",
+        "prof-dob-grid",
+        "prof-email",
+        "prof-email-row",
+        "prof-empty",
+        "prof-field-error",
+        "prof-gender-opt",
+        "prof-gender-opts",
+        "prof-header",
+        "prof-header-top",
+        "prof-info",
+        "prof-item",
+        "prof-item-amount",
+        "prof-item-art",
+        "prof-item-body",
+        "prof-item-meta",
+        "prof-item-name",
+        "prof-item-ref",
+        "prof-item-top",
+        "prof-list",
+        "prof-locked-chip",
+        "prof-logout",
+        "prof-logout-row",
+        "prof-logout-row-chev",
+        "prof-logout-row-ic",
+        "prof-logout-row-txt",
+        "prof-loy-badge",
+        "prof-loy-card",
+        "prof-loy-chev",
+        "prof-loy-chip",
+        "prof-loy-chip-chev",
+        "prof-loy-fill",
+        "prof-loy-main",
+        "prof-loy-pts",
+        "prof-loy-sub",
+        "prof-loy-tier",
+        "prof-loy-top",
+        "prof-loy-track",
+        "prof-meta-dot",
+        "prof-meta-row",
+        "prof-month-label",
+        "prof-name",
+        "prof-new-badge",
+        "prof-otp-input",
+        "prof-otp-row",
+        "prof-page",
+        "prof-phone-flag",
+        "prof-phone-input",
+        "prof-phone-input-wrap",
+        "prof-phone-verify",
+        "prof-pp-coin",
+        "prof-pp-float",
+        "prof-redeem-btn",
+        "prof-reorder-btn",
+        "prof-resend-btn",
+        "prof-settings",
+        "prof-settings-outer",
+        "prof-sfield",
+        "prof-sfield--click",
+        "prof-sfield--focus",
+        "prof-sfield--rest",
+        "prof-sfield-actions",
+        "prof-sfield-cancel",
+        "prof-sfield-chev",
+        "prof-sfield-edit-btn",
+        "prof-sfield-edit-mode",
+        "prof-sfield-input",
+        "prof-sfield-lbl",
+        "prof-sfield-save",
+        "prof-sfield-val",
+        "prof-sfield-val--filled",
+        "prof-sfield-view",
+        "prof-ssection",
+        "prof-ssection-body",
+        "prof-ssection-footer",
+        "prof-ssection-icon",
+        "prof-ssection-title",
+        "prof-stat",
+        "prof-stat-div",
+        "prof-stat-lbl",
+        "prof-stat-val",
+        "prof-stats-strip",
+        "prof-status",
+        "prof-step-icon",
+        "prof-step-label",
+        "prof-step-pp",
+        "prof-step-xp",
+        "prof-stepper",
+        "prof-stepper-dot",
+        "prof-stepper-ic",
+        "prof-stepper-item",
+        "prof-stepper-lbl",
+        "prof-stepper-pulse",
+        "prof-tab",
+        "prof-tab-cnt",
+        "prof-tabs",
+        "prof-verified",
+        "prof-verified-badge",
+        "prof-verify-countdown",
+        "prof-verify-footer",
+        "prof-verify-hint",
+        "prof-xp-float"
+      ]
+    },
+    {
+      "prefix": "cb",
+      "uniqueClasses": 50,
+      "declarations": 132,
+      "classes": [
+        "cb-art",
+        "cb-body",
+        "cb-card",
+        "cb-catlist",
+        "cb-catrow",
+        "cb-catrow-all",
+        "cb-catrow-count",
+        "cb-catrow-empty",
+        "cb-catrow-ico",
+        "cb-catrow-name",
+        "cb-clear",
+        "cb-clear-center",
+        "cb-count",
+        "cb-empty",
+        "cb-empty-sub",
+        "cb-empty-title",
+        "cb-from",
+        "cb-grid",
+        "cb-group",
+        "cb-group-all",
+        "cb-group-count",
+        "cb-group-emoji",
+        "cb-group-head",
+        "cb-group-title",
+        "cb-head",
+        "cb-head-text",
+        "cb-layout",
+        "cb-letter",
+        "cb-main",
+        "cb-name",
+        "cb-page",
+        "cb-quick",
+        "cb-resbar",
+        "cb-search",
+        "cb-search-x",
+        "cb-side",
+        "cb-side-block",
+        "cb-side-h",
+        "cb-sort",
+        "cb-sort-lbl",
+        "cb-sort-select",
+        "cb-sub",
+        "cb-tag",
+        "cb-tag-new",
+        "cb-tag-popular",
+        "cb-tag-sale",
+        "cb-title",
+        "cb-toggle",
+        "cb-toggle-check",
+        "cb-toggle-dot"
+      ]
+    },
+    {
+      "prefix": "mm",
+      "uniqueClasses": 18,
+      "declarations": 37,
+      "classes": [
+        "mm-brand",
+        "mm-brand-art",
+        "mm-brand-name",
+        "mm-brands",
+        "mm-brands-all",
+        "mm-brands-head",
+        "mm-brands-title",
+        "mm-catrow",
+        "mm-catrow-chev",
+        "mm-catrow-ico",
+        "mm-catrow-name",
+        "mm-cats",
+        "mm-chev",
+        "mm-grid",
+        "mm-more",
+        "mm-panel",
+        "mm-trigger",
+        "mm-wrap"
+      ]
+    },
+    {
+      "prefix": "st",
+      "uniqueClasses": 5,
+      "declarations": 6,
+      "classes": [
+        "st-confirmed",
+        "st-expired",
+        "st-pending",
+        "st-redeemed",
+        "st-reversed"
+      ]
+    },
+    {
+      "prefix": "price",
+      "uniqueClasses": 4,
+      "declarations": 9,
+      "classes": [
+        "price",
+        "price-disc",
+        "price-old",
+        "price-row"
+      ]
+    },
+    {
+      "prefix": "is",
+      "uniqueClasses": 4,
+      "declarations": 41,
+      "classes": [
+        "is-done",
+        "is-guest",
+        "is-locked",
+        "is-open"
+      ]
+    },
+    {
+      "prefix": "cover",
+      "uniqueClasses": 3,
+      "declarations": 8,
+      "classes": [
+        "cover",
+        "cover-bg",
+        "cover-grad"
+      ]
+    },
+    {
+      "prefix": "bdg",
+      "uniqueClasses": 3,
+      "declarations": 4,
+      "classes": [
+        "bdg",
+        "bdg-disc",
+        "bdg-tr"
+      ]
+    },
+    {
+      "prefix": "on",
+      "uniqueClasses": 2,
+      "declarations": 66,
+      "classes": [
+        "on",
+        "on-grad"
+      ]
+    },
+    {
+      "prefix": "btn",
+      "uniqueClasses": 2,
+      "declarations": 3,
+      "classes": [
+        "btn-o",
+        "btn-w"
+      ]
+    },
+    {
+      "prefix": "sr",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "sr-only"
+      ]
+    },
+    {
+      "prefix": "buy",
+      "uniqueClasses": 1,
+      "declarations": 5,
+      "classes": [
+        "buy"
+      ]
+    },
+    {
+      "prefix": "topup",
+      "uniqueClasses": 1,
+      "declarations": 11,
+      "classes": [
+        "topup"
+      ]
+    },
+    {
+      "prefix": "lbl",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "lbl"
+      ]
+    },
+    {
+      "prefix": "cnt",
+      "uniqueClasses": 1,
+      "declarations": 5,
+      "classes": [
+        "cnt"
+      ]
+    },
+    {
+      "prefix": "ovl",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "ovl"
+      ]
+    },
+    {
+      "prefix": "glow1",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "glow1"
+      ]
+    },
+    {
+      "prefix": "card",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "card-glow"
+      ]
+    },
+    {
+      "prefix": "watermark",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "watermark"
+      ]
+    },
+    {
+      "prefix": "sheen",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "sheen"
+      ]
+    },
+    {
+      "prefix": "photo",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "photo-cover"
+      ]
+    },
+    {
+      "prefix": "toprow",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "toprow"
+      ]
+    },
+    {
+      "prefix": "ftag",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "ftag"
+      ]
+    },
+    {
+      "prefix": "livedot",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "livedot"
+      ]
+    },
+    {
+      "prefix": "disc",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "disc"
+      ]
+    },
+    {
+      "prefix": "banner",
+      "uniqueClasses": 1,
+      "declarations": 16,
+      "classes": [
+        "banner"
+      ]
+    },
+    {
+      "prefix": "bsub",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "bsub"
+      ]
+    },
+    {
+      "prefix": "bdesc",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "bdesc"
+      ]
+    },
+    {
+      "prefix": "bctas",
+      "uniqueClasses": 1,
+      "declarations": 4,
+      "classes": [
+        "bctas"
+      ]
+    },
+    {
+      "prefix": "primary",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "primary"
+      ]
+    },
+    {
+      "prefix": "ghost",
+      "uniqueClasses": 1,
+      "declarations": 5,
+      "classes": [
+        "ghost"
+      ]
+    },
+    {
+      "prefix": "left",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "left"
+      ]
+    },
+    {
+      "prefix": "right",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "right"
+      ]
+    },
+    {
+      "prefix": "art",
+      "uniqueClasses": 1,
+      "declarations": 9,
+      "classes": [
+        "art"
+      ]
+    },
+    {
+      "prefix": "ico",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "ico"
+      ]
+    },
+    {
+      "prefix": "pbody",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "pbody"
+      ]
+    },
+    {
+      "prefix": "cat",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "cat"
+      ]
+    },
+    {
+      "prefix": "name",
+      "uniqueClasses": 1,
+      "declarations": 5,
+      "classes": [
+        "name"
+      ]
+    },
+    {
+      "prefix": "pfoot",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "pfoot"
+      ]
+    },
+    {
+      "prefix": "th",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "th"
+      ]
+    },
+    {
+      "prefix": "info",
+      "uniqueClasses": 1,
+      "declarations": 8,
+      "classes": [
+        "info"
+      ]
+    },
+    {
+      "prefix": "unread",
+      "uniqueClasses": 1,
+      "declarations": 8,
+      "classes": [
+        "unread"
+      ]
+    },
+    {
+      "prefix": "total",
+      "uniqueClasses": 1,
+      "declarations": 5,
+      "classes": [
+        "total"
+      ]
+    },
+    {
+      "prefix": "many",
+      "uniqueClasses": 1,
+      "declarations": 10,
+      "classes": [
+        "many"
+      ]
+    },
+    {
+      "prefix": "open",
+      "uniqueClasses": 1,
+      "declarations": 7,
+      "classes": [
+        "open"
+      ]
+    },
+    {
+      "prefix": "brand",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "brand"
+      ]
+    },
+    {
+      "prefix": "named",
+      "uniqueClasses": 1,
+      "declarations": 6,
+      "classes": [
+        "named"
+      ]
+    },
+    {
+      "prefix": "err",
+      "uniqueClasses": 1,
+      "declarations": 4,
+      "classes": [
+        "err"
+      ]
+    },
+    {
+      "prefix": "active",
+      "uniqueClasses": 1,
+      "declarations": 18,
+      "classes": [
+        "active"
+      ]
+    },
+    {
+      "prefix": "done",
+      "uniqueClasses": 1,
+      "declarations": 18,
+      "classes": [
+        "done"
+      ]
+    },
+    {
+      "prefix": "user",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "user"
+      ]
+    },
+    {
+      "prefix": "bot",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "bot"
+      ]
+    },
+    {
+      "prefix": "png",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "png"
+      ]
+    },
+    {
+      "prefix": "up",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "up"
+      ]
+    },
+    {
+      "prefix": "ready",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "ready"
+      ]
+    },
+    {
+      "prefix": "claimed",
+      "uniqueClasses": 1,
+      "declarations": 4,
+      "classes": [
+        "claimed"
+      ]
+    },
+    {
+      "prefix": "hot",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "hot"
+      ]
+    },
+    {
+      "prefix": "lim",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "lim"
+      ]
+    },
+    {
+      "prefix": "muted",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "muted"
+      ]
+    },
+    {
+      "prefix": "disabled",
+      "uniqueClasses": 1,
+      "declarations": 4,
+      "classes": [
+        "disabled"
+      ]
+    },
+    {
+      "prefix": "off",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "off"
+      ]
+    },
+    {
+      "prefix": "fire",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "fire"
+      ]
+    },
+    {
+      "prefix": "pp",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "pp"
+      ]
+    },
+    {
+      "prefix": "opened",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "opened"
+      ]
+    },
+    {
+      "prefix": "svg",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "svg"
+      ]
+    },
+    {
+      "prefix": "sm",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "sm"
+      ]
+    },
+    {
+      "prefix": "warn",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "warn"
+      ]
+    },
+    {
+      "prefix": "neg",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "neg"
+      ]
+    },
+    {
+      "prefix": "solo",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "solo"
+      ]
+    },
+    {
+      "prefix": "reached",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "reached"
+      ]
+    },
+    {
+      "prefix": "current",
+      "uniqueClasses": 1,
+      "declarations": 3,
+      "classes": [
+        "current"
+      ]
+    },
+    {
+      "prefix": "locked",
+      "uniqueClasses": 1,
+      "declarations": 13,
+      "classes": [
+        "locked"
+      ]
+    },
+    {
+      "prefix": "css",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "css"
+      ]
+    },
+    {
+      "prefix": "deduct",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "deduct"
+      ]
+    },
+    {
+      "prefix": "delivered",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "delivered"
+      ]
+    },
+    {
+      "prefix": "s1",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "s1"
+      ]
+    },
+    {
+      "prefix": "s2",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "s2"
+      ]
+    },
+    {
+      "prefix": "s3",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "s3"
+      ]
+    },
+    {
+      "prefix": "s4",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "s4"
+      ]
+    },
+    {
+      "prefix": "w3",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "w3"
+      ]
+    },
+    {
+      "prefix": "org",
+      "uniqueClasses": 1,
+      "declarations": 2,
+      "classes": [
+        "org"
+      ]
+    },
+    {
+      "prefix": "empty",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "empty"
+      ]
+    },
+    {
+      "prefix": "saved",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "saved"
+      ]
+    },
+    {
+      "prefix": "selected",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "selected"
+      ]
+    },
+    {
+      "prefix": "shake",
+      "uniqueClasses": 1,
+      "declarations": 1,
+      "classes": [
+        "shake"
+      ]
+    }
+  ]
+}

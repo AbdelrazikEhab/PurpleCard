@@ -1,0 +1,427 @@
+{
+  "description": "Every CSS custom property declared by the Purple Cards stylesheets, with its exact declared value and defining file. Values are verbatim — no rounding, no descriptive substitution.",
+  "sources": [
+    "source/colors_and_type.css",
+    "source/kit.css"
+  ],
+  "note": "Tokens are declared on :root (light) and overridden under [data-theme=dark] in source/kit.css. See docs/theming.json for the dark-mode override list.",
+  "groups": {
+    "color": {
+      "--ring": {
+        "value": "color-mix(in srgb, var(--violet-600) 45%, transparent)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--paper": {
+        "value": "#F7F5FB",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--paper-2": {
+        "value": "#FBFAFE",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--white": {
+        "value": "#FFFFFF",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-100": {
+        "value": "#F1EFF6",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-50": {
+        "value": "#F8F7FB",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-200": {
+        "value": "#E5E1ED",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-300": {
+        "value": "#C7C3D0",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-sm": {
+        "value": "0 2px 8px rgba(65,11,122,.06), 0 1px 2px rgba(27,26,34,.05)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-md": {
+        "value": "0 8px 24px rgba(92,18,172,.10), 0 2px 6px rgba(27,26,34,.05)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-lg": {
+        "value": "0 18px 48px rgba(92,18,172,.16), 0 6px 14px rgba(27,26,34,.06)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-xl": {
+        "value": "0 32px 70px rgba(65,11,122,.22), 0 10px 24px rgba(27,26,34,.08)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-brand": {
+        "value": "0 12px 30px rgba(138,47,232,.38)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-inset": {
+        "value": "inset 0 1px 0 rgba(255,255,255,.6)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-50": {
+        "value": "#F6F1FE",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-100": {
+        "value": "#ECE0FE",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-200": {
+        "value": "#D9C2FC",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-300": {
+        "value": "#C09BFA",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-400": {
+        "value": "#A766F6",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-500": {
+        "value": "#9A45F2",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-600": {
+        "value": "#8A2FE8",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-700": {
+        "value": "#7518D6",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-800": {
+        "value": "#5C12AC",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--violet-900": {
+        "value": "#410B7A",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--brand-bright": {
+        "value": "#A738F9",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--brand-core": {
+        "value": "#9529F4",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--brand-deep": {
+        "value": "#6C12DC",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--brand-glow": {
+        "value": "#BD66FF",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-900": {
+        "value": "#1B1A22",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-800": {
+        "value": "#29272F",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-700": {
+        "value": "#3A3843",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-600": {
+        "value": "#54515F",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-500": {
+        "value": "#6E6B7B",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ink-400": {
+        "value": "#98949F",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--accent-mint": {
+        "value": "#15B886",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--accent-gold": {
+        "value": "#F5A524",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--accent-pink": {
+        "value": "#F2469D",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--accent-blue": {
+        "value": "#2D7FF9",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--accent-coral": {
+        "value": "#F5455C",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--accent-cyan": {
+        "value": "#16C5D9",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--fg-on-brand": {
+        "value": "#FFFFFF",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--shadow-xs": {
+        "value": "0 1px 2px rgba(27,26,34,.06)",
+        "definedIn": "source/colors_and_type.css"
+      }
+    },
+    "gradient": {
+      "--grad-brand": {
+        "value": "linear-gradient(150deg, var(--brand-bright) 0%, var(--brand-core) 42%, var(--brand-deep) 100%)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--grad-brand-v": {
+        "value": "linear-gradient(180deg, var(--brand-glow) 0%, var(--violet-600) 50%, var(--brand-deep) 100%)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--grad-glow": {
+        "value": "radial-gradient(120% 120% at 30% 20%, var(--brand-glow) 0%, var(--violet-600) 45%, var(--brand-deep) 100%)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--grad-paper": {
+        "value": "linear-gradient(180deg, #FFFFFF 0%, var(--paper) 100%)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--grad-dark": {
+        "value": "linear-gradient(165deg, #221E33 0%, #15121F 100%)",
+        "definedIn": "source/colors_and_type.css"
+      }
+    },
+    "shadow": {},
+    "radius": {
+      "--r-xs": {
+        "value": "6px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--r-sm": {
+        "value": "10px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--r-md": {
+        "value": "14px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--r-lg": {
+        "value": "20px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--r-xl": {
+        "value": "28px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--r-2xl": {
+        "value": "36px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--r-pill": {
+        "value": "999px",
+        "definedIn": "source/colors_and_type.css"
+      }
+    },
+    "spacing": {},
+    "typography": {
+      "--font-display": {
+        "value": "'Poppins', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--font-sans": {
+        "value": "'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--font-arabic": {
+        "value": "'Tajawal', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--font-mono": {
+        "value": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-display": {
+        "value": "clamp(40px, 6vw, 64px)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-h1": {
+        "value": "clamp(32px, 4.5vw, 46px)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-h2": {
+        "value": "clamp(26px, 3.4vw, 34px)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-h3": {
+        "value": "22px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-h4": {
+        "value": "18px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-lg": {
+        "value": "17px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-base": {
+        "value": "15px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-sm": {
+        "value": "13px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--text-xs": {
+        "value": "11.5px",
+        "definedIn": "source/colors_and_type.css"
+      }
+    },
+    "motion": {},
+    "other": {
+      "--bg-app": {
+        "value": "var(--paper)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--bg-surface": {
+        "value": "var(--white)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--bg-raised": {
+        "value": "var(--paper-2)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--bg-sunken": {
+        "value": "var(--ink-100)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--fg-1": {
+        "value": "var(--ink-900)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--fg-2": {
+        "value": "var(--ink-500)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--fg-3": {
+        "value": "var(--ink-400)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--border": {
+        "value": "var(--ink-200)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--border-strong": {
+        "value": "var(--ink-300)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--loy-track": {
+        "value": "var(--ink-200)",
+        "definedIn": "source/kit.css"
+      },
+      "--click": {
+        "value": "hover { background: var(--ink-100)",
+        "definedIn": "source/kit.css"
+      },
+      "--success": {
+        "value": "var(--accent-mint)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--warning": {
+        "value": "var(--accent-gold)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--danger": {
+        "value": "var(--accent-coral)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--info": {
+        "value": "var(--accent-blue)",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-1": {
+        "value": "4px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-2": {
+        "value": "8px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-3": {
+        "value": "12px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-4": {
+        "value": "16px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-5": {
+        "value": "20px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-6": {
+        "value": "24px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-8": {
+        "value": "32px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-10": {
+        "value": "40px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-12": {
+        "value": "48px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-16": {
+        "value": "64px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-20": {
+        "value": "80px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--sp-24": {
+        "value": "96px",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--lh-tight": {
+        "value": "1.08",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--lh-snug": {
+        "value": "1.25",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--lh-base": {
+        "value": "1.55",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ls-tight": {
+        "value": "-0.02em",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ls-snug": {
+        "value": "-0.01em",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ls-wide": {
+        "value": "0.04em",
+        "definedIn": "source/colors_and_type.css"
+      },
+      "--ls-caps": {
+        "value": "0.08em",
+        "definedIn": "source/colors_and_type.css"
+      }
+    }
+  }
+}

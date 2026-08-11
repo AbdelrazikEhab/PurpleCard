@@ -1,0 +1,34 @@
+﻿{% comment %} Purple Cards loyalty points surface. {% endcomment %}
+<section class="koun-section koun-section--loyalty-points" data-koun-section="loyalty-points">
+  <div class="koun-loyalty-hero koun-reveal">
+    <div>
+      <span class="koun-hero__badge">{% if isRTL %}مكافآت Purple{% else %}Purple rewards{% endif %}</span>
+      <h1 class="koun-hero__title" dir="auto">{% if isRTL %}اكسب نقاطاً مع كل بطاقة{% else %}Earn points on every card{% endif %}</h1>
+      <p class="koun-hero__sub">{% if isRTL %}حوّل مشترياتك إلى خصومات وهدايا رقمية، وتابع تقدمك من حسابك.{% else %}Turn purchases into discounts and digital gifts, then track your progress from your account.{% endif %}</p>
+    </div>
+    <img src="{{ 'purple-mascot-gift.webp' | asset_url }}" alt="" width="180" height="180">
+  </div>
+
+  {% if user %}
+    <div class="koun-reward-grid koun-reveal">
+      <article class="koun-reward-card koun-reward-card--main">
+        <span>{% if isRTL %}رصيدك الحالي{% else %}Current balance{% endif %}</span>
+        <strong dir="ltr">{{ points }}</strong>
+        <small>{% if isRTL %}نقطة جاهزة للاستخدام{% else %}points ready to use{% endif %}</small>
+      </article>
+      <article class="koun-reward-card"><span>{% if isRTL %}المستوى{% else %}Tier{% endif %}</span><strong>{% if isRTL %}فضي{% else %}Silver{% endif %}</strong><small>{% if isRTL %}اقترب من الذهبي{% else %}Getting close to Gold{% endif %}</small></article>
+      <article class="koun-reward-card"><span>{% if isRTL %}المكافأة التالية{% else %}Next reward{% endif %}</span><strong dir="ltr">500</strong><small>{% if isRTL %}نقطة لقسيمة خصم{% else %}points for a discount voucher{% endif %}</small></article>
+    </div>
+    <a class="koun-btn koun-btn--primary" href="/products">{% if isRTL %}اكسب المزيد{% else %}Earn more{% endif %}</a>
+  {% else %}
+    <div class="koun-empty koun-empty--hero koun-reveal" role="status">
+      <img src="{{ 'purple-mascot-curious.png' | asset_url }}" alt="" width="120" height="120">
+      <p>{% if isRTL %}سجّل الدخول لعرض نقاطك ومكافآتك.{% else %}Log in to view your points and rewards.{% endif %}</p>
+      <a class="koun-btn koun-btn--primary" href="/login">{% if isRTL %}تسجيل الدخول{% else %}Log in{% endif %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

@@ -1,0 +1,273 @@
+{
+  "description": "Every @media query used in the project, verbatim, with the stylesheets that declare it and how many blocks each declares. The full rule bodies live in the stylesheets themselves (source/*.css) — this file is the index into them.",
+  "totalMediaBlocks": 106,
+  "queries": [
+    {
+      "query": "@media (max-width: 820px)",
+      "blocks": 12,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css",
+        "source/mobile-chrome.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 640px)",
+      "blocks": 10,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css",
+        "source/tier-realm2.css",
+        "source/tier-village.css",
+        "source/tier-journey.css"
+      ]
+    },
+    {
+      "query": "@media (prefers-reduced-motion: reduce)",
+      "blocks": 9,
+      "files": [
+        "source/kit.css",
+        "source/mobile-chrome.css",
+        "source/tier-realm2.css",
+        "source/tier-village.css",
+        "source/tier-journey.css",
+        "source/tier-realm.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 560px)",
+      "blocks": 8,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css",
+        "source/tier-realm2.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 900px)",
+      "blocks": 7,
+      "files": [
+        "source/kit.css",
+        "source/tier-realm2.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 1024px)",
+      "blocks": 6,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css",
+        "source/tier-realm2.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 480px)",
+      "blocks": 5,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 380px)",
+      "blocks": 5,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 600px)",
+      "blocks": 5,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (pointer:coarse)",
+      "blocks": 4,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 760px)",
+      "blocks": 3,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 768px)",
+      "blocks": 3,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 720px)",
+      "blocks": 3,
+      "files": [
+        "source/kit.css",
+        "source/tier-realm2.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:1024px)",
+      "blocks": 2,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:640px)",
+      "blocks": 2,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 540px)",
+      "blocks": 2,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (min-width: 541px)",
+      "blocks": 2,
+      "files": [
+        "source/kit.css",
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (prefers-reduced-motion:reduce)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:900px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:600px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:400px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:760px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (min-width:768px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (min-width:1600px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:1280px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:768px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:480px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width:380px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 500px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 860px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 1000px)",
+      "blocks": 1,
+      "files": [
+        "source/kit.css"
+      ]
+    },
+    {
+      "query": "@media (min-width: 600px)",
+      "blocks": 1,
+      "files": [
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 460px)",
+      "blocks": 1,
+      "files": [
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 430px)",
+      "blocks": 1,
+      "files": [
+        "source/responsive.css"
+      ]
+    },
+    {
+      "query": "@media (max-width: 400px)",
+      "blocks": 1,
+      "files": [
+        "source/responsive.css"
+      ]
+    }
+  ]
+}

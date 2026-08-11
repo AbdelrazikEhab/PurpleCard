@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "account-settings": {
+      "type": "account-settings",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "account-settings"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "notifications": {
+      "type": "notifications",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "notifications"
+  ]
+}

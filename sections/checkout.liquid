@@ -1,0 +1,27 @@
+﻿{% comment %} Purple Cards checkout. {% endcomment %}
+<section class="koun-section koun-section--checkout" data-koun-section="checkout">
+  <header class="koun-section__head koun-reveal">
+    <div>
+      <span class="koun-section__eyebrow">{% if isRTL %}دفع آمن{% else %}Secure checkout{% endif %}</span>
+      <h1 class="koun-section__title" dir="auto">{% if isRTL %}إتمام الطلب{% else %}Checkout{% endif %}</h1>
+    </div>
+  </header>
+  <div class="koun-two-col koun-reveal">
+    <form class="koun-form koun-form--wide" data-koun-action="checkout-submit">
+      <div class="koun-field"><label for="co-name">{% if isRTL %}الاسم الكامل{% else %}Full name{% endif %}</label><input id="co-name" name="fullName" required value="{% if user %}{{ user.fullName }}{% endif %}"></div>
+      <div class="koun-field"><label for="co-email">{% if isRTL %}البريد الإلكتروني{% else %}Email{% endif %}</label><input id="co-email" name="email" type="email" required value="{% if user %}{{ user.email }}{% endif %}"></div>
+      <div class="koun-field"><label for="co-phone">{% if isRTL %}رقم الجوال{% else %}Phone{% endif %}</label><input id="co-phone" name="phone" dir="ltr" autocomplete="tel"></div>
+      <button type="submit" class="koun-btn koun-btn--primary">{% if isRTL %}تأكيد الطلب{% else %}Place order{% endif %}</button>
+    </form>
+    <aside class="koun-summary">
+      <img src="{{ 'purple-xp-icon.svg' | asset_url }}" alt="" width="48" height="48">
+      <h2>{% if isRTL %}سيصلك الكود فوراً{% else %}Your code arrives instantly{% endif %}</h2>
+      <div class="koun-row koun-row--total"><span>{% if isRTL %}الإجمالي{% else %}Total{% endif %}</span><strong dir="ltr">{{ cart.total | money }}</strong></div>
+      <p>{% if isRTL %}بعد الدفع، يحفظ الطلب في حسابك وتظهر تفاصيل الاسترداد مباشرة.{% else %}After payment, the order is saved to your account and redemption details appear immediately.{% endif %}</p>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{"name":"custom-html","tag":"section","settings":[{"type":"checkbox","id":"visible","label":"Visible","default":true},{"type":"color","id":"bg","label":"Background","default":"#ffffff"}],"presets":[{"name":"custom-html"}]}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "store": {
+      "type": "store",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "store"
+  ]
+}

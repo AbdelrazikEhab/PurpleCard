@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "wallet": {
+      "type": "wallet",
+      "settings": {
+        "visible": true
+      }
+    }
+  },
+  "order": [
+    "wallet"
+  ]
+}
